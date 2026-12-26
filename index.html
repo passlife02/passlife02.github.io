@@ -6,8 +6,8 @@
   <title>PASSLIFE02 — 独立开发者 · 创意工程师</title>
   <meta name="description" content="PASSLIFE02 的个人作品档案：独立开发者与创意工程师，把想法做成能跑的东西。收录 automoth、holomend、kotoba、AdPilot、智慧工地网关等 20 个公开项目。">
   <meta name="author" content="PASSLIFE02">
-  <meta name="theme-color" content="#05070b">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#e9e8e1">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://passlife02.github.io/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -23,14 +23,16 @@
   <meta name="twitter:title" content="PASSLIFE02 — 把想法，做成能跑的东西。">
   <meta name="twitter:description" content="独立开发者 · 创意工程师的个人作品档案：工具、界面、三维、系统与游戏。">
   <meta name="twitter:image" content="https://passlife02.github.io/assets/img/og-cover.png">
-  <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/noto-serif-sc-900-0.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/noto-sans-sc-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/overdrive.css">
+  <link rel="stylesheet" href="assets/css/field.css">
   <script src="assets/js/content.js" defer></script>
   <script src="assets/js/art.js" defer></script>
+  <script src="assets/js/atlas.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body class="is-loading">
@@ -70,9 +72,10 @@
       <nav class="primary-nav" aria-label="主导航">
         <a href="#index" data-nav="index"><span>00</span>首页</a>
         <a href="#profile" data-nav="profile"><span>01</span>档案</a>
-        <a href="#works" data-nav="works"><span>02</span>作品</a>
-        <a href="#modules" data-nav="modules"><span>03</span>模块</a>
-        <a href="#contact" data-nav="contact"><span>04</span>联系</a>
+        <a href="#atlas" data-nav="atlas"><span>02</span>地图</a>
+        <a href="#works" data-nav="works"><span>03</span>作品</a>
+        <a href="#modules" data-nav="modules"><span>04</span>模块</a>
+        <a href="#contact" data-nav="contact"><span>05</span>联系</a>
       </nav>
       <div class="header-tools">
         <span class="clock" title="北京时间 UTC+8"><i></i><span id="clock">--:--:--</span></span>
@@ -87,15 +90,16 @@
 
   <div class="mobile-menu" id="mobileMenu" hidden>
     <div class="mobile-menu-head">
-      <span>NAVIGATION / 00—04</span>
+      <span>NAVIGATION / 00—05</span>
       <span>PASSLIFE//02</span>
     </div>
     <nav aria-label="移动端导航">
       <a href="#index" data-menu-link><span>00</span>首页<em>INDEX</em></a>
       <a href="#profile" data-menu-link><span>01</span>档案<em>PROFILE</em></a>
-      <a href="#works" data-menu-link><span>02</span>作品<em>WORKS</em></a>
-      <a href="#modules" data-menu-link><span>03</span>模块<em>MODULES</em></a>
-      <a href="#contact" data-menu-link><span>04</span>联系<em>CONTACT</em></a>
+      <a href="#atlas" data-menu-link><span>02</span>地图<em>ATLAS</em></a>
+      <a href="#works" data-menu-link><span>03</span>作品<em>WORKS</em></a>
+      <a href="#modules" data-menu-link><span>04</span>模块<em>MODULES</em></a>
+      <a href="#contact" data-menu-link><span>05</span>联系<em>CONTACT</em></a>
     </nav>
     <div class="mobile-menu-foot">
       <a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB / @passlife02 <span>↗</span></a>
@@ -105,22 +109,23 @@
 
   <main id="main">
     <!-- 00 · HERO -->
-    <section class="hero" id="index" data-section="index" aria-labelledby="heroHeading">
+    <section class="hero hero-field" id="index" data-section="index" aria-labelledby="heroHeading">
       <div class="hero-atmos" aria-hidden="true">
+        <div class="hero-topo"></div>
         <div class="hero-grid"></div>
         <div class="hero-glow"></div>
         <div class="hero-noise"></div>
       </div>
       <div class="hero-overdrive" aria-hidden="true">
         <span class="hero-ghost">02</span>
-        <span class="hero-rail hero-rail-left">FIELD ARCHIVE // VOL. 02 // TACTICAL EDITORIAL</span>
+        <span class="hero-rail hero-rail-left">LIGHTFIELD ARCHIVE // VOL. 03 // OBSERVATORY &amp; SKY-RAIL</span>
         <span class="hero-rail hero-rail-right">PASSLIFE02 // INDEPENDENT DEVELOPER // ALWAYS BUILDING</span>
       </div>
       <div class="container hero-layout">
         <div class="hero-copy">
           <p class="eyebrow hero-enter"><span class="eyebrow-tick"></span> INDEPENDENT DEVELOPER <i>/</i> CREATIVE ENGINEER <span class="eyebrow-cn">独立开发者 · 创意工程师</span></p>
           <h1 class="hero-title hero-enter" id="heroHeading" aria-label="PASSLIFE02">
-            <span class="hero-line"><span class="hero-word">PASS</span><sup class="hero-sup">/ PERSONAL FILE</sup></span>
+            <span class="hero-line"><span class="hero-word">PASS</span><sup class="hero-sup">/ FIELD ARCHIVE</sup></span>
             <span class="hero-line hero-line-two"><span class="hero-word">LIFE</span><span class="hero-badge" aria-hidden="true"><small>NO.</small><strong>02</strong></span></span>
           </h1>
           <p class="hero-statement serif hero-enter">把想法，<em>做成能跑的东西。</em></p>
@@ -138,100 +143,28 @@
 
         <div class="hero-visual hero-enter" id="heroVisual">
           <div class="hero-visual-back" aria-hidden="true"></div>
-          <div class="emblem-wrap" id="emblemWrap">
-            <span class="emblem-flag" aria-hidden="true"><b>P.L-02</b> FIELD ARCHIVE / VOL. 02</span>
-            <div class="emblem-card" id="emblemCard">
-              <div class="emblem-hud emblem-hud-top">
-                <span>FILE // P.L-02</span>
-                <span><i></i> ACTIVE BUILD</span>
+          <div class="emblem-wrap station-wrap" id="emblemWrap">
+            <span class="emblem-flag station-flag" aria-hidden="true"><b>P.L-02</b> FIELD STATION / OBSERVATORY 02</span>
+            <div class="emblem-card station-card" id="emblemCard">
+              <div class="station-hud station-hud-top">
+                <span>FILE // P.L-02 / OBSERVATORY</span>
+                <span><i></i> SIGNAL ONLINE</span>
               </div>
-              <div class="emblem-hud emblem-hud-left" aria-hidden="true">SYS/02<br>EST.2024</div>
-              <div class="emblem-hud emblem-hud-right" aria-hidden="true">RAW<br>V.2026</div>
-              <svg class="emblem-svg" viewBox="0 0 480 480" role="img" aria-label="PASSLIFE02 原创战术档案徽章：旋转刻度、准星与中央的 02">
-                <defs>
-                  <linearGradient id="emblemPlate" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#17211e"></stop>
-                    <stop offset="1" stop-color="#0c1211"></stop>
-                  </linearGradient>
-                  <linearGradient id="emblemAcid" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#fbef70"></stop>
-                    <stop offset="1" stop-color="#e9d92f"></stop>
-                  </linearGradient>
-                  <radialGradient id="emblemGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0" stop-color="#f5e94e" stop-opacity=".22"></stop>
-                    <stop offset="1" stop-color="#f5e94e" stop-opacity="0"></stop>
-                  </radialGradient>
-                  <clipPath id="emblemCut">
-                    <path d="M240 122 L332 169 L332 311 L240 358 L148 311 L148 169 Z"></path>
-                  </clipPath>
-                </defs>
-                <circle cx="240" cy="240" r="218" fill="url(#emblemGlow)"></circle>
-                <circle cx="240" cy="240" r="212" fill="none" stroke="#edebe3" stroke-opacity=".16"></circle>
-                <g id="emblemTicks"></g>
-                <g class="emblem-rotor">
-                  <circle cx="240" cy="240" r="183" fill="none" stroke="#8bf6ea" stroke-opacity=".38" stroke-width="1" stroke-dasharray="2 12"></circle>
-                  <circle cx="240" cy="57" r="4.5" fill="#f5e94e"></circle>
-                  <path d="M44 240 l9 -6 v12 z" fill="#8bf6ea"></path>
-                </g>
-                <g class="emblem-rotor-rev">
-                  <circle cx="240" cy="240" r="156" fill="none" stroke="#edebe3" stroke-opacity=".2" stroke-width="1"></circle>
-                  <path d="M240 78 A162 162 0 0 1 402 240" fill="none" stroke="#f5e94e" stroke-opacity=".8" stroke-width="2" stroke-linecap="square"></path>
-                  <rect x="396" y="230" width="12" height="12" fill="#f5e94e" transform="rotate(45 402 236)"></rect>
-                  <circle cx="240" cy="84" r="5.5" fill="#0b1111" stroke="#8bf6ea" stroke-width="1.5"></circle>
-                </g>
-                <!-- crosshair -->
-                <g stroke="#edebe3" stroke-opacity=".28" stroke-width="1">
-                  <path d="M240 28 V94 M240 386 V452 M28 240 H94 M386 240 H452"></path>
-                  <path d="M240 0 V18 M240 462 V480 M0 240 H18 M462 240 H480" stroke-opacity=".16"></path>
-                </g>
-                <g stroke="#f5e94e" stroke-width="1.4" fill="none">
-                  <path d="M70 280 v-40 h40 M410 280 v-40 h-40 M70 200 v40 h40 M410 200 v40 h-40"></path>
-                </g>
-                <!-- satellites -->
-                <g fill="#f5e94e">
-                  <rect x="96" y="132" width="5" height="5"></rect>
-                  <rect x="381" y="102" width="4" height="4"></rect>
-                  <rect x="377" y="366" width="6" height="6"></rect>
-                  <rect x="86" y="344" width="4" height="4"></rect>
-                </g>
-                <g class="emblem-chip">
-                  <path d="M240 104 L322 148 L352 240 L322 332 L240 376 L158 332 L128 240 L158 148 Z" fill="url(#emblemPlate)" stroke="#edebe3" stroke-opacity=".4" stroke-width="1.2"></path>
-                  <path d="M166 240 H196 M284 240 H314 M240 148 V170 M240 310 V332" stroke="#edebe3" stroke-opacity=".35"></path>
-                </g>
-                <g clip-path="url(#emblemCut)">
-                  <rect x="128" y="104" width="224" height="280" fill="url(#emblemAcid)"></rect>
-                  <path d="M128 104 L352 104 L352 156 L128 356 Z" fill="#ffffff" fill-opacity=".13"></path>
-                  <g stroke="#0b0e0e" stroke-opacity=".16" stroke-width="1">
-                    <path d="M128 156 H352 M128 206 H352 M128 256 H352 M128 306 H352"></path>
-                    <path d="M173 104 V384 M218 104 V384 M263 104 V384 M308 104 V384"></path>
-                  </g>
-                  <path d="M128 336 L240 372 L352 336" fill="none" stroke="#0b0e0e" stroke-opacity=".4" stroke-width="2"></path>
-                  <text x="240" y="300" text-anchor="middle" class="emblem-02">02</text>
-                  <text x="240" y="160" text-anchor="middle" class="emblem-micro">PASSLIFE / SERIES</text>
-                  <text x="240" y="342" text-anchor="middle" class="emblem-micro">FIELD EMBLEM — ORIGINAL</text>
-                  <g fill="#0b0e0e">
-                    <rect x="132" y="118" width="15" height="5"></rect><rect x="151" y="118" width="4" height="5"></rect><rect x="159" y="118" width="9" height="5"></rect>
-                    <rect x="319" y="118" width="21" height="5"></rect>
-                  </g>
-                </g>
-                <!-- corner labels -->
-                <text x="240" y="52" text-anchor="middle" class="emblem-hudtext">TOOLS / UI / 3D / PLAY</text>
-                <text x="240" y="408" text-anchor="middle" class="emblem-hudtext">INDEPENDENT DEVELOPER · EST. 2024</text>
-                <text x="68" y="414" class="emblem-hudtext">32°N / 118°E</text>
-                <text x="412" y="414" text-anchor="end" class="emblem-hudtext">V.02 / 2026</text>
-              </svg>
-              <div class="emblem-scan" aria-hidden="true"></div>
-              <div class="emblem-spot" id="emblemSpot" aria-hidden="true"></div>
-              <div class="emblem-hud emblem-hud-bottom">
-                <span class="barcode barcode-hero" aria-hidden="true"></span>
-                <span>HUMAN / CURIOUS</span>
-                <span>STATUS: <i></i> ONLINE</span>
+              <div class="station-art">
+                <img src="assets/img/field-station.svg" width="780" height="640" alt="原创矢量插画：黄色太阳下的白色天文台、筒仓、信号桅杆，一列象牙白轻轨列车穿过高架桥与前景的观测站山崖" fetchpriority="high" decoding="async">
               </div>
+              <div class="station-strip">
+                <span>FIG. 01 — OBSERVATORY / SIGNAL MAST / SKY-RAIL</span>
+                <span>ORIGINAL SVG · 100% VECTOR</span>
+              </div>
+              <span class="station-sheen" aria-hidden="true"></span>
+              <span class="station-sticker" aria-hidden="true">把想法，<br>做成能跑的<br>东西。</span>
             </div>
-            <div class="emblem-shadow-tag" aria-hidden="true">
-              <span>FIG. 01</span>
-              <span>FIELD EMBLEM / MADE OF CODE &amp; CURIOSITY</span>
+            <div class="station-shadow-tag" aria-hidden="true">
+              <span>FIELD SHEET 01</span>
+              <span>NO TEMPLATE · NO PHOTO · NO EXTERNAL ASSETS</span>
             </div>
+            <span class="station-side-label" aria-hidden="true">P.L-02 / LIGHTFIELD ARCHIVE / 2026</span>
           </div>
         </div>
       </div>
@@ -241,7 +174,7 @@
       </div>
       <div class="container hero-foot">
         <a class="scroll-cue" href="#profile"><span class="scroll-mouse" aria-hidden="true"></span> SCROLL TO EXPLORE</a>
-        <span class="hero-foot-note">SNEAKER-FREE ZONE · JUST CODE &amp; CURIOSITY</span>
+        <span class="hero-foot-note">LIGHTFIELD ARCHIVE · NO TEMPLATES · NO TRACKERS</span>
         <span class="hero-foot-right">P.L / 02</span>
       </div>
     </section>
@@ -266,7 +199,7 @@
             <p class="profile-intro" data-reveal>你好，我是 <strong>passlife02</strong>。一名喜欢把想法从<span class="nowrap">「如果……」</span>推到<span class="nowrap">「它真的能运行」</span>的独立开发者。</p>
             <div class="profile-body" data-reveal>
               <p>我的公开作品从工具、界面与三维生成，一直延伸到工业数据网关、网络自动化和游戏原型。它们看起来不属于同一个抽屉，但出发点很一致：遇到一个值得琢磨的问题，就用合适的语言和图形把它讲清楚、做出来。</p>
-              <p>在 <strong>2026 年</strong>，我把 <strong>19 个</strong>公开项目更新到了可以交付的状态——有能离线带走的单文件工具，有可以拖拽把玩的三维小精灵，也有带完整测试的工业参考实现。这个网站，是它们的索引，也是我继续动手的下一条起跑线。</p>
+            <p>在 <strong>2026 年</strong>，我把 <strong>19 个</strong>公开项目更新到了可以交付的状态——有能离线带走的单文件工具，有可以拖拽把玩的三维小精灵，也有带完整测试的工业参考实现。这个网站是它们的索引，也是我继续动手的下一站。</p>
             </div>
             <ol class="principles" id="principles" aria-label="工作原则"></ol>
             <div class="profile-sign" data-reveal>
@@ -314,11 +247,58 @@
       </div>
     </section>
 
-    <!-- 02 · WORKS -->
+    <!-- 02 · FIELD ATLAS -->
+    <section class="section atlas" id="atlas" data-section="atlas" data-watermark="ATLAS" aria-labelledby="atlas-title">
+      <div class="atlas-topo" aria-hidden="true"></div>
+      <span class="atlas-ghost" aria-hidden="true">ATLAS</span>
+      <div class="container">
+        <header class="section-head atlas-head" data-reveal>
+          <p class="section-code"><span>02</span><i></i>FIELD ATLAS <em>20 COORDINATES / ONE WORKING ROUTE</em></p>
+          <div class="section-head-row">
+            <h2 class="display atlas-title" id="atlas-title">二十个坐标，<br>连成一条<span class="mark-box">施工路线</span>。</h2>
+            <p class="section-side-note atlas-side-note">每个仓库都是这张图上的一处工点。<br>沿着路线选一个坐标，或者直接拖动地图。</p>
+          </div>
+        </header>
+        <div class="atlas-shell" data-reveal>
+          <div class="atlas-map-col">
+            <div class="atlas-map-bar">
+              <span><i></i> LIVE TOPOGRAPHY / 2026.12.26</span>
+              <span>SECTOR 02 — 20 PROJECTS</span>
+              <span>DRAG TO PAN ↔</span>
+            </div>
+            <div class="atlas-scroll" id="atlasScroll" tabindex="0" aria-label="可横向滚动的项目分布地图">
+              <div class="atlas-canvas" id="atlasCanvas">
+                <div class="atlas-surface" id="atlasSurface">
+                  <svg class="atlas-svg" id="atlasSvg" viewBox="0 0 1040 560" role="img" aria-label="项目路线地图：一条蜿蜒的黄色施工路线串起二十个坐标"></svg>
+                  <div class="atlas-nodes" id="atlasNodes" role="group" aria-label="地图上的二十个坐标"></div>
+                </div>
+              </div>
+            </div>
+            <div class="atlas-map-foot">
+              <span>MAP KEY：<b>● 7 个精选节点</b> / ○ 13 个档案节点 / 黄线 = 建造路线</span>
+              <span>NO GPS · PURE PROJECT COORDINATES</span>
+            </div>
+          </div>
+          <aside class="atlas-panel" id="atlasDetail" aria-live="polite" aria-atomic="true">
+            <p class="atlas-fallback">启用 JavaScript 后，可以在这张等高线地图上逐个选点，展开每个项目的现场记录。</p>
+          </aside>
+        </div>
+        <div class="atlas-controls" data-reveal>
+          <div class="atlas-nav-btns">
+            <button id="atlasPrev" type="button" aria-label="上一个坐标">← PREV</button>
+            <button id="atlasNext" type="button" aria-label="下一个坐标">NEXT →</button>
+          </div>
+          <div class="atlas-progress"><span id="atlasProgress">01 / 20</span><i><b id="atlasStep"></b></i><span id="atlasCounter">A.01</span></div>
+          <div class="atlas-ticks" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · WORKS -->
     <section class="section works" id="works" data-section="works" data-watermark="WORKS" aria-labelledby="works-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-code"><span>02</span><i></i>WORKS <em>SELECTED BUILDS / 07 OF 20</em></p>
+          <p class="section-code"><span>03</span><i></i>WORKS <em>SELECTED BUILDS / 07 OF 20</em></p>
           <div class="section-head-row">
             <h2 class="display serif" id="works-title">让每个想法，<br>都有<span class="mark-box">可运行</span>的形态。</h2>
             <p class="section-side-note">从 20 个作品仓库里挑出 7 个代表作品。<br>点开任意一张卡片，展开它的任务简报。</p>
@@ -349,11 +329,11 @@
       </div>
     </section>
 
-    <!-- 03 · MODULES -->
+    <!-- 04 · MODULES -->
     <section class="section modules" id="modules" data-section="modules" data-watermark="MODULES" aria-labelledby="modules-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-code"><span>03</span><i></i>MODULES <em>WHAT I DO / HOW I THINK</em></p>
+          <p class="section-code"><span>04</span><i></i>MODULES <em>WHAT I DO / HOW I THINK</em></p>
         </header>
         <div class="modules-grid">
           <div class="modules-intro" data-reveal>
@@ -366,7 +346,7 @@
             </div>
             <div class="modules-stamp" aria-hidden="true">
               <span class="barcode barcode-modules"></span>
-              <span>NO. 03 — CAPABILITY INDEX<br>REV. 2026.12 / PASSLIFE02</span>
+              <span>NO. 04 — CAPABILITY INDEX<br>REV. 2026.12 / PASSLIFE02</span>
               <svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="none" stroke="currentColor" stroke-opacity=".35"></circle><circle cx="38" cy="38" r="28" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 4"></circle><path d="M38 8 v18 M38 50 v18 M8 38 h18 M50 38 h18" stroke="currentColor" stroke-width="1.5"></path><rect x="30" y="30" width="16" height="16" fill="#f5e94e" transform="rotate(45 38 38)"></rect></svg>
             </div>
           </div>
@@ -375,12 +355,12 @@
       </div>
     </section>
 
-    <!-- 04 · CONTACT (light paper section) -->
+    <!-- 05 · CONTACT (light paper section) -->
     <section class="section contact" id="contact" data-section="contact" data-watermark="CONTACT" aria-labelledby="contact-title">
       <div class="contact-stripe" aria-hidden="true"></div>
       <div class="container contact-inner">
         <header class="section-head contact-head" data-reveal>
-          <p class="section-code"><span>04</span><i></i>CONTACT <em>SAY HELLO / OR JUST SAY HI</em></p>
+          <p class="section-code"><span>05</span><i></i>CONTACT <em>SAY HELLO / OR JUST SAY HI</em></p>
           <span class="contact-file-tag">FILE CLOSED? <b>NEVER.</b></span>
         </header>
         <div class="contact-main">
@@ -403,8 +383,18 @@
             <div class="contact-meta" data-reveal>
               <div><span>PROJECT REPOS</span><strong>20</strong></div>
               <div><span>FOCUS</span><strong>TOOLS · UI · 3D · PLAY</strong></div>
-              <div><span>CONTACT VIA</span><strong>GITHUB ONLY</strong></div>
+              <div><span>CONTACT VIA</span><strong>GITHUB + CHANNELS</strong></div>
             </div>
+          </div>
+          <div class="channel-console" data-reveal>
+            <div class="channel-head">
+              <div><span class="channel-index">05-A</span><strong>联系频道矩阵</strong><em>CHANNEL CONSOLE / SIGNAL ROUTING</em></div>
+              <span class="channel-count"><b id="channelCount">02</b> / <span id="channelTotal">06</span> LINKED</span>
+            </div>
+            <div class="channel-grid" id="channelGrid">
+              <p class="channel-fallback">GitHub：<a href="https://github.com/passlife02" target="_blank" rel="noopener">@passlife02 ↗</a>　微信 / QQ / 抖音 / 哔哩哔哩频道待号主绑定。</p>
+            </div>
+            <p class="channel-note"><span>NOTE</span> 社交平台只接受号主本人提供的地址：公开检索未找到的其他平台账号，在这里保留为“待绑定”频道，不放猜测链接。修改 <code>assets/js/content.js</code> 中的 <code>channels</code> 即可点亮。</p>
           </div>
           <p class="contact-sign" data-reveal>没有比一个能跑的作品更好的自我介绍。<span>— PASSLIFE02</span></p>
         </div>
@@ -428,14 +418,15 @@
       </div>
       <nav class="footer-nav" aria-label="页脚导航">
         <a href="#profile">01 档案</a>
-        <a href="#works">02 作品</a>
-        <a href="#modules">03 模块</a>
-        <a href="#contact">04 联系</a>
+        <a href="#atlas">02 地图</a>
+        <a href="#works">03 作品</a>
+        <a href="#modules">04 模块</a>
+        <a href="#contact">05 联系</a>
         <a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB ↗</a>
       </nav>
       <div class="footer-side">
         <p class="footer-build">HANDMADE WITH <span>HTML / CSS / JS</span><br>NO FRAMEWORK · NO TRACKING · NO EXTERNAL REQUESTS</p>
-        <p class="footer-fine">个人作品展示。工业终端与战术档案仅为视觉语言，与任何游戏公司无关；所有项目图形均为原创 SVG。</p>
+        <p class="footer-fine">个人作品展示。工业终端与战术档案仅为视觉语言，与任何游戏公司无关；所有项目图形与外景插画均为原创 SVG。</p>
       </div>
     </div>
     <div class="container footer-bottom">

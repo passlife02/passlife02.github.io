@@ -133,6 +133,30 @@
     if (totalEl) totalEl.textContent = modules.reduce(function (sum, mod) { return sum + Number(mod.count || 0); }, 0);
   }
 
+  function renderChannels() {
+    var host = $('#channelGrid');
+    if (!host) return;
+    var channels = Array.isArray(DATA.channels) ? DATA.channels : [];
+    if (!channels.length) return;
+    host.innerHTML = channels.map(function (ch) {
+      var linked = ch.state === 'linked' && ch.url;
+      var tone = String(ch.tone || 'paper').toLowerCase().replace(/[^a-z0-9-]/g, '');
+      var inner =
+        '<span class="channel-code" aria-hidden="true">' + esc(ch.code) + '</span>' +
+        '<span class="channel-info"><small>' + esc(ch.label) + ' / ' + esc(ch.cn) + '</small><strong>' + esc(ch.handle) + '</strong></span>' +
+        '<span class="channel-state">' + (linked ? 'LINKED <i>↗</i>' : '待绑定 <i>＋</i>') + '</span>';
+      if (linked) {
+        return '<a class="channel-card is-linked tone-' + tone + '" href="' + esc(ch.url) + '" target="_blank" rel="noopener" title="' + esc(ch.note || '') + '">' + inner + '</a>';
+      }
+      return '<div class="channel-card is-pending tone-' + tone + '" role="group" aria-label="' + esc(ch.label) + '频道，' + esc(ch.handle) + '" title="' + esc(ch.note || '') + '">' + inner + '</div>';
+    }).join('');
+    var linkedCount = channels.filter(function (ch) { return ch.state === 'linked' && ch.url; }).length;
+    var countEl = $('#channelCount');
+    var totalEl = $('#channelTotal');
+    if (countEl) countEl.textContent = pad2(linkedCount);
+    if (totalEl) totalEl.textContent = pad2(channels.length);
+  }
+
   function renderAll() {
     renderStats();
     renderPrinciples();
@@ -140,6 +164,7 @@
     renderWorks();
     renderArchive();
     renderModules();
+    renderChannels();
     var handle = $('#handleText');
     if (handle && DATA.handle) handle.textContent = DATA.handle;
   }
@@ -147,7 +172,7 @@
   /* ------------------------------------------------------------- opening UI */
 
   var bootDone = false;
-  var BOOT_LOGS = ['MOUNTING FILES', 'READING THE ARCHIVE', 'DRAWING THE EMBLEM', 'READY TO EXPLORE'];
+  var BOOT_LOGS = ['MOUNTING FILES', 'READING THE ARCHIVE', 'DRAWING THE STATION', 'READY TO EXPLORE'];
 
   function prepareHeroEntrance() {
     $$('.hero-enter').forEach(function (el, i) {
@@ -645,18 +670,31 @@
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    // 预渲染 64px 径向渐变 sprite：拖动与绘制都复用同一张纹理。
-    var sprite = document.createElement('canvas');
-    sprite.width = 64;
-    sprite.height = 64;
-    var sctx = sprite.getContext('2d');
-    var grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.2, 'rgba(255,250,220,0.88)');
-    grad.addColorStop(0.5, 'rgba(245,233,78,0.34)');
-    grad.addColorStop(1, 'rgba(245,233,78,0)');
-    sctx.fillStyle = grad;
-    sctx.fillRect(0, 0, 64, 64);
+    // 预渲染 64px 径向渐变 sprite：暗区用白金星屑，浅色区用墨黑星屑 + 信号黄光晕。
+    function makeSprite(isDark) {
+      var c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      var sctx = c.getContext('2d');
+      var g = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      if (isDark) {
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.2, 'rgba(255,250,220,0.88)');
+        g.addColorStop(0.5, 'rgba(245,233,78,0.34)');
+        g.addColorStop(1, 'rgba(245,233,78,0)');
+      } else {
+        g.addColorStop(0, 'rgba(11,15,13,0.94)');
+        g.addColorStop(0.2, 'rgba(11,15,13,0.72)');
+        g.addColorStop(0.5, 'rgba(242,238,0,0.5)');
+        g.addColorStop(1, 'rgba(242,238,0,0)');
+      }
+      sctx.fillStyle = g;
+      sctx.fillRect(0, 0, 64, 64);
+      return c;
+    }
+    var spriteDark = makeSprite(true);
+    var spriteLight = makeSprite(false);
+    var trailDark = true;
 
     var dots = [];
     var MAX_DOTS = 40;
@@ -694,7 +732,7 @@
       ctx.translate(d.x, d.y);
       ctx.rotate(Math.atan2(d.vy, d.vx));
       ctx.globalAlpha = d.alpha * 0.72;
-      ctx.fillStyle = 'rgba(255,255,255,0.58)';
+      ctx.fillStyle = trailDark ? 'rgba(255,255,255,0.58)' : 'rgba(11,15,13,0.62)';
       ctx.beginPath();
       ctx.moveTo(len, 0);
       ctx.lineTo(0, wid);
@@ -709,7 +747,7 @@
       var size = d.r * 8.5;
       ctx.save();
       ctx.globalAlpha = d.alpha * 0.9;
-      ctx.drawImage(sprite, d.x - size / 2, d.y - size / 2, size, size);
+      ctx.drawImage(trailDark ? spriteDark : spriteLight, d.x - size / 2, d.y - size / 2, size, size);
       ctx.restore();
     }
 
@@ -753,6 +791,11 @@
       if (!enabled || document.hidden) { hasPoint = false; return; }
       var x = event.clientX;
       var y = event.clientY;
+      var under = document.elementFromPoint(x, y);
+      trailDark = document.body.classList.contains('is-loading') ||
+        document.body.classList.contains('menu-open') ||
+        document.body.classList.contains('modal-open') ||
+        !!(under && under.closest && under.closest('.works, .site-footer'));
       if (!hasPoint) { px = x; py = y; hasPoint = true; return; }
       var dx = x - px;
       var dy = y - py;

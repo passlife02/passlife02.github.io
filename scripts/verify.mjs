@@ -213,7 +213,14 @@ let browser = null;
 try {
   section('Static delivery');
   await check('entry document + core local assets respond 200', async () => {
-    const needed = ['index.html', 'assets/css/style.css', 'assets/css/overdrive.css', 'assets/js/content.js', 'assets/js/art.js', 'assets/js/app.js', 'assets/fonts/fonts.css', 'assets/fonts/barlow-condensed-800.woff2', 'assets/fonts/noto-sans-sc-900.woff2', 'assets/img/avatar.png', 'assets/img/favicon.svg'];
+    const needed = [
+      'index.html', 'assets/css/style.css', 'assets/css/overdrive.css', 'assets/css/field.css',
+      'assets/js/content.js', 'assets/js/art.js', 'assets/js/app.js', 'assets/js/atlas.js',
+      'assets/fonts/fonts.css', 'assets/fonts/barlow-condensed-800.woff2', 'assets/fonts/noto-sans-sc-900.woff2',
+      'assets/fonts/saira-var.woff2', 'assets/fonts/Saira-OFL.txt',
+      'assets/img/avatar.png', 'assets/img/favicon.svg', 'assets/img/topo-light.svg', 'assets/img/field-station.svg',
+      'scripts/make-topo.mjs', 'assets/img/og-cover.png',
+    ];
     for (const rel of needed) {
       const r = await fetch(new URL(rel, base));
       assert(r.status === 200, `${rel} returned ${r.status}`);
@@ -259,6 +266,11 @@ try {
       sizes: cards.map((c) => (c.className.match(/is-(wide|tall|compact)/) || [])[1]),
       archive: document.querySelectorAll('#archiveList .archive-row').length,
       modules: document.querySelectorAll('#modulesList .module').length,
+      atlasNodes: document.querySelectorAll('#atlasNodes .atlas-node').length,
+      atlasWorks: document.querySelectorAll('#atlasNodes .atlas-node.is-work').length,
+      channels: document.querySelectorAll('#channelGrid .channel-card').length,
+      linkedChannels: document.querySelectorAll('#channelGrid .channel-card.is-linked').length,
+      pendingChannels: document.querySelectorAll('#channelGrid .channel-card.is-pending').length,
       stats: document.querySelectorAll('#heroStats .stat').length,
       principles: document.querySelectorAll('#principles .principle').length,
       moduleTotal: document.getElementById('moduleTotal').textContent,
@@ -284,10 +296,12 @@ try {
     assert(summary.cards === 7, 'work cards: ' + summary.cards);
     assert(summary.archive === 13, 'archive rows: ' + summary.archive);
     assert(summary.modules === 5, 'modules: ' + summary.modules);
+    assert(summary.atlasNodes === 20 && summary.atlasWorks === 7, `atlas nodes ${summary.atlasNodes}, works ${summary.atlasWorks}`);
+    assert(summary.channels === 6 && summary.linkedChannels === 2 && summary.pendingChannels === 4, 'channel console counts changed');
     assert(summary.stats === 4, 'stats: ' + summary.stats);
     assert(summary.principles === 3, 'principles: ' + summary.principles);
     assert(summary.moduleTotal === '19', 'module total: ' + summary.moduleTotal);
-    return '7 works · 13 archive · 5 modules · 4 stats';
+    return '7 works · 13 archive · 20 atlas nodes · 6 channels · 5 modules · 4 stats';
   });
   await check('editorial grid sizes map to wide/tall/compact', async () => {
     assert(JSON.stringify(summary.sizes) === JSON.stringify(['wide', 'tall', 'compact', 'compact', 'compact', 'wide', 'tall']), 'sizes: ' + summary.sizes.join(','));
@@ -295,10 +309,91 @@ try {
   });
   await check('all local fonts and the avatar load', async () => {
     assert(summary.fontsStatus === 'loaded', 'fonts status: ' + summary.fontsStatus);
-    assert(summary.fontFaces.length === 7, 'font faces: ' + summary.fontFaces.length);
+    assert(summary.fontFaces.length === 8, 'font faces: ' + summary.fontFaces.length);
     assert(summary.fontFaces.every((f) => f.status === 'loaded'), 'not every face loaded: ' + JSON.stringify(summary.fontFaces));
+    assert(summary.fontFaces.some((f) => /Saira/i.test(f.family)), 'Saira display face was not registered');
     assert(summary.imagesOk && summary.imageCount >= 1, 'avatar image failed');
-    return '7 self-hosted faces + avatar';
+    return '8 self-hosted faces (incl. Saira) + avatar';
+  });
+  await check('lightfield hero uses self-hosted topo and original vector station', async () => {
+    const hero = await browser.evaluate(`(() => {
+      const section = document.querySelector('.hero-field');
+      const topo = document.querySelector('.hero-field .hero-topo');
+      const img = document.querySelector('.hero-field .station-art img');
+      const back = document.querySelector('.hero-field .hero-visual-back');
+      const card = document.querySelector('.hero-field .station-card');
+      const cs = getComputedStyle(card);
+      return {
+        bg: getComputedStyle(section).backgroundColor,
+        topo: getComputedStyle(topo).backgroundImage,
+        imgOk: !!img && img.complete && img.naturalWidth === 780 && img.naturalHeight === 640,
+        imgSrc: img ? img.getAttribute('src') : '',
+        backBg: getComputedStyle(back).backgroundColor,
+        cardPad: cs.paddingTop + ' ' + cs.paddingRight + ' ' + cs.paddingBottom + ' ' + cs.paddingLeft,
+        cardAspect: cs.aspectRatio,
+        cardW: Math.round(card.getBoundingClientRect().width),
+        cardH: Math.round(card.getBoundingClientRect().height),
+      };
+    })()`);
+    assert(hero.bg === 'rgb(233, 232, 225)', 'hero is not lightfield paper: ' + hero.bg);
+    assert(hero.topo.includes('topo-light.svg'), 'topographic texture missing: ' + hero.topo);
+    assert(hero.imgOk && hero.imgSrc === 'assets/img/field-station.svg', 'original station SVG did not load: ' + JSON.stringify(hero));
+    assert(hero.backBg === 'rgb(242, 238, 0)', 'signal-yellow backing plate missing: ' + hero.backBg);
+    assert(hero.cardPad === '0px 0px 0px 0px', 'station card inherited outer padding: ' + hero.cardPad);
+    assert(hero.cardAspect === 'auto', 'station card kept base aspect-ratio: ' + hero.cardAspect);
+    assert(hero.cardW >= 560, 'desktop illustration too small: ' + hero.cardW);
+    return `paper ${hero.bg} · topo + station ${hero.cardW}×${hero.cardH}`;
+  });
+  await check('atlas maps all 20 repositories and its controls update the dossier', async () => {
+    const atlas = await browser.evaluate(`(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const host = document.getElementById('atlasNodes');
+      const nodes = [...host.querySelectorAll('.atlas-node')];
+      const out = { total: nodes.length, works: nodes.filter((n) => n.classList.contains('is-work')).length };
+      const active = () => host.querySelector('.atlas-node.is-active');
+      const snap = () => ({
+        id: (active() || {}).getAttribute ? active().getAttribute('data-atlas-id') : '',
+        progress: (document.getElementById('atlasProgress') || {}).textContent || '',
+        title: (document.querySelector('#atlasDetail h3') || {}).textContent || '',
+      });
+      out.first = snap();
+      document.getElementById('atlasNext').click(); await wait(130);
+      out.next = { ...snap(), brief: !!document.querySelector('#atlasDetail .atlas-brief'), openers: document.querySelectorAll('#atlasDetail [data-atlas-open]').length, repoLinks: document.querySelectorAll('#atlasDetail a[target="_blank"][rel*="noopener"]').length };
+      document.getElementById('atlasPrev').click(); await wait(130);
+      out.back = snap();
+      nodes[0].focus();
+      nodes[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true })); await wait(130);
+      out.key = { ...snap(), focused: document.activeElement === nodes[1] };
+      nodes[nodes.length - 1].click(); await wait(150);
+      out.last = { ...snap(), archive: nodes[nodes.length - 1].classList.contains('is-archive') };
+      out.ids = nodes.map((n) => n.getAttribute('data-atlas-id'));
+      return out;
+    })()`);
+    assert(atlas.total === 20 && atlas.works === 7, 'atlas node counts: ' + JSON.stringify(atlas));
+    assert(atlas.first.progress === '01 / 20' && atlas.first.id === 'automoth', 'atlas did not start on automoth: ' + JSON.stringify(atlas.first));
+    assert(atlas.next.id === 'ad-delivery-admin' && atlas.next.progress === '02 / 20' && atlas.next.brief && atlas.next.openers === 1 && atlas.next.repoLinks >= 1, 'next button did not advance dossier: ' + JSON.stringify(atlas.next));
+    assert(atlas.back.id === atlas.first.id && atlas.back.progress === '01 / 20' && atlas.back.title === atlas.first.title, 'prev button did not return: ' + JSON.stringify(atlas.back));
+    assert(atlas.key.id === atlas.next.id && atlas.key.focused, 'arrow key did not move the active node: ' + JSON.stringify(atlas.key));
+    assert(atlas.last.progress === '20 / 20' && atlas.last.archive && atlas.last.id === 'clipchef', 'last atlas stop is not the final archive item: ' + JSON.stringify(atlas.last));
+    assert(new Set(atlas.ids).size === 20, 'atlas contains duplicate coordinates');
+    return `20 nodes · next/prev/keyboard/archive selection OK · ${atlas.first.title} → ${atlas.next.title}`;
+  });
+  await check('channel console exposes only honest links and marks pending channels', async () => {
+    const channels = await browser.evaluate(`(() => {
+      const cards = [...document.querySelectorAll('#channelGrid .channel-card')];
+      return {
+        cards: cards.length,
+        linked: cards.filter((c) => c.classList.contains('is-linked')).map((c) => ({ tag: c.tagName, href: c.getAttribute('href'), blank: c.target === '_blank', rel: c.rel })),
+        pending: cards.filter((c) => c.classList.contains('is-pending')).map((c) => ({ tag: c.tagName, href: c.getAttribute('href'), state: (c.querySelector('.channel-state') || {}).textContent || '' })),
+        count: (document.getElementById('channelCount') || {}).textContent || '',
+        total: (document.getElementById('channelTotal') || {}).textContent || '',
+      };
+    })()`);
+    assert(channels.cards === 6 && channels.count === '02' && channels.total === '06', 'channel header incorrect: ' + JSON.stringify(channels));
+    assert(channels.linked.length === 2 && channels.pending.length === 4, 'linked/pending counts: ' + JSON.stringify(channels));
+    assert(channels.linked.every((c) => c.tag === 'A' && c.blank && /noopener/.test(c.rel) && (/^https:\/\/github\.com\/passlife02/.test(c.href) || /^https:\/\/passlife02\.github\.io/.test(c.href))), 'unexpected linked channel: ' + JSON.stringify(channels.linked));
+    assert(channels.pending.every((c) => c.tag !== 'A' && !c.href && /待绑定/.test(c.state)), 'pending channel looks like a live link: ' + JSON.stringify(channels.pending));
+    return '2 live links (GitHub + site) · 4 labelled pending channels · no invented profiles';
   });
   await check('all 20 repositories are linked once, with safe external links', async () => {
     const audit = await browser.evaluate(`(() => {
@@ -491,6 +586,9 @@ try {
       iw: innerWidth, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
       menuDisplay: getComputedStyle(menu).display, navDisplay: getComputedStyle(nav).display,
       cards: document.querySelectorAll('.work-card').length, archive: document.querySelectorAll('.archive-row').length,
+      atlasNodes: document.querySelectorAll('#atlasNodes .atlas-node').length,
+      channels: document.querySelectorAll('#channelGrid .channel-card').length,
+      atlasScroll: (() => { const s = document.getElementById('atlasScroll'); return s ? { sw: s.scrollWidth, cw: s.clientWidth, tab: s.tabIndex } : null; })(),
       trail: getComputedStyle(document.getElementById('trailCanvas')).display,
       bootHidden: document.getElementById('boot').hidden,
       ready: document.body.classList.contains('is-ready'),
@@ -501,6 +599,8 @@ try {
     assert(mobile.sw <= mobile.cw + 1, `overflow ${mobile.sw} > ${mobile.cw}`);
     assert(mobile.menuDisplay !== 'none' && mobile.navDisplay === 'none', `menu=${mobile.menuDisplay} nav=${mobile.navDisplay}`);
     assert(mobile.cards === 7 && mobile.archive === 13, 'content missing on mobile');
+    assert(mobile.atlasNodes === 20 && mobile.channels === 6, 'atlas or channel console missing on mobile');
+    assert(mobile.atlasScroll && mobile.atlasScroll.sw >= mobile.atlasScroll.cw && mobile.atlasScroll.tab === 0, 'atlas should be an accessible horizontal map on mobile: ' + JSON.stringify(mobile.atlasScroll));
     assert(mobile.ready && mobile.bootHidden, 'mobile init incomplete');
     return `menu ${mobile.menuDisplay} · nav ${mobile.navDisplay} · trail ${mobile.trail}`;
   });

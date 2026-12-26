@@ -271,6 +271,74 @@
     },
     works: WORKS,
     archive: ARCHIVE,
-    modules: MODULES
+    modules: MODULES,
+    channels: [
+      {
+        id: 'github',
+        label: 'GitHub',
+        cn: '代码与提交记录',
+        code: 'GH',
+        handle: '@passlife02',
+        url: 'https://github.com/passlife02',
+        state: 'linked',
+        tone: 'yellow',
+        note: '公开仓库、Issue 与每一次仍在长出来的提交。'
+      },
+      {
+        id: 'wechat',
+        label: '微信',
+        cn: 'WECHAT',
+        code: 'WX',
+        handle: '待号主绑定',
+        url: '',
+        state: 'pending',
+        tone: 'green',
+        note: '频道预留：填入真实微信号或二维码图片地址后点亮。'
+      },
+      {
+        id: 'qq',
+        label: 'QQ',
+        cn: 'TENCENT QQ',
+        code: 'QQ',
+        handle: '待号主绑定',
+        url: '',
+        state: 'pending',
+        tone: 'blue',
+        note: '频道预留：填入真实 QQ 号或联系链接后点亮。'
+      },
+      {
+        id: 'douyin',
+        label: '抖音',
+        cn: 'DOUYIN',
+        code: 'DY',
+        handle: '待号主绑定',
+        url: '',
+        state: 'pending',
+        tone: 'cyan',
+        note: '频道预留：填入真实主页地址后点亮。'
+      },
+      {
+        id: 'bilibili',
+        label: '哔哩哔哩',
+        cn: 'BILIBILI',
+        code: 'BL',
+        handle: '待号主绑定',
+        url: '',
+        state: 'pending',
+        tone: 'pink',
+        note: '频道预留：填入真实空间地址后点亮。'
+      },
+      {
+        id: 'site',
+        label: '本站',
+        cn: 'GITHUB PAGES',
+        code: 'WWW',
+        handle: 'passlife02.github.io',
+        url: 'https://passlife02.github.io/',
+        state: 'linked',
+        tone: 'paper',
+        note: '无框架、无追踪、无外部请求的离线友好档案。'
+      }
+    ]
   };
 })();
