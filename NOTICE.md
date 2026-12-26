@@ -12,7 +12,7 @@ The following are original work created for this repository and are released und
 
 ## Design research
 
-The visual direction — dark industrial terminal, tactical dossier cards, acid-yellow highlights, editorial Chinese serif headlines and data-like annotations — was studied from publicly accessible design material:
+The visual direction has gone through two passes. The first was a dark industrial terminal with editorial Chinese serif headlines and data-like annotations. The second, **OVERDRIVE 02** (implemented as the final stylesheet layer `assets/css/overdrive.css`), pushes toward a heavier tactical-warning / dossier-poster language: ultra-black Chinese display type, a red / acid-yellow / black palette, slanted red slabs, hazard stripes, cut corners, hard offset shadows, oversized outlined ghost lettering and palette-inverted hover rows. Both passes were developed from publicly accessible design material and general graphic-design principles:
 
 - [ak-ui design language](https://ak-ui.yyj.moe/guide/design-language) and [design tokens](https://ak-ui.yyj.moe/guide/tokens) by YunYouJun. Read for principles (functional color, asymmetry, typographic hierarchy); no source code, tokens file or showcase imagery was copied.
 - [《我做了一个工业终端风个人主页》](https://flowersink.com/blog/blog-detail/82) by 花墨 / FlowerTerminal. Read for the relationship between terminal framing, restrained motion and personal storytelling; no layout, code, copy or images were copied.
@@ -35,9 +35,10 @@ Bundled WOFF2 subsets are self-hosted for offline reliability and are distribute
 | --- | --- | --- |
 | Barlow Condensed | 700, 800 (Latin subset) | [Google Fonts / The Barlow Project Authors](https://fonts.google.com/specimen/Barlow+Condensed) |
 | JetBrains Mono | 400, 500, 700 (Latin subset) | [Google Fonts / The JetBrains Mono Project Authors](https://fonts.google.com/specimen/JetBrains+Mono) |
-| Noto Serif SC | 700, 900 (display-text subset) | [Google Fonts / Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) |
+| Noto Sans SC | 900 (site-wide Chinese display subset, 721 characters) | [Google Fonts / Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) |
+| Noto Serif SC | 900 (kanji subset for project SVG art) | [Google Fonts / Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) |
 
-Full copyright notices and license bodies for all three families are collected in [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt). The Noto Serif SC subsets contain only the display characters used on this site; body copy falls back to system Chinese serif/sans-serif stacks.
+Full copyright notices and license bodies for all four families are collected in [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt). The Noto Sans SC 900 subset contains the Chinese display/UI characters used across the site (generated from all non-ASCII characters in `index.html`, `content.js` and `art.js`); the Noto Serif SC 900 subset covers only kanji drawn inside project SVG art. Body copy falls back to system Chinese sans-serif stacks.
 
 ## Content snapshot
 

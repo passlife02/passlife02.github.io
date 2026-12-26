@@ -3,5 +3,5 @@
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('./jetbrains-mono-400.woff2') format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url('./jetbrains-mono-500.woff2') format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url('./jetbrains-mono-700.woff2') format('woff2');}
-@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:700;font-display:swap;src:url('./noto-serif-sc-700-0.woff2') format('woff2');}
 @font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:900;font-display:swap;src:url('./noto-serif-sc-900-0.woff2') format('woff2');}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:900;font-display:swap;src:url('./noto-sans-sc-900.woff2') format('woff2');}

@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="docs/screenshots/hero.png" alt="PASSLIFE//02 个人作品档案首页：近黑底、酸性黄与巨型标题" width="100%">
+<img src="docs/screenshots/hero.png" alt="PASSLIFE//02 个人作品档案首页：红黄黑重装战术风格、超厚标题与红板档案封面" width="100%">
 
 # PASSLIFE//02
 
 **把想法，做成能跑的东西。**
 
 `独立开发者 · 创意工程师` 的个人介绍与作品档案。<br>
-工业终端的秩序感 × 战术档案的叙事感 × 一点恰好的玩心。
+**OVERDRIVE 02**：超厚的战术标题 × 红黄黑工业警报 × 一点恰好的玩心。
 
 [**在线访问 →**](https://passlife02.github.io/) · [GitHub @passlife02](https://github.com/passlife02)
 
-![HTML](https://img.shields.io/badge/HTML-CSS-JS-f5e94e?style=flat-square&labelColor=080b0b)
-![Dependencies](https://img.shields.io/badge/runtime_deps-0-8bf6ea?style=flat-square&labelColor=080b0b)
-![Checks](https://img.shields.io/badge/verify-27_passed-8bf6ea?style=flat-square&labelColor=080b0b)
-![License](https://img.shields.io/badge/license-MIT-f5e94e?style=flat-square&labelColor=080b0b)
+![HTML](https://img.shields.io/badge/HTML-CSS-JS-ffe83d?style=flat-square&labelColor=05070b)
+![Dependencies](https://img.shields.io/badge/runtime_deps-0-6fe8ff?style=flat-square&labelColor=05070b)
+![Checks](https://img.shields.io/badge/verify-27_passed-6fe8ff?style=flat-square&labelColor=05070b)
+![License](https://img.shields.io/badge/license-MIT-ff5a4a?style=flat-square&labelColor=05070b)
 
 </div>
 
@@ -43,18 +43,20 @@
   </tr>
 </table>
 
-更多截图：[档案索引](docs/screenshots/archive.png) · [能力模块](docs/screenshots/modules.png) · [桌面整页](docs/screenshots/desktop-full.png) · [手机整页](docs/screenshots/mobile-full.png) · [手机弹层](docs/screenshots/mobile-modal.png)
+更多截图：[红板档案](docs/screenshots/profile.png) · [档案索引](docs/screenshots/archive.png) · [能力模块](docs/screenshots/modules.png) · [桌面整页](docs/screenshots/desktop-full.png) · [手机整页](docs/screenshots/mobile-full.png) · [手机弹层](docs/screenshots/mobile-modal.png)
 
-## 设计语言
+## 设计语言：OVERDRIVE 02
+
+初版停在「安静的工业终端」。第二轮直接把音量推高：`assets/css/style.css` 保留结构与动效，**`assets/css/overdrive.css` 作为最后加载的视觉覆盖层**，把页面重装成一张红、黄、黑三色的战术告示。
 
 | 维度 | 做法 |
 | --- | --- |
-| 底色 | `#080b0b` 近黑底 + 细密网格、噪点、径向扫描线与低对比度刻度，模拟终端显示面 |
-| 主色 | 酸性黄 `#f5e94e` 负责行动与强调；冰青 `#8bf6ea` 标记在线状态；纸白 `#edebe3` 承载长文阅读 |
-| 字体 | 自托管 **Barlow Condensed**（压缩西文标题）、**Noto Serif SC**（重量级中文标题）、**JetBrains Mono**（数据、编号与代码注记） |
-| 版式 | 非对称 12 栏、超大字号、编号系统 `W.01–W.07 / A.08–A.20 / M.01–M.05`、切角与细描边 |
-| 图形 | 徽章、条形码、刻度、每个作品的工程示意图全部是内联 SVG，由 `assets/js/art.js` 生成，无位图依赖 |
-| 节奏 | 冷峻终端的首屏 → 有温度的自我介绍 → 七件作品 → 档案索引 → 方法论 → 突然转白的联系区；用一次高反差完成收束 |
+| 底色 | `#05070b` 近黑底 + 78px 细网格、扫描点阵，以及 `PROFILE / WORKS / MODULES / NOTES` 巨型描边水印 |
+| 主色 | 警报红 `#ff3d2e` 做斜切红板、硬阴影与强调；酸性黄 `#ffe83d` 做高亮词、编号牌和警示条；冰青 `#6fe8ff` 只做少量信息对比；纸白 `#f4f1e9` 承载长文 |
+| 字体 | 自托管 **Noto Sans SC 900** 超厚黑体中文标题 + **Barlow Condensed 700/800** 巨型西文字 + **JetBrains Mono** 数据注记 + **Noto Serif SC 900** 作品图中的和字 |
+| 版式 | 标题整行斜切、关键词黄牌黑字加红色错版影、印章式编号、切角卡片与实心硬阴影；`W.01–W.07 / A.08–A.20 / M.01–M.05` 编号系统不变 |
+| 图形 | 7 张原创工程图仍由 `assets/js/art.js` 生成；新增红板拼贴、黄黑警示条、竖排边注、点阵与 oversized ghost `02`，全部为 CSS / 内联 SVG |
+| 节奏 | 重型大标题首屏 → 红板夹着的白色档案 → 三色强调作品卡 → 整行黄底反色的档案索引 → 巨型水印方法论 → 红黑警示条切进纸白联系区 |
 
 **没有**使用《明日方舟》或任何游戏的客户端文件、角色立绘、Logo、UI 截图、音频或受版权保护的素材。这里借用的是公开可研究的「工业终端 / 战术档案」视觉语法，并全部以自己的文案与图形重新实现。
 
@@ -65,7 +67,8 @@
 - **星屑光标**：桌面上移动指针会留下带四角星、光晕与拖尾的粒子；触摸设备与减少动态效果模式自动关闭。
 - **作品弹层（FLIP）**：从被点击的卡片位置放大到居中档案，支持焦点圈定/恢复、`Esc`、遮罩关闭、方向键切换；移动端变为全屏抽屉。
 - **可复制代号**：点击复制 `passlife02`，Clipboard API 失败时自动回退到 `execCommand('copy')`，并给出可视 Toast。
-- **微动效**：卡片悬停描边与内容切换、标题错位、按钮箭头、扫描线与档案条码；全部由 CSS 与原生 JavaScript 驱动。
+- **悬停重击**：作品卡悬停时按分类换成酸黄 / 冰青 / 橙红实心硬阴影并上移；档案行 hover 整行切为酸黄底黑字反转，带红色竖标。
+- **微动效**：卡片内容切换、标题错位、按钮箭头、扫描线与档案条码；全部由 CSS 与原生 JavaScript 驱动。
 
 ## 体验
 
@@ -89,7 +92,7 @@ python -m http.server 8765
 ```bash
 node scripts/verify.mjs
 
-# 同时把最终截图写到指定目录（README 中的截图即由它生成）
+# 同时把桌面 / 手机整页截图写到指定目录（README 分镜图由整页截图裁切）
 node scripts/verify.mjs --shots docs/screenshots
 ```
 
@@ -112,7 +115,8 @@ node scripts/verify.mjs --shots docs/screenshots
 passlife02.github.io/
 ├─ index.html                  # 语义化页面骨架 + SEO / OG 元信息
 ├─ assets/
-│  ├─ css/style.css            # 设计令牌、版式、动效、响应式
+│  ├─ css/style.css            # 基础设计令牌、版式、动效、响应式
+│  ├─ css/overdrive.css        # OVERDRIVE 02 最终视觉层：红黄黑重装、巨型水印、硬阴影
 │  ├─ js/content.js            # ★ 所有可编辑文案、链接与项目数据
 │  ├─ js/art.js                # 7 个作品的原生 SVG 工程图
 │  ├─ js/app.js                # 渲染、弹层、菜单、光标粒子、复制、时钟
@@ -152,13 +156,14 @@ passlife02.github.io/
 | `repo / live` | 仓库地址与可选的线上 Demo（只有实际可访问才填） |
 | `bullets` | 弹层「实现要点」列表 |
 
-新增公开作品仓库后，同步 `ARCHIVE` 与 `SITE_DATA.stats` 中的数字，再运行 `node scripts/verify.mjs` 检查一致性。若修改导入到 Google Fonts 的展示文字（标题/作品名），需要重新生成 `noto-serif-sc-*.woff2` 子集并更新 `assets/fonts/fonts.css`。
+新增公开作品仓库后，同步 `ARCHIVE` 与 `SITE_DATA.stats` 中的数字，再运行 `node scripts/verify.mjs` 检查一致性。`noto-sans-sc-900.woff2` 已包含全站用到的中文展示用字（721 个字符）；若新增大标题中文，需要用 Google Fonts `text=` 参数重新生成这个子集；若改动作品 SVG 里的和字，再更新 `noto-serif-sc-900.woff2`。字体子集只服务展示层，正文仍走系统中文字体。
 
 ## 设计参考与原创边界
 
-这个站点是一次关于「工业终端风个人主页」的设计研究，而不是对任何现成页面的复刻：
+这个站点经历了两轮设计研究——从「工业终端风个人主页」走到「重型战术告示 / OVERDRIVE 02」——而不是对任何现成页面或游戏的复刻：
 
-- 视觉语法研究：[ak-ui 设计语言](https://ak-ui.yyj.moe/guide/design-language)（[设计令牌](https://ak-ui.yyj.moe/guide/tokens) 同样可公开阅读）、[《我做了一个工业终端风个人主页》](https://flowersink.com/blog/blog-detail/82)（作者花墨，Demo：FlowerTerminal）、[PRTS Design](https://github.com/mooncellwiki/prts-design) 与公开的终端 / 战术 HUD 设计套路。
+- 第一轮视觉语法研究：[ak-ui 设计语言](https://ak-ui.yyj.moe/guide/design-language)（[设计令牌](https://ak-ui.yyj.moe/guide/tokens) 同样可公开阅读）、[《我做了一个工业终端风个人主页》](https://flowersink.com/blog/blog-detail/82)（作者花墨，Demo：FlowerTerminal）、[PRTS Design](https://github.com/mooncellwiki/prts-design) 与公开的终端 / 战术 HUD 设计套路。
+- 第二轮 **OVERDRIVE 02**：把上述研究推向更粗粝、更直给的重型战术档案语法——超厚黑体中文、红黄黑三色套印、黄黑警示条、切角与实心硬阴影、巨型 ghost 字水印、整行反色索引。只借用可公开研究的视觉原则，全部画面元素由本项目重新绘制。
 - 交互参数化实现：光标星屑拖尾与卡片 FLIP 弹层参考了本机 UI 设计知识库中的「粒子光标拖尾」「卡片放大弹窗」条目，按本站的配色、节奏与无障碍要求重新编写。
 - 关于抖音参考：提供的两条视频及收藏/搜索页在未登录抓取时仅返回登录壳或空正文，因此没有把无法核验的视频画面当作设计依据；最终设计来自上述可公开查阅的资料与自己的视觉判断。
 - 所有作品介绍均据 `passlife02` 各仓库 README；全部 SVG 图形、页面文案与代码为本项目原创。参考项目与游戏公司的商标、角色与素材权利归各自所有者，本项目与鹰角网络无关联。
@@ -168,7 +173,7 @@ passlife02.github.io/
 ## License
 
 - **代码、页面文案与原创 SVG 视觉**：MIT © 2026 passlife02，见 [LICENSE](LICENSE)。
-- **Barlow Condensed / JetBrains Mono / Noto Serif SC 字体子集**：SIL Open Font License 1.1，见 [assets/fonts/OFL.txt](assets/fonts/OFL.txt)。
+- **Barlow Condensed / JetBrains Mono / Noto Sans SC / Noto Serif SC 字体子集**：SIL Open Font License 1.1，见 [assets/fonts/OFL.txt](assets/fonts/OFL.txt)。
 - **「明日方舟」「明日方舟：终末地」等名称与相关素材**：归上海鹰角网络科技有限公司所有；本站未使用其任何美术、音频或界面资源。
 
 <div align="center">

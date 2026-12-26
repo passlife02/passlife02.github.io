@@ -213,7 +213,7 @@ let browser = null;
 try {
   section('Static delivery');
   await check('entry document + core local assets respond 200', async () => {
-    const needed = ['index.html', 'assets/css/style.css', 'assets/js/content.js', 'assets/js/art.js', 'assets/js/app.js', 'assets/fonts/fonts.css', 'assets/fonts/barlow-condensed-800.woff2', 'assets/img/avatar.png', 'assets/img/favicon.svg'];
+    const needed = ['index.html', 'assets/css/style.css', 'assets/css/overdrive.css', 'assets/js/content.js', 'assets/js/art.js', 'assets/js/app.js', 'assets/fonts/fonts.css', 'assets/fonts/barlow-condensed-800.woff2', 'assets/fonts/noto-sans-sc-900.woff2', 'assets/img/avatar.png', 'assets/img/favicon.svg'];
     for (const rel of needed) {
       const r = await fetch(new URL(rel, base));
       assert(r.status === 200, `${rel} returned ${r.status}`);
