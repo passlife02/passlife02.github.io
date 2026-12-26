@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f4c77a" stop-opacity=".5"/>
+      <stop offset=".38" stop-color="#d88d45" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#d88d45" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1919"/>
+      <stop offset=".55" stop-color="#101013"/>
+      <stop offset="1" stop-color="#070709"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1a1e"/>
+      <stop offset="1" stop-color="#09090c"/>
+    </linearGradient>
+    <linearGradient id="emberAir" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#825330" stop-opacity="0"/>
+      <stop offset="1" stop-color="#825330" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="goldFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2d28c" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#b27432" stop-opacity=".3"/>
+    </linearGradient>
+    <pattern id="wins" width="26" height="36" patternUnits="userSpaceOnUse">
+      <rect x="5" y="9" width="7" height="13" rx="3.5" fill="#eeb057" opacity=".85"/>
+    </pattern>
+    <pattern id="winsDim" width="34" height="44" patternUnits="userSpaceOnUse">
+      <rect x="6" y="12" width="5" height="10" rx="2.5" fill="#c88f4b" opacity=".52"/>
+    </pattern>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#d9b364" opacity=".18"/>
+    </pattern>
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="blur28"><feGaussianBlur stdDeviation="28"/></filter>
+  </defs>
+
+  <!-- burning haze behind the cathedral -->
+  <circle cx="1004" cy="418" r="318" fill="url(#halo)"/>
+  <circle cx="1004" cy="418" r="212" stroke="#d8b36c" stroke-opacity=".17" stroke-dasharray="2 13"/>
+  <circle cx="1004" cy="418" r="250" stroke="#d8b36c" stroke-opacity=".09"/>
+  <g opacity=".5" fill="url(#dots)"><rect x="520" y="180" width="760" height="560"/></g>
+  <g filter="url(#blur28)" opacity=".78">
+    <ellipse cx="760" cy="250" rx="220" ry="46" fill="#242023"/>
+    <ellipse cx="1180" cy="316" rx="240" ry="52" fill="#211c1c"/>
+    <ellipse cx="960" cy="170" rx="180" ry="34" fill="#1d1a1d"/>
+  </g>
+  <g filter="url(#blur12)" opacity=".55">
+    <path d="M675 827 C690 740 720 692 760 650 C752 700 756 770 790 827Z" fill="url(#emberAir)"/>
+    <ellipse cx="696" cy="806" rx="86" ry="24" fill="#e1662c" opacity=".18"/>
+    <ellipse cx="1330" cy="760" rx="96" ry="22" fill="#d85a29" opacity=".18"/>
+  </g>
+
+  <!-- distant ridges -->
+  <path d="M0 710 L86 650 L142 676 L220 602 L274 636 L354 568 L430 648 L492 612 L552 662 L620 640 L692 686 L760 660 L846 710 L1440 676 L1440 900 L0 900Z" fill="url(#far)" opacity=".88"/>
+
+  <!-- flying silhouettes -->
+  <g fill="#0a0a0c" stroke="#d0a65c" stroke-opacity=".35" stroke-width="1">
+    <g transform="translate(1195 170) scale(.9) rotate(-7)">
+      <path d="M0 0 L28 8 L5 11 L0 24 L-5 11 L-28 8Z"/>
+      <path d="M-13 14 H13M-8 18 H8" stroke-opacity=".65"/>
+    </g>
+    <g transform="translate(1310 232) scale(.55) rotate(4)">
+      <path d="M0 0 L28 8 L5 11 L0 24 L-5 11 L-28 8Z"/>
+      <path d="M-13 14 H13" stroke-opacity=".65"/>
+    </g>
+    <g transform="translate(715 196) scale(.48) rotate(8)" opacity=".7">
+      <path d="M0 0 L28 8 L5 11 L0 24 L-5 11 L-28 8Z"/>
+    </g>
+  </g>
+
+  <!-- far industrial skyline -->
+  <g fill="#0d0d10" opacity=".96">
+    <path d="M474 850 V712 H496 V668 H506 V712 H520 V690 H542 V720 H564 V738 L590 722 V760 H606 V650 H622 V606 H634 V650 H642 V850Z"/>
+    <rect x="548" y="570" width="12" height="82"/>
+    <rect x="580" y="610" width="9" height="116"/>
+    <path d="M1176 850 V702 H1196 V674 H1238 V704 H1258 V640 H1272 V600 H1292 V640 H1298 V696 H1320 V664 H1352 V620 H1368 V664 H1394 V640 H1414 V706 H1440 V850Z"/>
+    <rect x="1238" y="576" width="8" height="76"/>
+    <rect x="1384" y="560" width="6" height="110"/>
+  </g>
+  <g fill="url(#winsDim)">
+    <rect x="528" y="740" width="150" height="90"/>
+    <rect x="1190" y="724" width="220" height="104"/>
+  </g>
+  <g stroke="#c9a55f" stroke-opacity=".38" stroke-width="1.5">
+    <path d="M616 578 C640 570 662 590 684 586 C712 580 732 606 748 610"/>
+    <path d="M1228 588 C1206 574 1180 596 1152 590"/>
+  </g>
+  <g filter="url(#blur12)" fill="#2d2523" opacity=".48">
+    <ellipse cx="626" cy="548" rx="48" ry="20"/>
+    <ellipse cx="604" cy="514" rx="46" ry="22"/>
+    <ellipse cx="646" cy="470" rx="60" ry="24"/>
+    <ellipse cx="1290" cy="580" rx="44" ry="18"/>
+  </g>
+
+  <!-- the cathedral -->
+  <g>
+    <!-- side aisles and flying buttresses -->
+    <path d="M835 856 V590 L895 532 H1113 L1173 590 V856Z" fill="#0b0b0e" stroke="#c9a55f" stroke-opacity=".3" stroke-width="1.6"/>
+    <g stroke="#b89351" stroke-opacity=".46" stroke-width="2">
+      <path d="M836 600 L806 846M869 560 L843 846M1172 600 L1202 846M1139 560 L1165 846"/>
+      <path d="M806 710 Q822 664 844 650M806 786 Q824 734 846 718M1202 710 Q1186 664 1164 650M1202 786 Q1184 734 1162 718"/>
+    </g>
+    <!-- nave -->
+    <path d="M905 856 V476 L1004 270 L1103 476 V856Z" fill="url(#tower)" stroke="#d2ad68" stroke-opacity=".42" stroke-width="2"/>
+    <path d="M1004 250 L964 474 H1044Z" fill="#0c0c0f" stroke="#c9a55f" stroke-opacity=".38" stroke-width="1.6"/>
+    <path d="M1004 158 V252" stroke="#d8b36c" stroke-opacity=".7" stroke-width="2"/>
+    <circle cx="1004" cy="240" r="5" fill="#f3c66f"/>
+    <path d="M986 856 V760 C986 730 1022 730 1022 760 V856Z" fill="#070709" stroke="#c9a55f" stroke-opacity=".5" stroke-width="1.6"/>
+    <!-- towers -->
+    <path d="M841 856 V405 L878 344 H930 L963 405 V856Z" fill="url(#tower)" stroke="#d0aa62" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M865 344 L903 108 L938 344Z" fill="#0a0a0d" stroke="#d0aa62" stroke-opacity=".45" stroke-width="1.8"/>
+    <path d="M880 344 L903 72 L923 344Z" fill="#09090c" stroke="#d0aa62" stroke-opacity=".35" stroke-width="1.2"/>
+    <path d="M903 72 V38M891 52 H915" stroke="#d8b36c" stroke-opacity=".72" stroke-width="2"/>
+    <circle cx="903" cy="34" r="4" fill="#f3c66f"/>
+    <path d="M1046 856 V405 L1080 344 H1132 L1168 405 V856Z" fill="url(#tower)" stroke="#d0aa62" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M1079 344 L1117 96 L1152 344Z" fill="#0a0a0d" stroke="#d0aa62" stroke-opacity=".45" stroke-width="1.8"/>
+    <path d="M1098 344 L1117 58 L1138 344Z" fill="#09090c" stroke="#d0aa62" stroke-opacity=".35" stroke-width="1.2"/>
+    <path d="M1117 58 V22M1104 38 H1130" stroke="#d8b36c" stroke-opacity=".72" stroke-width="2"/>
+    <circle cx="1117" cy="18" r="4" fill="#f3c66f"/>
+    <!-- glowing rose window -->
+    <circle cx="1004" cy="454" r="58" fill="#20130d" stroke="#d2ad68" stroke-width="2.6"/>
+    <circle cx="1004" cy="454" r="45" fill="#351c10" stroke="#e1b45e" stroke-opacity=".85" stroke-width="4" stroke-dasharray="9 4"/>
+    <g stroke="#f0bf67" stroke-opacity=".82" stroke-width="2">
+      <path d="M1004 398 V510M948 454 H1060M965 415 L1043 493M1043 415 L965 493"/>
+      <circle cx="1004" cy="454" r="22"/>
+    </g>
+    <circle cx="1004" cy="454" r="11" fill="#ffbf64"/>
+    <circle cx="1004" cy="454" r="72" stroke="#c9a55f" stroke-opacity=".28" stroke-width="1.4"/>
+    <!-- tall lancet windows -->
+    <g fill="url(#goldFade)" opacity=".86">
+      <path d="M952 592 Q964 550 976 592 V642 H952Z"/>
+      <path d="M1032 592 Q1044 550 1056 592 V642 H1032Z"/>
+      <path d="M987 584 Q1000 536 1013 584 V632 H987Z"/>
+      <path d="M920 690 Q928 660 936 690 V726 H920Z"/>
+      <path d="M1072 690 Q1080 660 1088 690 V726 H1072Z"/>
+    </g>
+    <!-- tower slits -->
+    <g fill="#eaae58" opacity=".8">
+      <rect x="886" y="390" width="5" height="24" rx="2.5"/>
+      <rect x="913" y="390" width="5" height="24" rx="2.5"/>
+      <rect x="886" y="500" width="5" height="24" rx="2.5"/>
+      <rect x="913" y="500" width="5" height="24" rx="2.5"/>
+      <rect x="886" y="610" width="5" height="24" rx="2.5"/>
+      <rect x="913" y="610" width="5" height="24" rx="2.5"/>
+      <rect x="1090" y="390" width="5" height="24" rx="2.5"/>
+      <rect x="1117" y="390" width="5" height="24" rx="2.5"/>
+      <rect x="1090" y="500" width="5" height="24" rx="2.5"/>
+      <rect x="1117" y="500" width="5" height="24" rx="2.5"/>
+      <rect x="1090" y="610" width="5" height="24" rx="2.5"/>
+      <rect x="1117" y="610" width="5" height="24" rx="2.5"/>
+    </g>
+    <path d="M910 856 H1100" stroke="#c9a55f" stroke-opacity=".45" stroke-width="3"/>
+    <path d="M842 856 H1166" stroke="#c9a55f" stroke-opacity=".3" stroke-width="5"/>
+    <g stroke="#d0aa62" stroke-opacity=".28" stroke-width="1.2">
+      <path d="M904 480 L929 430 L941 448 L962 406M1104 480 L1079 430 L1067 448 L1046 406"/>
+      <path d="M930 706 H964M1044 706 H1078M962 748 H992M1016 748 H1046"/>
+    </g>
+    <!-- scaffolding struts -->
+    <g stroke="#e2ba70" stroke-opacity=".2" stroke-width="1">
+      <path d="M1122 470 L1156 470 L1138 500 L1170 500 L1150 548 L1174 548"/>
+      <path d="M1142 470 V560M1160 500 V600"/>
+    </g>
+  </g>
+
+  <!-- ruined earthworks and wire -->
+  <path d="M0 852 C180 838 300 848 472 856 C648 866 752 846 878 852 C1056 862 1228 838 1440 850 V900 H0Z" fill="#070709"/>
+  <path d="M0 864 C240 846 388 862 580 868 C820 876 1010 852 1220 858 C1320 860 1390 854 1440 850" stroke="#c9a55f" stroke-opacity=".35" stroke-width="2"/>
+  <g stroke="#bfa06a" stroke-opacity=".34" stroke-width="1.5">
+    <path d="M0 882 C18 856 40 856 56 882 C74 860 96 860 112 882 C130 855 152 855 170 882 C188 858 212 858 230 882 C248 857 270 857 288 882 C308 858 330 858 350 882 C372 855 394 855 414 882 C434 857 460 857 478 882 C498 858 522 858 542 882 C564 856 590 856 610 882 C632 856 658 856 680 882 C702 856 728 856 748 882 C770 856 794 856 816 882 C838 856 860 856 882 882 C904 856 928 856 948 882 C970 856 994 856 1016 882 C1038 856 1060 856 1080 882 C1104 856 1128 856 1150 882 C1172 856 1196 856 1216 882 C1238 856 1262 856 1284 882 C1306 856 1330 856 1350 882 C1372 856 1398 856 1420 882"/>
+    <path d="M30 900 L60 868M240 900 L272 866M470 900 L500 868M720 900 L748 870M1000 900 L1028 866M1240 900 L1268 868M1420 900 L1420 870"/>
+  </g>
+  <!-- drifting sparks -->
+  <g fill="#f3b15b">
+    <circle cx="704" cy="672" r="2.2" opacity=".8"/><circle cx="742" cy="588" r="1.5" opacity=".6"/>
+    <circle cx="1266" cy="662" r="2" opacity=".7"/><circle cx="1200" cy="520" r="1.4" opacity=".55"/>
+    <circle cx="855" cy="610" r="1.6" opacity=".6"/><circle cx="1138" cy="570" r="1.8" opacity=".65"/>
+    <circle cx="1296" cy="738" r="2.4" opacity=".7"/><circle cx="660" cy="742" r="1.6" opacity=".6"/>
+    <circle cx="922" cy="316" r="1.4" opacity=".65"/><circle cx="1086" cy="282" r="1.8" opacity=".65"/>
+  </g>
+</svg>

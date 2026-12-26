@@ -1,8 +1,10 @@
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('./barlow-condensed-700.woff2') format('woff2');}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('./barlow-condensed-800.woff2') format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('./jetbrains-mono-400.woff2') format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url('./jetbrains-mono-500.woff2') format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url('./jetbrains-mono-700.woff2') format('woff2');}
-@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:900;font-display:swap;src:url('./noto-serif-sc-900-0.woff2') format('woff2');}
 @font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:900;font-display:swap;src:url('./noto-sans-sc-900.woff2') format('woff2');}
+@font-face{font-family:'UnifrakturMaguntia';font-style:normal;font-weight:400;font-display:swap;src:url('./unifraktur-400-normal.woff2') format('woff2');}
 @font-face{font-family:'Saira';font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url('./saira-var.woff2') format('woff2');}
+@font-face{font-family:'Saira Stencil One';font-style:normal;font-weight:400;font-display:swap;src:url('./stencil-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url('./cormorant-600-italic.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:700;font-display:swap;src:url('./cormorant-700-italic.woff2') format('woff2');}
+@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url('./specialelite-400-normal.woff2') format('woff2');}

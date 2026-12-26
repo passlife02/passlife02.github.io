@@ -391,6 +391,41 @@
       '</svg>';
   }
 
+  function archive(u) {
+    return '' +
+      '<svg class="art-svg art-archive" viewBox="0 0 640 360" role="img" aria-label="field archive 档案示意图">' +
+      '<defs>' +
+        '<pattern id="' + u + '-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#d6ad5c" opacity=".26"></circle></pattern>' +
+        '<marker id="' + u + '-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d6ad5c"></path></marker>' +
+      '</defs>' +
+      '<rect x="14" y="14" width="612" height="332" fill="url(#' + u + '-dots)" opacity=".7"></rect>' +
+      '<g fill="none" stroke="#d6ad5c" opacity=".55">' +
+        '<circle cx="500" cy="178" r="118" stroke-width="1"></circle><circle cx="500" cy="178" r="90" stroke-width="1" stroke-dasharray="3 7"></circle><circle cx="500" cy="178" r="62" stroke-width="1.2"></circle>' +
+        '<path d="M500 38V70M500 286V318M360 178H392M608 178H640" stroke-width="1.2"></path>' +
+        '<path d="M410 88L432 110M590 268L568 246M590 88L568 110M410 268L432 246" stroke-width="1"></path>' +
+        '<path d="M22 310H300L326 284H618" stroke-width="1"></path>' +
+      '</g>' +
+      '<circle cx="500" cy="178" r="76" fill="#d6ad5c" opacity=".12"></circle>' +
+      '<path d="M500 112L558 150L538 230H462L442 150Z" fill="none" stroke="#d6ad5c" stroke-width="1.4"></path>' +
+      '<path d="M500 137L529 158L518 206H482L471 158Z" fill="#d6ad5c"></path>' +
+      '<text x="500" y="184" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="800" fill="#0b0c0d">ARCH</text>' +
+      '<text x="22" y="36" class="as-meta">FIELD ARCHIVE / PUBLIC RECORD</text>' +
+      '<text x="618" y="36" text-anchor="end" class="as-meta">ARCHIV <tspan class="as-acid">●</tspan> OPEN</text>' +
+      '<text x="22" y="102" class="as-big">ARCHIVE</text>' +
+      '<text x="22" y="134" class="as-code">REPOSITORY RECORD / SOURCE ATTACHED</text>' +
+      '<g fill="none" stroke="#3c4447">' +
+        '<path d="M22 162H326M22 206H326M22 250H232" stroke-width="1" stroke-dasharray="2 5"></path>' +
+        '<rect x="22" y="176" width="132" height="8" fill="#d6ad5c" stroke="none" opacity=".8"></rect>' +
+        '<rect x="166" y="176" width="76" height="8" fill="#59d8d2" stroke="none" opacity=".65"></rect>' +
+        '<rect x="22" y="220" width="198" height="7" fill="#b5322d" stroke="none" opacity=".8"></rect>' +
+        '<rect x="234" y="220" width="48" height="7" fill="#d6ad5c" stroke="none" opacity=".7"></rect>' +
+      '</g>' +
+      '<text x="22" y="286" class="as-meta">CLICK OPEN / CODE + README + TESTS</text>' +
+      '<text x="22" y="334" class="as-meta">20 PUBLIC REPOSITORIES <tspan class="as-acid">→</tspan> ONE GROWING ARMORY</text>' +
+      '<text x="618" y="334" text-anchor="end" class="as-meta">P.L-02 / 2026</text>' +
+      '</svg>';
+  }
+
   var registry = {
     automoth: automoth,
     holomend: holomend,
@@ -398,7 +433,8 @@
     adpilot: adpilot,
     kotoba: kotoba,
     gateway: gateway,
-    adv: adv
+    adv: adv,
+    archive: archive
   };
 
   window.makeArt = function (kind) {

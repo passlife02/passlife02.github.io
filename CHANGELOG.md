@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## v4.0 — FEUERWERK / 灰烬作战档案（2026-12-26）
+
+**A ground-up rebuild, not another style layer.** In response to feedback that v3 still felt like the same portfolio framework and lacked the dense, theatrical visual language of *Arknights*-style art direction and *Tanya the Evil*-like gothic military atmosphere, the entire page, stylesheet and interaction layer were rewritten.
+
+- **Removed the old stack from the shipped tree** — `style.css`, `overdrive.css`, `field.css`, `app.js`, `atlas.js`, the former observatory/topographic illustrations, old Barlow/Noto Serif/Saira-fallback remarks and the old build-helper were deleted. The new `index.html` loads only `assets/css/ashfront.css`, `content.js`, `art.js`, `warroom.js` and `ashfront.js`.
+- **New visual world** — black ink, warm paper, brass-gold, crimson and cyan; Saira `PASS LIFE 02` poster, UnifrakturMaguntia German blackletter (`Feuerwerk`, `Zum Angriff`, `Dossier`, `Archiv`, `Lagekarte`), Cormorant italic quotations, Special Elite typewriter seals, JetBrains Mono annotations, Noto Sans SC 900 headlines. 10 self-hosted faces, all same-origin.
+- **New original artwork** — hand-authored `assets/img/citadel.svg` (gothic cathedral, rose window, light shafts, industrial skyline, UAVs); rewritten `art.js` with 7 theme illustrations plus a new generic archive artwork; canvas embers in the hero and a new cursor ember/star trail.
+- **Cinematic boot + departure veil** — a ~3 s FEUERWERK opening with crest, blackletter title, live percentage and progress bar, replayable with `?boot=1` / skippable with `?skipboot=1` or reduced motion. Every external link now passes through a full-screen `ABFLUG` / `EXTERN` transfer veil before `window.open`; internal navigation uses a matching `TRANSFER` veil.
+- **Six rebuilt chapters** — hero (`#top`), paper dossier (`#dossier`), dark armory (`#armory`) with roster-driven poster switching, Lagekarte war room (`#warroom`) with 20 coordinates and drag/keyboard pan, Archivregister (`#ledger`) for 13 archive repos, dispatch (`#dispatch`) with six-channel console. Every archive coordinate can now open a full dossier modal with archive artwork.
+- **New interactions** — WebAudio ambient sound toggle (off by default), mobile full-screen numbered menu with active state, focus-trapped modal with inert background and restored focus, navigable war-room pins that auto-pan into view, live UTC+8 clock, scroll progress and section tracking, reveal staging, cursor sparks, poster glints and reduced-motion fallbacks.
+- **New responsive design** — 1440/1920 desktop, 1024/768 tablet, 390/375/360/320 phone widths; mobile roster horizontal scroll, independent war-map strip with stacked panel, two-column channel matrix with the site tile spanning both columns. Verified no horizontal overflow at every tested width.
+- **Verification rewritten** — zero-dependency CDP harness now performs **36 core browser checks** (**37** with `--shots`), including real boot timing, external/internal veil choreography, 7-poster variant switching, modal focus trap/Escape, clipboard feedback, war-room pin navigation and auto-pan, archive modal opening, console/network hygiene, font loading, responsive sweep and reduced motion. Result: **36 passed · 0 failed** (`37/37` with screenshots).
+- **Docs & media** — README, NOTICE, CHANGELOG rewritten for the new system; 14 desktop/mobile screenshots refreshed; `assets/img/og-cover.png` regenerated from the new hero; Bilibili reference videos and open-source design studies documented without shipping third-party assets.
+
+The three earlier passes below are retained as history only; their files are not part of the v4 site.
+
 ## v3.0 — LIGHTFIELD ARCHIVE（2026-12-26）
 
 **The biggest visual jump yet: from a dark tactical poster to a lightfield archive with an original illustrated hero and a working project map.**
