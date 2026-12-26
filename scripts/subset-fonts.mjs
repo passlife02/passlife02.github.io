@@ -14,7 +14,7 @@ import path from 'node:path';
 import process from 'node:process';
 
 const root = path.resolve(import.meta.dirname, '..');
-const sources = ['index.html', 'assets/js/content.js', 'assets/js/art.js', 'assets/js/ark.js', 'assets/js/requiem.js'];
+const sources = ['index.html', 'assets/js/content.js', 'assets/js/art.js', 'assets/js/ark.js', 'assets/js/requiem.js', 'assets/js/stage.js', 'assets/js/frame.js'];
 const chars = new Set();
 for (const rel of sources) {
   const txt = await fsp.readFile(path.join(root, rel), 'utf8');

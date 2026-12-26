@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## v9.0 — FIELD FRAME 画框原画 · 外置导演台（2026-12-26）
+
+针对「v8 的界面控件压住原画、遮住人物」的反馈，重做首屏为**不遮挡的 4:3 画框舞台**：
+
+- **原画零遮挡**：新增 `assets/css/frame.css` + `assets/js/frame.js`；`决战前夜 / 狂犬检录 / 兵棋推演` 三幕原画完整放在 `#odFrame` 的 4:3 画框里，框内只有画与细边，无标题、slash、rune、HUD、按钮或渐变遮罩。旧的 Stage Director 浮层、HUD、拍立得与斜线覆盖全部撤下。框外保留竖排幽灵汉字与描边底字。
+- **外置控制台**：三幕按钮（`.od-dir`）+ 当前幕说明 + 特别干员五维条全部移到画框下方独立 console；点击 / `← → / ↑ ↓ / Home / End` 仍可切幕，`--od-accent` 同步传给标题描边、按钮、HUD 数据条、框线与余烬。
+- **平面立体 / 全幅查看**：画框随指针做轻微 `rotateX/rotateY` 3D 倾斜（`prefers-reduced-motion` 关闭）；新增 `#odZoom`“全幅查看”与原生 `<dialog id=odLightbox>`，可无遮挡看完整原画，支持背景点击 / Esc / 关闭按钮、焦点与滚动锁。
+- **移动端**：390×844 首屏从文案到完整 4:3 原画、caption 与「全幅查看」全部可见；桌面 1440×1000 首屏包含原画、标题文案、三幕控制台、干员 HUD、统计与 SCROLL 提示。
+- **B 站绑定**：`assets/js/content.js` 的 bilibili 频道改为 `linked`，指向号主提供的 UID `411035677`（<https://space.bilibili.com/411035677>），保留昵称 `89577142191_bili`；频道矩阵现为 **06 / 06 LINKED**（GitHub / 微信 / QQ / 抖音 / B 站 / 本站），说明与 README/NOTICE 同步。
+- **验收**：`scripts/verify.mjs` 更新为 **34 项**（新增 FIELD FRAME 几何/可读性/点命中检测、全幅查看 dialog、三幕新配色 / caption 联动），全绿；`scripts/subset-fonts.mjs` 把 `stage.js` / `frame.js` 纳入字符来源并重建 Noto Sans SC 900 子集（936 字符 / 146,580 B）。
+- **文档**：README、NOTICE 更新为 v9；新增 `docs/screenshots/lightbox.png`，刷新 hero / boot / stage / mobile 截图与 OG 封面。
+
 ## v8.0 — CINEMA STAGE 电影主舞台（2026-12-26）
 
 - **首屏重做**：从暗色卡片升级为全幅三幕舞台（`assets/css/stage.css` + `assets/js/stage.js`）——`决战前夜` 冷青、`狂犬检录` 朱红、`兵棋推演` 琥珀；三张原创生成主视觉铺满首屏并叠加扫描线、斜切 wipe、符文、幽灵大字、双色 Canvas 余烬。

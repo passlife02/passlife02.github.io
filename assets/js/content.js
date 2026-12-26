@@ -322,11 +322,11 @@
         label: '哔哩哔哩',
         cn: 'BILIBILI',
         code: 'BL',
-        handle: '89577142191_bili',
-        url: '',
-        state: 'pending',
+        handle: '89577142191_bili · UID 411035677',
+        url: 'https://space.bilibili.com/411035677',
+        state: 'linked',
         tone: 'pink',
-        note: 'B 站昵称 89577142191_bili；等待 UID 或完整空间链接后点亮。'
+        note: '哔哩哔哩 UID 411035677（昵称 89577142191_bili）；点击前往个人空间。'
       },
       {
         id: 'site',

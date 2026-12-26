@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="assets/css/ark.css">
   <link rel="stylesheet" href="assets/css/requiem.css">
   <link rel="stylesheet" href="assets/css/stage.css">
+  <link rel="stylesheet" href="assets/css/frame.css">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body class="is-booting">
@@ -105,26 +106,14 @@
 
     <main id="main">
       <!-- ══════════ 00 / HERO ══════════ -->
-      <!-- ══════════ HERO / CINEMA STAGE v8 ══════════ -->
-      <section class="hero od-stage" id="home" data-section="home" data-plate="keyvisual" aria-label="首页：TANYA 作战终端主舞台">
-        <div class="od-viewport" id="odViewport">
-          <div class="od-bgwrap" aria-hidden="true">
-            <div class="od-plate is-active" data-plate="keyvisual"><img src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt=""></div>
-            <div class="od-plate" data-plate="maddog"><img src="assets/img/gen/mad-dog-boot.webp" width="1536" height="1152" alt=""></div>
-            <div class="od-plate" data-plate="krieg"><img src="assets/img/gen/field-desk.webp" width="1536" height="1152" alt=""></div>
-            <span class="od-veil"></span><span class="od-grain"></span><span class="od-scan"></span><span class="od-sweep"></span><span class="od-wipe"></span>
-            <canvas class="od-embers" id="odEmbers"></canvas>
-            <span class="od-bigkanji" id="odKanji">决战</span>
-            <span class="od-ghost" id="odGhost">KEY VISUAL</span>
-            <span class="od-rail od-rail-l">P.L-02 // MAD DOG PROTOCOL // 20 BUILDS // EST. 2024 //</span>
-            <span class="od-rail od-rail-r">OPERATOR LINK ESTABLISHED // TANYA DEGURECHAFF // FILE 00 //</span>
-            <span class="od-rune r1"></span><span class="od-rune r2"></span><span class="od-rune r3"></span>
-            <i class="od-slash os1"></i><i class="od-slash os2"></i><i class="od-slash os3"></i>
-            <span class="od-corner oc-tl"></span><span class="od-corner oc-tr"></span><span class="od-corner oc-bl"></span><span class="od-corner oc-br"></span>
-          </div>
+      <!-- ══════════ HERO / FIELD FRAME v9 ══════════ -->
+      <section class="hero od-stage od-frame" id="home" data-section="home" data-plate="keyvisual" aria-label="首页：原创同人作战终端">
+        <span class="od-ghost v9-ghost" id="odGhost" aria-hidden="true">KEY VISUAL</span>
+        <canvas class="od-embers v9-embers" id="odEmbers" aria-hidden="true"></canvas>
 
-          <div class="container od-inner">
-            <div class="od-copy">
+        <div class="od-viewport v9-hero" id="odViewport">
+          <div class="container v9-grid">
+            <div class="od-copy v9-copy">
               <p class="od-kicker" data-reveal><i></i><span>TACTICAL PERSONAL TERMINAL</span><b>//</b><em>个人作战终端</em></p>
               <h1 class="od-title" data-reveal aria-label="PASS LIFE 02">
                 <span class="od-t1">PASS</span>
@@ -139,9 +128,39 @@
               </div>
               <div class="od-meta" data-reveal><span>LOC // ONLINE</span><span>ID // PASSLIFE02</span><span>BGM // JUGGERNAUT — SCOTT BUCKLEY</span><span class="od-live"><i></i> SIGNAL // STABLE</span></div>
             </div>
+
+            <div class="v9-visual" aria-label="原创同人主视觉展台">
+              <span class="od-bigkanji v9-kanji" id="odKanji" aria-hidden="true">决战</span>
+              <div class="v9-frame" id="odFrame">
+                <div class="v9-frame-inner">
+                  <div class="od-bgwrap v9-art">
+                    <div class="od-plate is-active" data-plate="keyvisual"><img src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt="原创同人主视觉：决战前夜，银发军官立于燃烧的哥特式都城前"></div>
+                    <div class="od-plate" data-plate="maddog"><img src="assets/img/gen/mad-dog-boot.webp" width="1536" height="1152" alt="原创同人主视觉：狂犬检录，银发军官在火红的天空下放声狂笑"></div>
+                    <div class="od-plate" data-plate="krieg"><img src="assets/img/gen/field-desk.webp" width="1536" height="1152" alt="原创同人主视觉：兵棋推演，烛光下的星盘、军帽与作战地图"></div>
+                    <span class="od-wipe"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="v9-frame-bar">
+                <div><span id="odActNo">ACT 01 / 03</span><b id="odBarTitle">决战前夜</b><em id="odBarSub">THE DEVIL OF THE RHINE</em></div>
+                <button class="v9-zoom" id="odZoom" type="button" aria-haspopup="dialog" aria-controls="odLightbox"><span>全幅查看</span><i aria-hidden="true">↗</i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container v9-console">
+          <div class="od-controls v9-dir" aria-label="主舞台场景切换">
+            <div class="od-dir-head"><span>STAGE DIRECTOR // 场景切换</span><b id="odPlateNo">01 / 03</b></div>
+            <div class="od-dir-btns" role="tablist" aria-label="选择主视觉">
+              <button class="od-dir is-active" type="button" role="tab" aria-selected="true" data-plate="keyvisual" data-kanji="决战" data-ghost="KEY VISUAL" data-no="01 / 03" data-title="决战前夜" data-sub="THE DEVIL OF THE RHINE"><span>01</span><b>决战前夜</b><em>KEY VISUAL</em></button>
+              <button class="od-dir" type="button" role="tab" aria-selected="false" data-plate="maddog" data-kanji="狂犬" data-ghost="MAD DOG" data-no="02 / 03" data-title="狂犬检录" data-sub="MAD DOG PROTOCOL"><span>02</span><b>狂犬检录</b><em>MAD DOG</em></button>
+              <button class="od-dir" type="button" role="tab" aria-selected="false" data-plate="krieg" data-kanji="兵棋" data-ghost="KRIEGSSPIEL" data-no="03 / 03" data-title="兵棋推演" data-sub="KRIEGSSPIEL / FIELD NOTES"><span>03</span><b>兵棋推演</b><em>KRIEGSSPIEL</em></button>
+            </div>
+            <div class="od-dir-note"><span id="odCapTitle">决战前夜</span><em id="odCapSub">THE DEVIL OF THE RHINE</em><i>切换场景只替换画框内的原画，画布外不设覆盖层</i></div>
           </div>
 
-          <aside class="od-hud" aria-label="特别干员档案摘要">
+          <aside class="od-hud v9-hud" aria-label="特别干员档案摘要">
             <div class="od-hud-top"><span><i></i> FILE 00 // SPECIAL GUEST</span><b>★★★★★★</b></div>
             <div class="od-hud-name"><span>TANYA</span><b>DEGURECHAFF</b></div>
             <div class="od-hud-sub"><span>航空魔导士 / SKY CASTER</span><em>THE DEVIL OF THE RHINE</em></div>
@@ -155,16 +174,6 @@
             <p class="od-hud-quote">“我不是在战斗，我是在计算生存的最优解。”</p>
             <div class="od-hud-foot"><span>原创生成视觉 / ORIGINAL AI ART</span><span>P.L-02 / 203RD</span></div>
           </aside>
-
-          <div class="od-controls" aria-label="主舞台场景切换">
-            <div class="od-dir-head"><span>STAGE DIRECTOR // 场景切换</span><b id="odPlateNo">01 / 03</b></div>
-            <div class="od-dir-btns" role="tablist" aria-label="选择主视觉">
-              <button class="od-dir is-active" type="button" role="tab" aria-selected="true" data-plate="keyvisual" data-kanji="决战" data-ghost="KEY VISUAL" data-no="01 / 03" data-title="决战前夜" data-sub="THE DEVIL OF THE RHINE"><span>01</span><b>决战前夜</b><em>KEY VISUAL</em></button>
-              <button class="od-dir" type="button" role="tab" aria-selected="false" data-plate="maddog" data-kanji="狂犬" data-ghost="MAD DOG" data-no="02 / 03" data-title="狂犬检录" data-sub="MAD DOG PROTOCOL"><span>02</span><b>狂犬检录</b><em>MAD DOG</em></button>
-              <button class="od-dir" type="button" role="tab" aria-selected="false" data-plate="krieg" data-kanji="兵棋" data-ghost="KRIEGSSPIEL" data-no="03 / 03" data-title="兵棋推演" data-sub="KRIEGSSPIEL / FIELD NOTES"><span>03</span><b>兵棋推演</b><em>KRIEGSSPIEL</em></button>
-            </div>
-            <div class="od-dir-note"><span id="odCapTitle">决战前夜</span><em id="odCapSub">THE DEVIL OF THE RHINE</em><i>点击切换场景 · 画面将随光标产生视差</i></div>
-          </div>
         </div>
 
         <div class="hero-stats container" data-reveal style="--d:.36s">
@@ -175,6 +184,15 @@
         </div>
         <div class="hero-foot container"><span><i></i> SCROLL TO DEPLOY</span><span>把想法，做成能跑的东西。</span><span>P.L // 02 — 2026</span></div>
       </section>
+
+      <!-- v9 / full-bleed artwork viewer (opened only on demand) -->
+      <dialog class="v9-lightbox" id="odLightbox" aria-labelledby="odLightTitle">
+        <div class="v9-lb-head"><span>FIELD ARCHIVE // ORIGINAL AI ART // P.L-02</span><button class="v9-lb-close" id="odLbClose" type="button">关闭 ESC ×</button></div>
+        <figure class="v9-lb-fig">
+          <img id="odLightImg" src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt="原创同人主视觉：决战前夜">
+          <figcaption><b id="odLightTitle">决战前夜</b><span id="odLightSub">THE DEVIL OF THE RHINE</span><em>原创 AI 生成视觉 · 非官方同人展示 · 画面内无文字 / 无控件</em></figcaption>
+        </figure>
+      </dialog>
 
 <!-- ══════════ 02 / RECORDS ══════════ -->
       <section class="records" id="records" data-section="records" aria-label="作战记录与作品">
@@ -318,9 +336,9 @@
               <div class="cm-deco" aria-hidden="true"><i></i><i></i><i></i><span>TACTICAL CHANNEL // 20 PUBLIC REPOS</span></div>
             </div>
             <div class="channel-panel" data-reveal style="--d:.1s">
-              <div class="channel-head"><span>CHANNEL MATRIX // 频道矩阵</span><b id="channelCount">02 / 06 LINKED</b></div>
+              <div class="channel-head"><span>CHANNEL MATRIX // 频道矩阵</span><b id="channelCount">06 / 06 LINKED</b></div>
               <div class="channel-grid" id="channelGrid"></div>
-        <p class="channel-note"><b>NOTE</b> 微信扫码添加（ID：YF13282189190）；QQ：3621375063；抖音号：37465852161（当前经抖音用户搜索入口进入，公开主页分享链接待补）；哔哩哔哩昵称 89577142191_bili 待补 UID 或空间链接后点亮。频道配置位于 <code>assets/js/content.js</code> 的 <code>channels</code> 字段。</p>
+        <p class="channel-note"><b>NOTE</b> 微信扫码添加（ID：YF13282189190）；QQ：3621375063；抖音号：37465852161（经抖音用户搜索入口进入）；哔哩哔哩 UID 411035677（昵称 89577142191_bili）。频道配置位于 <code>assets/js/content.js</code> 的 <code>channels</code> 字段。</p>
             </div>
           </div>
 
@@ -391,5 +409,6 @@
   <script src="assets/js/ark.js" defer></script>
   <script src="assets/js/requiem.js" defer></script>
   <script src="assets/js/stage.js" defer></script>
+  <script src="assets/js/frame.js" defer></script>
 </body>
 </html>

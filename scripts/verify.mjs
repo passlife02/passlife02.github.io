@@ -286,8 +286,8 @@ try {
   section('Static delivery & source invariants');
   await check('v7 entry + every local asset respond 200', async () => {
     const needed = [
-      'index.html', 'assets/css/ark.css', 'assets/css/requiem.css', 'assets/css/stage.css',
-      'assets/js/content.js', 'assets/js/art.js', 'assets/js/ark.js', 'assets/js/requiem.js', 'assets/js/stage.js',
+      'index.html', 'assets/css/ark.css', 'assets/css/requiem.css', 'assets/css/stage.css', 'assets/css/frame.css',
+      'assets/js/content.js', 'assets/js/art.js', 'assets/js/ark.js', 'assets/js/requiem.js', 'assets/js/stage.js', 'assets/js/frame.js',
       'assets/fonts/fonts.css', 'assets/fonts/saira-var.woff2',
       'assets/fonts/barlow-condensed-500.woff2', 'assets/fonts/barlow-condensed-600.woff2',
       'assets/fonts/barlow-condensed-700.woff2', 'assets/fonts/barlow-condensed-800.woff2',
@@ -308,8 +308,8 @@ try {
   });
   await check('v7 is a single lean terminal: five sections, no operator annex, no legacy framework', async () => {
     const html = read('index.html');
-    assert(html.includes('assets/css/ark.css') && html.includes('assets/css/requiem.css') && html.includes('assets/css/stage.css'), 'v8 css missing');
-    assert(html.includes('assets/js/ark.js') && html.includes('assets/js/requiem.js') && html.includes('assets/js/stage.js'), 'v8 js missing');
+    assert(html.includes('assets/css/ark.css') && html.includes('assets/css/requiem.css') && html.includes('assets/css/stage.css') && html.includes('assets/css/frame.css'), 'v9 css missing');
+    assert(html.includes('assets/js/ark.js') && html.includes('assets/js/requiem.js') && html.includes('assets/js/stage.js') && html.includes('assets/js/frame.js'), 'v9 js missing');
     assert(/<title>[^<]*FEUERWERK[^<]*原创干员终端/.test(html), 'v7 title missing');
     assert(/<html lang="zh-CN"/.test(html) && /<h1[\s>]/.test(html), 'missing zh-CN / h1');
     for (const id of ['home', 'records', 'neural', 'notes', 'modules', 'contact']) assert(html.includes(`id="${id}"`), `section missing: ${id}`);
@@ -442,16 +442,30 @@ try {
     assert(b.ct > a.ct + 0.4 && !b.paused, `audio clock not advancing: ${a.ct} → ${b.ct}`);
     return `${a.dur.toFixed(1)}s · ${a.ct.toFixed(2)} → ${b.ct.toFixed(2)}s · vol ${b.vol.toFixed(2)} · saved on`;
   });
-  await check('hero is the v8 CINEMA STAGE: full-bleed key visual, glass HUD, three scene directors, no annex', async () => {
+  await check('hero is the v9 FIELD FRAME: original art framed and unobstructed, console outside, three scene tabs, no annex', async () => {
     const s = await browser.evaluate(`(() => {
-      const stage = document.querySelector('.od-stage'), art = document.querySelector('.od-plate.is-active img'), hud = document.querySelector('.od-hud');
-      const plates = Array.from(document.querySelectorAll('.od-plate')), dirs = Array.from(document.querySelectorAll('.od-dir'));
-      const hr = hud ? hud.getBoundingClientRect() : null;
+      const stage = document.querySelector('.od-frame'), frame = document.getElementById('odFrame'), inner = document.querySelector('.v9-frame-inner');
+      const art = document.querySelector('.v9-frame .od-plate.is-active img'), hud = document.querySelector('.od-hud');
+      const plates = Array.from(document.querySelectorAll('.v9-frame .od-plate')), dirs = Array.from(document.querySelectorAll('.od-dir'));
+      const fr = frame.getBoundingClientRect(), ir = inner.getBoundingClientRect(), tb = document.querySelector('.topbar').getBoundingClientRect();
+      const bar = document.querySelector('.v9-frame-bar').getBoundingClientRect(), con = document.querySelector('.v9-console').getBoundingClientRect();
+      const hr = hud.getBoundingClientRect(), cr = document.querySelector('.od-controls').getBoundingClientRect(), ac = document.querySelector('.od-dir.is-active');
+      const pts = [[.15, .15], [.5, .5], [.85, .35], [.7, .85]];
+      const hit = pts.map(([a, b]) => document.elementsFromPoint(ir.left + ir.width * a, ir.top + ir.height * b).slice(0, 5).map((e) => ({ tag: e.tagName, cls: typeof e.className === 'string' ? e.className : '', inFrame: frame.contains(e), overlay: !!(e.matches && e.matches('.od-hud, .od-hud *, .od-controls, .od-controls *, .v9-frame-bar, .v9-frame-bar *, .v9-zoom, .od-bigkanji, .od-ghost')) })));
+      const top = hit.every((list) => list.length && list[0].inFrame && !list.some((x) => x.overlay || /od-hud|od-controls|od-dir|v9-frame-bar|v9-zoom|od-bigkanji|od-ghost|od-scan|od-veil|od-rune|od-slash/.test(x.cls)));
       return {
         plate: stage ? stage.dataset.plate : '', accent: stage ? getComputedStyle(stage).getPropertyValue('--od-accent').trim() : '',
-        plates: plates.length, dirs: dirs.map((d) => d.dataset.plate), activeDir: document.querySelector('.od-dir.is-active')?.dataset.plate || '',
-        art: art ? { src: art.getAttribute('src'), w: art.naturalWidth, ok: art.complete, vis: getComputedStyle(art).display } : null,
-        hud: hud ? { w: Math.round(hr.width), h: Math.round(hr.height), op: parseFloat(getComputedStyle(hud).opacity) || 0, vis: getComputedStyle(hud).visibility, text: hud.innerText } : null,
+        plates: plates.length, dirs: dirs.map((d) => d.dataset.plate), activeDir: ac ? ac.dataset.plate : '',
+        activeBg: ac ? getComputedStyle(ac).backgroundColor : '', activeColor: ac ? getComputedStyle(ac).color : '',
+        art: art ? { src: art.getAttribute('src'), w: art.naturalWidth, ok: art.complete } : null,
+        hud: { top: Math.round(hr.top), w: Math.round(hr.width), h: Math.round(hr.height), op: parseFloat(getComputedStyle(hud).opacity) || 0, vis: getComputedStyle(hud).visibility, text: hud.innerText, insideFrame: frame.contains(hud) },
+        controls: { top: Math.round(cr.top), w: Math.round(cr.width), insideFrame: frame.contains(ac) },
+        frame: { top: Math.round(fr.top), bottom: Math.round(fr.bottom), left: Math.round(fr.left), right: Math.round(fr.right), w: Math.round(fr.width), h: Math.round(fr.height) },
+        inner: { w: Math.round(ir.width), h: Math.round(ir.height) }, ratio: +(ir.width / ir.height).toFixed(3),
+        topbarBottom: Math.round(tb.bottom), barTop: Math.round(bar.top), consoleTop: Math.round(con.top), ih: innerHeight, iw: innerWidth,
+        barTitle: document.getElementById('odBarTitle').textContent.trim(), barNo: document.getElementById('odActNo').textContent.trim(),
+        overlayInside: !!frame.querySelector('.od-hud, .od-controls, .od-dir, .od-dir-note, .v9-frame-bar, .od-bigkanji, .od-ghost, .od-slash, .od-rune, .od-scan, .od-veil, .od-grain, .od-sweep'),
+        hit, top, lightboxOpen: document.getElementById('odLightbox').open,
         h1: (document.querySelector('.od-title')?.innerText || '').replace(/\\s+/g, ''),
         secondary: document.querySelector('.od-actions .btn-line')?.getAttribute('href') || '',
         secs: document.querySelectorAll('.hero-stats .hstat').length, oldPostcard: !!document.querySelector('.hero-postcard'), oldArt: !!document.querySelector('.hero-art'),
@@ -461,42 +475,61 @@ try {
     })()`);
     assert(s.plate === 'keyvisual' && s.accent === '#63e5ff' && s.activeDir === 'keyvisual', 'default stage wrong: ' + JSON.stringify(s));
     assert(s.art && s.art.ok && s.art.w > 1000 && /assets\/img\/gen\/keyvisual\.webp$/.test(s.art.src), 'key visual plate missing: ' + JSON.stringify(s.art));
-    assert(s.plates === 3 && s.dirs.length === 3 && s.dirs.join(',') === 'keyvisual,maddog,krieg', 'scene directors wrong: ' + JSON.stringify(s.dirs));
-    const hudText = s.hud ? s.hud.text.replace(/\s+/g, ' ') : '';
-    assert(s.hud && s.hud.vis === 'visible' && s.hud.w > 200 && s.hud.op > 0.8 && /TANYA DEGURECHAFF/.test(hudText) && /ORIGINAL AI ART/.test(hudText), 'glass HUD missing: ' + JSON.stringify(s.hud));
+    assert(s.plates === 3 && s.dirs.join(',') === 'keyvisual,maddog,krieg' && s.barTitle === '决战前夜' && s.barNo === 'ACT 01 / 03', 'scene tabs / frame caption wrong: ' + JSON.stringify(s));
+    assert(s.activeBg === 'rgb(243, 185, 53)' && s.activeColor === 'rgb(9, 13, 16)', 'active stage tab unreadable: ' + JSON.stringify({ bg: s.activeBg, color: s.activeColor }));
+    assert(s.frame.w > 500 && s.frame.h > 380 && Math.abs(s.ratio - 4 / 3) < .025, 'artwork frame is not a complete 4:3 stage: ' + JSON.stringify(s.frame));
+    assert(s.topbarBottom <= s.frame.top + 1 && s.frame.bottom <= s.ih && s.frame.left >= 0 && s.frame.right <= s.iw, 'frame not fully inside first viewport: ' + JSON.stringify({ topbar: s.topbarBottom, frame: s.frame, ih: s.ih }));
+    assert(!s.overlayInside && s.top && s.hit.every((l) => l.every((x) => x.inFrame || !x.overlay)), 'artwork is covered by hero controls: ' + JSON.stringify(s.hit));
+    assert(s.controls.insideFrame === false && s.hud.insideFrame === false && s.consoleTop >= s.frame.bottom && s.barTop >= s.frame.bottom - 1 && s.hud.top >= s.frame.bottom && s.controls.top >= s.frame.bottom, 'director / HUD still sit over artwork: ' + JSON.stringify({ frameBottom: s.frame.bottom, barTop: s.barTop, consoleTop: s.consoleTop, controls: s.controls, hud: s.hud }));
+    const hudText = s.hud.text.replace(/\s+/g, ' ');
+    assert(s.hud.vis === 'visible' && s.hud.w > 200 && s.hud.op > 0.8 && /TANYA DEGURECHAFF/.test(hudText) && /ORIGINAL AI ART/.test(hudText), 'out-of-frame operator HUD missing: ' + JSON.stringify(s.hud));
     assert(s.h1.includes('PASSLIFE') && s.h1.includes('02'), 'stage h1 wrong: ' + s.h1);
     assert(s.secs === 4 && s.secondary === '#modules' && s.reveal === 8, 'hero stats / secondary CTA / reveals wrong: ' + JSON.stringify({ secs: s.secs, secondary: s.secondary, reveal: s.reveal }));
-    assert(!s.oldPostcard && !s.oldArt && !s.operator && !s.imgs.some((x) => /tanya-|operator-full|expression-sheet/i.test(x)), 'legacy hero layers / official renders still present');
-    return 'keyvisual · 3 plates · glass HUD · 8 hero reveals';
+    assert(!s.oldPostcard && !s.oldArt && !s.operator && !s.lightboxOpen && !s.imgs.some((x) => /tanya-|operator-full|expression-sheet/i.test(x)), 'legacy hero layers / official renders still present');
+    return `framed ${s.frame.w}×${s.frame.h} (4:3, 0 overlays) · console at y=${s.consoleTop} · 3 tabs · 8 hero reveals`;
   });
-  await check('CINEMA STAGE scene director: click & keyboard switch all three acts, accent and active plate follow', async () => {
-    const read = () => browser.evaluate(`(() => { const s = document.querySelector('.od-stage'), a = document.querySelector('.od-plate.is-active img'); return { plate: s.dataset.plate, accent: getComputedStyle(s).getPropertyValue('--od-accent').trim(), cap: document.getElementById('odCapTitle').textContent.trim(), sub: document.getElementById('odCapSub').textContent.trim(), no: document.getElementById('odPlateNo').textContent.trim(), kanji: document.getElementById('odKanji').textContent.trim(), ghost: document.getElementById('odGhost').textContent.trim(), active: document.querySelector('.od-dir.is-active').dataset.plate, selected: Array.from(document.querySelectorAll('.od-dir')).filter((d) => d.getAttribute('aria-selected') === 'true').length, src: a ? a.getAttribute('src') : '', ok: !!(a && a.complete && a.naturalWidth > 1000) }; })()`);
+  await check('FIELD FRAME scene director: click & keyboard switch all three acts; accent, frame caption and console follow', async () => {
+    const read = () => browser.evaluate(`(() => { const s = document.querySelector('.od-stage'), a = document.querySelector('.od-plate.is-active img'); return { plate: s.dataset.plate, accent: getComputedStyle(s).getPropertyValue('--od-accent').trim(), cap: document.getElementById('odCapTitle').textContent.trim(), sub: document.getElementById('odCapSub').textContent.trim(), no: document.getElementById('odPlateNo').textContent.trim(), barTitle: document.getElementById('odBarTitle').textContent.trim(), barSub: document.getElementById('odBarSub').textContent.trim(), barNo: document.getElementById('odActNo').textContent.trim(), kanji: document.getElementById('odKanji').textContent.trim(), ghost: document.getElementById('odGhost').textContent.trim(), active: document.querySelector('.od-dir.is-active').dataset.plate, selected: Array.from(document.querySelectorAll('.od-dir')).filter((d) => d.getAttribute('aria-selected') === 'true').length, src: a ? a.getAttribute('src') : '', ok: !!(a && a.complete && a.naturalWidth > 1000) }; })()`);
     await browser.click('.od-dir[data-plate="maddog"]');
     await sleep(1100);
     let s = await read(), act = 'click';
-    assert(s.plate === 'maddog' && s.active === 'maddog' && s.selected === 1 && s.accent === '#ff4d3a' && s.cap === '狂犬检录' && s.kanji === '狂犬' && s.ghost === 'MAD DOG' && s.no === '02 / 03' && /mad-dog-boot\.webp$/.test(s.src) && s.ok, 'MAD DOG act failed: ' + JSON.stringify(s));
+    assert(s.plate === 'maddog' && s.active === 'maddog' && s.selected === 1 && s.accent === '#ff4d3a' && s.cap === '狂犬检录' && s.kanji === '狂犬' && s.ghost === 'MAD DOG' && s.no === '02 / 03' && s.barTitle === '狂犬检录' && s.barSub === 'MAD DOG PROTOCOL' && s.barNo === 'ACT 02 / 03' && /mad-dog-boot\.webp$/.test(s.src) && s.ok, 'MAD DOG act failed: ' + JSON.stringify(s));
     await browser.evaluate(`document.querySelector('.od-dir.is-active').focus()`);
     await browser.key('ArrowRight', 'ArrowRight', 39);
     await sleep(1100);
     s = await read(); act = 'keyboard';
-    assert(s.plate === 'krieg' && s.active === 'krieg' && s.selected === 1 && s.accent === '#f3b935' && s.cap === '兵棋推演' && s.kanji === '兵棋' && s.ghost === 'KRIEGSSPIEL' && s.no === '03 / 03' && /field-desk\.webp$/.test(s.src) && s.ok, 'KRIEGSSPIEL act via keyboard failed: ' + JSON.stringify(s));
+    assert(s.plate === 'krieg' && s.active === 'krieg' && s.selected === 1 && s.accent === '#f3b935' && s.cap === '兵棋推演' && s.kanji === '兵棋' && s.ghost === 'KRIEGSSPIEL' && s.no === '03 / 03' && s.barTitle === '兵棋推演' && s.barNo === 'ACT 03 / 03' && /field-desk\.webp$/.test(s.src) && s.ok, 'KRIEGSSPIEL act via keyboard failed: ' + JSON.stringify(s));
     await browser.click('.od-dir[data-plate="keyvisual"]');
     await sleep(1100);
     s = await read();
-    assert(s.plate === 'keyvisual' && s.active === 'keyvisual' && s.selected === 1 && s.accent === '#63e5ff' && s.cap === '决战前夜' && s.kanji === '决战' && /keyvisual\.webp$/.test(s.src) && s.ok, 'return to KEY VISUAL failed: ' + JSON.stringify(s));
+    assert(s.plate === 'keyvisual' && s.active === 'keyvisual' && s.selected === 1 && s.accent === '#63e5ff' && s.cap === '决战前夜' && s.kanji === '决战' && s.barTitle === '决战前夜' && /keyvisual\.webp$/.test(s.src) && s.ok, 'return to KEY VISUAL failed: ' + JSON.stringify(s));
     return `click → maddog · ArrowRight → krieg · click → keyvisual (${act})`;
   });
-  await check('stage layers: legacy hero art is gone, od ember canvas is painted and three plates cover the stage', async () => {
+  await check('v9 全幅查看: on-demand full artwork dialog follows the active act, fits the viewport and ESC restores the page', async () => {
+    await browser.click('#odZoom');
+    await sleep(420);
+    let s = await browser.evaluate(`(() => { const d = document.getElementById('odLightbox'), im = document.getElementById('odLightImg'), r = d.getBoundingClientRect(); return { open: d.open, modal: d.matches(':modal'), lock: document.documentElement.classList.contains('lightbox-open'), title: document.getElementById('odLightTitle').textContent.trim(), src: im.getAttribute('src'), imgOk: im.complete && im.naturalWidth > 1000, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], iw: innerWidth, ih: innerHeight, backdrop: getComputedStyle(d, '::backdrop').backgroundColor }; })()`);
+    assert(s.open && s.modal && s.lock && s.title === '决战前夜' && /assets\/img\/gen\/keyvisual\.webp$/.test(s.src) && s.imgOk, 'artwork viewer did not open: ' + JSON.stringify(s));
+    assert(s.rect[0] >= 0 && s.rect[1] >= 0 && s.rect[0] + s.rect[2] <= s.iw + 1 && s.rect[1] + s.rect[3] <= s.ih + 1, 'artwork viewer overflows viewport: ' + JSON.stringify(s));
+    await browser.key('Escape', 'Escape', 27);
+    await sleep(320);
+    s = await browser.evaluate(`(() => { const d = document.getElementById('odLightbox'); return { open: d.open, lock: document.documentElement.classList.contains('lightbox-open'), focus: document.activeElement && document.activeElement.id }; })()`);
+    assert(!s.open && !s.lock, 'ESC did not close artwork viewer: ' + JSON.stringify(s));
+    return 'dialog #odLightbox · 全幅原画 4:3 · ESC closes & restores scroll';
+  });
+  await check('stage layers: legacy hero art is gone, ember canvas is painted behind the copy, three plates live inside the 4:3 frame', async () => {
     const s = await browser.evaluate(`(() => {
       const c = document.getElementById('odEmbers'); let painted = false, cw = 0, ch = 0;
       if (c) { cw = c.width; ch = c.height; try { const d = c.getContext('2d').getImageData(0, 0, Math.min(cw, 500), Math.min(ch, 700)).data; for (let i = 3; i < d.length; i += 4) { if (d[i]) { painted = true; break; } } } catch (e) {} }
-      const plates = Array.from(document.querySelectorAll('.od-plate')).map((p) => { const r = p.getBoundingClientRect(); return { plate: p.dataset.plate, w: Math.round(r.width), h: Math.round(r.height), op: parseFloat(getComputedStyle(p).opacity) || 0 }; });
+      const frame = document.getElementById('odFrame'), fr = frame.getBoundingClientRect();
+      const plates = Array.from(document.querySelectorAll('.od-plate')).map((p) => { const r = p.getBoundingClientRect(); return { plate: p.dataset.plate, w: Math.round(r.width), h: Math.round(r.height), left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom) }; });
       const hero = document.getElementById('home').getBoundingClientRect();
-      return { oldHero: !!document.querySelector('.hero-art'), oldBg: !!document.querySelector('.hero-art, .hero-bgimg'), oldEmbers: !!document.querySelector('.hero-embers'), sparks: !!document.getElementById('sparkCanvas'), canvas: !!c, cw, ch, painted, plates, hero: [Math.round(hero.width), Math.round(hero.height)] };
+      return { oldHero: !!document.querySelector('.hero-art'), oldBg: !!document.querySelector('.hero-art, .hero-bgimg'), oldEmbers: !!document.querySelector('.hero-embers'), sparks: !!document.getElementById('sparkCanvas'), canvas: !!c, cw, ch, painted, plates, hero: [Math.round(hero.width), Math.round(hero.height)], frame: { left: fr.left, right: fr.right, top: fr.top, bottom: fr.bottom, w: Math.round(fr.width), h: Math.round(fr.height) } };
     })()`);
     assert(!s.oldHero && !s.oldBg && !s.oldEmbers && !s.sparks, 'legacy hero layers returned: ' + JSON.stringify(s));
-    assert(s.canvas && s.cw > 300 && s.ch > 200 && s.painted && s.plates.length === 3 && s.plates.every((p) => p.w >= s.hero[0] - 2 && p.h > 400), 'stage layers incomplete: ' + JSON.stringify(s));
-    return `canvas ${s.cw}×${s.ch} painted · ${s.plates.length} full-bleed plates · hero ${s.hero[0]}×${s.hero[1]}`;
+    assert(s.canvas && s.cw > 300 && s.ch > 200 && s.painted && s.plates.length === 3 && s.plates.every((p) => p.w >= s.frame.w - 30 && p.h >= s.frame.h - 40 && p.left >= s.frame.left && p.right <= s.frame.right + 1 && p.top >= s.frame.top && p.bottom <= s.frame.bottom + 1), 'framed plates incomplete: ' + JSON.stringify(s));
+    assert(s.plates.every((p) => p.w < s.hero[0] - 100), 'plates must not be full-bleed any more: ' + JSON.stringify(s.plates));
+    return `canvas ${s.cw}×${s.ch} painted behind content · ${s.plates.length} plates in ${s.frame.w}×${s.frame.h} frame (not full-bleed)`;
   });
   await check('floating score dock appears after hero, pauses/resumes with persisted state', async () => {
     await browser.evaluate(`window.scrollTo({ top: document.getElementById('records').offsetTop + Math.round(innerHeight * .55), left: 0, behavior: 'instant' })`);
@@ -646,7 +679,7 @@ try {
     assert(/地图上的每一个坐标/.test(s.quote), 'interlude quote missing');
     return 'field-desk.webp loaded · back to #neural';
   });
-  await check('modules + channels: 5 rows, 13 ledger links, 6 channels (5 linked, 1 honest pending), copy feedback', async () => {
+  await check('modules + channels: 5 rows, 13 ledger links, 6 channels (06 linked, Bilibili bound), copy feedback', async () => {
     const s = await browser.evaluate(`(() => {
       const rows = Array.from(document.querySelectorAll('#modList .mod-row')), counts = rows.map((r) => (r.querySelector('.mod-n') || r).textContent.trim());
       const ch = Array.from(document.querySelectorAll('#channelGrid .channel')), linked = ch.filter((c) => c.tagName === 'A' && c.classList.contains('linked') || c.tagName === 'A'), pending = ch.filter((c) => c.classList.contains('is-pending'));
@@ -655,18 +688,18 @@ try {
       return { rows: rows.length, counts, ledger: document.querySelectorAll('#ledgerList .ledger-row').length, channels: ch.length, linked: linked.length, pending: pending.length, site: !!document.querySelector('#channelGrid .is-site'), countLabel: document.getElementById('channelCount').textContent.trim(), noteDisplay: ncs.display, noteH: Math.round(nr.height), noteText: note.innerText.slice(0, 34), items };
     })()`);
     assert(s.rows === 5 && s.ledger === 13, `modules/ledger counts wrong: ${JSON.stringify(s)}`);
-    assert(s.channels === 6 && s.linked === 5 && s.pending === 1 && s.site && /05 \/ 06 LINKED/.test(s.countLabel), 'channels wrong: ' + JSON.stringify(s));
+    assert(s.channels === 6 && s.linked === 6 && s.pending === 0 && s.site && /06 \/ 06 LINKED/.test(s.countLabel), 'channels wrong: ' + JSON.stringify(s));
     assert(s.noteDisplay === 'block' && s.noteH > 20 && s.noteText.includes('NOTE'), 'channel note is not a normal flowing block: ' + JSON.stringify(s));
     const ch = Object.fromEntries(s.items.map((c) => [c.id, c]));
     assert(ch.WX && ch.WX.tag === 'A' && /assets\/img\/wechat-qr\.png$/.test(ch.WX.href || '') && /YF13282189190/.test(ch.WX.text) && !ch.WX.pending, 'WeChat binding wrong: ' + JSON.stringify(ch.WX));
     assert(ch.QQ && ch.QQ.tag === 'A' && /^https:\/\/wpa\.qq\.com\//.test(ch.QQ.href || '') && /3621375063/.test(ch.QQ.text), 'QQ binding wrong: ' + JSON.stringify(ch.QQ));
     assert(ch.DY && ch.DY.tag === 'A' && /douyin\.com\/search\/37465852161/.test(ch.DY.href || '') && /37465852161/.test(ch.DY.text), 'Douyin binding wrong: ' + JSON.stringify(ch.DY));
-    assert(ch.BL && ch.BL.pending && ch.BL.tag === 'DIV' && /89577142191_bili/.test(ch.BL.text) && !ch.BL.href, 'Bilibili should stay honest pending with username: ' + JSON.stringify(ch.BL));
+    assert(ch.BL && !ch.BL.pending && ch.BL.tag === 'A' && /89577142191_bili/.test(ch.BL.text) && /411035677/.test(ch.BL.text) && ch.BL.href === 'https://space.bilibili.com/411035677', 'Bilibili should be bound to the real UID 411035677: ' + JSON.stringify(ch.BL));
     await browser.click('#copyBtn');
     await sleep(450);
     const c = await browser.evaluate(`({ toast: document.getElementById('toast').textContent, shown: document.getElementById('toast').classList.contains('is-show'), label: document.querySelector('#copyBtn span').textContent, clip: '' })`);
     assert(c.shown && /passlife02/.test(c.toast) && /已复制|失败/.test(c.toast), 'copy feedback missing: ' + JSON.stringify(c));
-    return `5 modules · 13 ledger · 6 channels (05 linked / 01 pending) · ${c.label} · ${c.toast}`;
+    return `5 modules · 13 ledger · 6 channels (06 linked / 00 pending) · ${c.label} · ${c.toast}`;
   });
 
   section('Mobile — MAD DOG boot, layout, menu, deck & channels (390 × 844)');
@@ -744,7 +777,7 @@ try {
     const n = await browser.evaluate(`(() => { const c = document.getElementById('neuralCanvas'), r = c.getBoundingClientRect(), v = document.getElementById('npPrev'), w = document.getElementById('npNext'); return { cw: Math.round(r.width), cwRight: Math.round(r.right), prevL: Math.round(v.getBoundingClientRect().left), nextR: Math.round(w.getBoundingClientRect().right), iw: innerWidth, pos: document.getElementById('npPos').textContent.trim(), count: document.getElementById('npPos').textContent.split('/')[1].trim() }; })()`);
     assert(n.count === '20' && n.cwRight <= n.iw + 1 && n.prevL >= 0 && n.nextR <= n.iw + 1, 'mobile neural overflow: ' + JSON.stringify(n));
     const s = await browser.evaluate(`(() => { const ch = Array.from(document.querySelectorAll('#channelGrid .channel')), site = document.querySelector('#channelGrid .is-site').getBoundingClientRect(), note = document.querySelector('.channel-note'), nr = note.getBoundingClientRect(), cs = getComputedStyle(note); return { channels: ch.length, linked: ch.filter((c) => c.tagName === 'A').length, pending: ch.filter((c) => c.classList.contains('is-pending')).length, siteW: Math.round(site.width), gridW: Math.round(document.getElementById('channelGrid').getBoundingClientRect().width), noteDisplay: cs.display, noteH: Math.round(nr.height), noteR: Math.round(nr.right), sw: document.documentElement.scrollWidth, iw: innerWidth }; })()`);
-    assert(s.channels === 6 && s.linked === 5 && s.pending === 1 && s.siteW > s.gridW * .86 && s.noteDisplay === 'block' && s.noteR <= s.iw + 1 && s.sw <= s.iw, 'mobile channels wrong: ' + JSON.stringify(s));
+    assert(s.channels === 6 && s.linked === 6 && s.pending === 0 && s.siteW > s.gridW * .86 && s.noteDisplay === 'block' && s.noteR <= s.iw + 1 && s.sw <= s.iw, 'mobile channels wrong: ' + JSON.stringify(s));
     await browser.click('#copyBtn');
     await sleep(450);
     const c = await browser.evaluate(`({ shown: document.getElementById('toast').classList.contains('is-show'), toast: document.getElementById('toast').textContent, label: document.querySelector('#copyBtn span').textContent })`);
@@ -799,16 +832,30 @@ try {
     await browser.metrics(1440, 1000, false);
     await browser.goto(base + '?skipboot=1&verify=shots', { waitBoot: false });
     await browser.forceReveal();
+    await browser.evaluate(`(() => { const st = document.createElement('style'); st.textContent = '#toast,#bgmDock{display:none!important}'; document.head.appendChild(st); return true; })()`);
     await browser.evaluate(`(() => { const a = document.getElementById('requiemAudio'); if (a) { try { a.pause(); } catch (e) {} } const d = document.getElementById('bgmDock'); if (d) d.style.display = 'none'; const t = document.getElementById('toast'); if (t) t.classList.remove('is-show'); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); return true; })()`);
     await sleep(420);
     await browser.shot('desktop-full.png', true);
     await browser.shot('hero.png');
     const full = fs.readFileSync(path.join(shotsDir, 'hero.png'));
     assert(full.length > 20000, 'hero shot unexpectedly tiny');
+    for (const act of ['maddog', 'krieg']) {
+      await browser.click(`.od-dir[data-plate="${act}"]`);
+      await sleep(1150);
+      await browser.shot(`stage-${act}.png`);
+    }
+    await browser.click('#odZoom');
+    await sleep(450);
+    await browser.shot('lightbox.png');
+    await browser.click('#odLbClose');
+    await sleep(250);
+    await browser.click('.od-dir[data-plate="keyvisual"]');
+    await sleep(950);
 
     await browser.metrics(390, 844, true);
     await browser.goto(base + '?skipboot=1&verify=shots-mobile', { waitBoot: false });
     await browser.forceReveal();
+    await browser.evaluate(`(() => { const st = document.createElement('style'); st.textContent = '#toast,#bgmDock{display:none!important}'; document.head.appendChild(st); return true; })()`);
     await browser.evaluate(`(() => { const d = document.getElementById('bgmDock'); if (d) d.style.display = 'none'; const t = document.getElementById('toast'); if (t) t.classList.remove('is-show'); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); return true; })()`);
     await sleep(420);
     await browser.shot('mobile-hero.png');
