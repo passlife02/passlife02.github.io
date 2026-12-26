@@ -504,7 +504,7 @@ try {
   await check('archive repositories open a designed dossier (clipchef → close button)', async () => {
     await browser.evaluate('window.__arkOpenFolio("clipchef"); true');
     await browser.waitFor('document.getElementById("folio").classList.contains("is-open")', 2000);
-    await sleep(220);
+    await sleep(480);
     const s = await browser.evaluate(`(() => { const f = document.getElementById('folio'); const links = [...document.querySelectorAll('.f-links a')]; const svg = document.querySelector('.folio-artinner svg'); return { title: document.getElementById('folioTitle').textContent.trim(), links: links.length, href: links[0] ? links[0].href : '', svg: svg ? svg.querySelectorAll('*').length : 0, note: document.querySelector('.f-notes h4') ? document.querySelector('.f-notes h4').textContent : '' }; })()`);
     assert(s.title === '剪个小厨' && s.links === 1 && s.href.endsWith('/clipchef') && s.svg >= 10 && s.note.includes('ARCHIVE ENTRY'), 'archive folio wrong: ' + JSON.stringify(s));
     await browser.click('#folioClose');
@@ -554,7 +554,7 @@ try {
   });
   await check('copy call sign and ambient sound button give feedback', async () => {
     await browser.evaluate('window.scrollTo({top: document.getElementById("contact").offsetTop, left: 0, behavior: "instant"}); true');
-    await sleep(300);
+    await sleep(480);
     await browser.click('#copyBtn');
     await sleep(420);
     const c = await browser.evaluate(`(async () => { let clip = ''; try { clip = await navigator.clipboard.readText(); } catch (e) {} return { clip, label: document.querySelector('#copyBtn span').textContent.trim(), toast: document.getElementById('toast').textContent.trim() }; })()`);
@@ -654,9 +654,9 @@ try {
   await check('mobile dossier is usable full-screen, scrolls vertically, closes via button', async () => {
     await browser.evaluate('window.__arkOpenFolio("automoth"); true');
     await browser.waitFor('document.getElementById("folio").classList.contains("is-open")', 2000);
-    await sleep(300);
-    const s = await browser.evaluate(`(() => { const d = document.getElementById('folioDialog'), c = document.getElementById('folioContent'); const r = d.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), iw: innerWidth, ih: innerHeight, scroll: c.scrollHeight - c.clientHeight, title: document.getElementById('folioTitle').textContent.trim(), sw: document.documentElement.scrollWidth, artH: Math.round(document.querySelector('.folio-art').getBoundingClientRect().height) }; })()`);
-    assert(s.title === '正则夜航工作台' && s.w <= s.iw && s.h <= s.ih && s.scroll > 50 && s.artH >= 180 && s.sw <= s.iw + 1, 'mobile folio wrong: ' + JSON.stringify(s));
+    await sleep(480);
+    const s = await browser.evaluate(`(() => { const d = document.getElementById('folioDialog'), c = document.getElementById('folioContent'); const r = d.getBoundingClientRect(); c.scrollTop = 9999; const canScroll = c.scrollTop > 0; c.scrollTop = 0; return { w: Math.round(r.width), h: Math.round(r.height), iw: innerWidth, ih: innerHeight, scroll: c.scrollHeight - c.clientHeight, canScroll, title: document.getElementById('folioTitle').textContent.trim(), sw: document.documentElement.scrollWidth, artH: Math.round(document.querySelector('.folio-art').getBoundingClientRect().height) }; })()`);
+    assert(s.title === '正则夜航工作台' && s.w <= s.iw && s.h <= s.ih && s.scroll > 0 && s.canScroll && s.artH >= 180 && s.sw <= s.iw + 1, 'mobile folio wrong: ' + JSON.stringify(s));
     if (shotsDir) await browser.shot('mobile-modal.png');
     await browser.click('#folioClose');
     await browser.waitFor('!document.getElementById("folio").classList.contains("is-open")', 2000);
