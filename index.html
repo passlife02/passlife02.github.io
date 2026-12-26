@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060709">
   <title>PASSLIFE // 02 — FEUERWERK · 原创干员终端</title>
-  <meta name="description" content="PASSLIFE // 02 是独立开发者 passlife02 的原创干员终端：七件主打作品、二十处技术坐标、原创 AI 同人视觉与原创合成配乐。非官方、纯前端、零框架。">
+<meta name="description" content="PASSLIFE // 02 是独立开发者 passlife02 的原创干员终端：七件主打作品、二十处技术坐标、原创 AI 同人视觉，配乐为 Scott Buckley 的 CC-BY 4.0 作品《Juggernaut》。非官方、纯前端、零框架。">
   <meta property="og:title" content="PASSLIFE // 02 — FEUERWERK · 原创干员终端">
-  <meta property="og:description" content="七件主打作品、二十处技术坐标、原创 AI 同人视觉与原创合成配乐。把想法，锻造成能运行的兵器。">
+<meta property="og:description" content="七件主打作品、二十处技术坐标、原创 AI 同人视觉，配乐为 Scott Buckley 的 CC-BY 4.0 作品《Juggernaut》。把想法，锻造成能运行的兵器。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://passlife02.github.io/">
   <meta property="og:image" content="https://passlife02.github.io/assets/img/og-cover.png">
@@ -23,51 +23,43 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <!-- ══════════ BOOT / 登录画面：Arknights-style Tanya ══════════ -->
-  <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="终端启动画面：特别干员谭雅·德古雷查夫">
-    <div class="boot-bg" aria-hidden="true">
-      <span class="boot-burst"></span>
-      <span class="boot-panel boot-panel-a"></span>
-      <span class="boot-panel boot-panel-b"></span>
-      <span class="boot-ghost">TANYA</span>
-    </div>
-    <figure class="boot-art" aria-hidden="true">
-      <img class="boot-key" src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt="">
-      <span class="boot-scan"></span>
-      <span class="boot-vignette"></span>
+  <!-- ══════════ BOOT / 狂犬协议 MAD DOG PROTOCOL ══════════ -->
+  <div class="boot boot-md" id="boot" role="dialog" aria-modal="true" aria-label="终端启动检录：狂犬协议">
+    <figure class="md-art" aria-hidden="true">
+      <img class="md-key" src="assets/img/gen/mad-dog-boot.webp" width="1536" height="1152" alt="">
+      <span class="md-tint"></span><span class="md-vignette"></span>
     </figure>
-    <div class="boot-chrome" aria-hidden="true">
-      <span class="boot-cross bc1">+</span><span class="boot-cross bc2">+</span><span class="boot-cross bc3">+</span>
-      <span class="boot-rule br1"></span><span class="boot-rule br2"></span>
-      <span class="boot-rail">OPERATION // ASCHE &amp; FLAMME — FILE 00 — 203RD AERIAL MAGE BATTALION —</span>
-      <span class="boot-gridmark"></span>
-    </div>
-    <header class="boot-top">
-      <div class="boot-brand"><span class="boot-sigil" aria-hidden="true"><i></i><i></i></span><b>PASS LIFE <em>//</em> 02</b><span>PERSONAL OPERATOR TERMINAL</span></div>
-      <div class="boot-topmeta"><span><i class="led"></i> OPERATOR LINK // CONNECTING</span><span>P.L-02 / 2026.12</span></div>
+    <span class="md-slashes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="md-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <header class="md-top">
+      <div class="md-brand"><span class="md-sigil" aria-hidden="true">犬</span><b>PASS LIFE <em>//</em> 02</b><span>MAD DOG PROTOCOL</span></div>
+      <div class="md-warning"><i></i> WARNING // 狂犬已脱离缰绳</div>
     </header>
-    <div class="boot-copy">
-      <div class="boot-kicker"><span>SPECIAL GUEST OPERATOR</span><span>FILE 00 / 07</span></div>
-      <div class="boot-rarity" aria-label="六星">★★★★★★<small>TOP OPERATOR</small></div>
-      <h1 class="boot-name"><span>TANYA</span><strong>DEGURECHAFF</strong></h1>
-      <p class="boot-jp">ターニャ・デグレチャフ <i>//</i> THE DEVIL OF THE RHINE</p>
-      <p class="boot-roleline"><span>CLASS</span> 航空魔导士 <b>SKY CASTER</b><span>CV</span> 悠木碧</p>
-      <p class="boot-quote">“让炮火先开口，<br>我只负责计算胜利。”</p>
-      <div class="boot-chips"><span>IMPERIAL ARMY</span><span>203RD AERIAL MAGE BATTALION</span><span>ELITE II</span></div>
-    </div>
-    <div class="boot-side" aria-hidden="true">
-      <span>ARKNIGHTS-INSPIRED FAN INTERFACE</span><i></i><span>TACTICAL DATA LINK : TANYA</span>
-    </div>
-    <div class="boot-foot">
-      <div class="boot-statusline"><span id="bootStatus">ESTABLISHING TACTICAL LINK</span><span>NO TRACKERS // NO FRAMEWORKS</span></div>
-      <div class="boot-loadrow">
-        <div class="boot-loadmain">
-          <div class="boot-pct"><b id="bootPct">00</b><span>%</span></div>
-          <div class="boot-barwrap"><div class="boot-bar"><i id="bootBar"></i><span class="boot-barshaft"></span></div><div class="boot-barmeta"><span>NOW LOADING // 作战数据载入中</span><span>HOSTILE DATA PURGED</span><span id="bootStep">STEP 01 / 05</span></div></div>
-        </div>
-        <button class="boot-skip" id="bootEnter" type="button"><span>SKIP // 跳过登录</span><b>→</b></button>
+    <div class="md-copy">
+      <div class="md-kicker"><span>SPECIAL GUEST // 特殊个体</span><span>FILE 00 / 203RD</span></div>
+      <div class="md-title" aria-label="狂犬">
+        <span class="md-title-cn">狂犬</span>
+        <span class="md-title-shadow" aria-hidden="true">狂犬</span>
+        <span class="md-title-en" aria-hidden="true">MAD DOG</span>
       </div>
+      <p class="md-sub"><span>TANYA DEGURECHAFF</span><i>//</i> THE DEVIL OF THE RHINE</p>
+      <p class="md-line">“秩序是咬出来的。<br>平和，是疯到最后的奖赏。”</p>
     </div>
-    <div class="boot-flash" id="bootFlash" aria-hidden="true"><span>ACCESS GRANTED</span></div>
+    <div class="md-stamp" aria-hidden="true"><b>203</b><span>AERIAL MAGE<br>BATTALION</span></div>
+    <div class="md-side" aria-hidden="true"><span>NO CHAIN // NO MERCY // NO GODS // ONLY VICTORY //</span></div>
+    <div class="md-tape" aria-hidden="true"><div><span>WAR DOG / 狂犬</span><b>SNARL</b><span>203RD</span><b>TEAR THEM APART</b><span>WAR DOG / 狂犬</span><b>BITE BACK</b><span>203RD</span><b>UNLEASH HELL</b><span>WAR DOG / 狂犬</span><b>NO GODS</b><span>203RD</span><b>RUN THEM DOWN</b></div></div>
+    <footer class="md-foot">
+      <div class="md-load">
+        <div class="md-pct"><b id="bootPct">00</b><em>%</em></div>
+        <div class="md-loadcopy">
+          <div class="md-loadtop"><span id="bootStatus">STALKING PREY // 锁定猎物</span><span id="bootStep">PHASE 01 / 05</span></div>
+          <div class="md-bar"><i id="bootBar"></i><u></u><u></u><u></u><u></u></div>
+          <div class="md-loadmeta"><span>狂犬协议 // TEAR THE LEASH</span><span>NO GODS. ONLY VICTORY.</span></div>
+        </div>
+      </div>
+      <button class="md-skip" id="bootEnter" type="button"><span>SKIP // 直接狩猎</span><b>→</b></button>
+    </footer>
+    <div class="md-flash" id="bootFlash" aria-hidden="true"><span>狂犬</span><b>UNLEASHED</b></div>
   </div>
 
   <div id="page">
@@ -83,16 +75,15 @@
       </a>
       <nav class="mainnav" id="mainnav" aria-label="主导航">
         <a href="#home" data-nav="home"><small>00</small>中枢</a>
-        <a href="#operator" data-nav="operator"><small>01</small>干员</a>
-        <a href="#records" data-nav="records"><small>02</small>记录</a>
-        <a href="#neural" data-nav="neural"><small>03</small>智网</a>
-        <a href="#modules" data-nav="modules"><small>04</small>模块</a>
-        <a href="#contact" data-nav="contact"><small>05</small>联络</a>
+        <a href="#records" data-nav="records"><small>01</small>记录</a>
+        <a href="#neural" data-nav="neural"><small>02</small>智网</a>
+        <a href="#modules" data-nav="modules"><small>03</small>模块</a>
+        <a href="#contact" data-nav="contact"><small>04</small>联络</a>
       </nav>
       <div class="top-actions">
         <div class="clock" aria-label="上海时间"><i class="led"></i><span id="clock">--:--:--</span><small>UTC+8</small></div>
-        <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="切换环境声场">
-          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">声场</span>
+        <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="播放或暂停背景音乐 Juggernaut — Scott Buckley">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">配乐</span>
         </button>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span>MENU</span><i></i><i></i></button>
       </div>
@@ -103,11 +94,10 @@
       <div class="mm-head"><span>NAVIGATION // 导航</span><button id="mmClose" type="button" aria-label="关闭菜单">CLOSE <b>×</b></button></div>
       <nav class="mm-nav" aria-label="移动端导航">
         <a href="#home" data-nav="home"><small>00</small><b>中枢</b><em>HOME</em></a>
-        <a href="#operator" data-nav="operator"><small>01</small><b>干员</b><em>OPERATOR</em></a>
-        <a href="#records" data-nav="records"><small>02</small><b>记录</b><em>RECORDS</em></a>
-        <a href="#neural" data-nav="neural"><small>03</small><b>智网</b><em>NEURAL LINK</em></a>
-        <a href="#modules" data-nav="modules"><small>04</small><b>模块</b><em>CAPABILITY</em></a>
-        <a href="#contact" data-nav="contact"><small>05</small><b>联络</b><em>CONTACT</em></a>
+        <a href="#records" data-nav="records"><small>01</small><b>记录</b><em>RECORDS</em></a>
+        <a href="#neural" data-nav="neural"><small>02</small><b>智网</b><em>NEURAL LINK</em></a>
+        <a href="#modules" data-nav="modules"><small>03</small><b>模块</b><em>CAPABILITY</em></a>
+        <a href="#contact" data-nav="contact"><small>04</small><b>联络</b><em>CONTACT</em></a>
       </nav>
       <div class="mm-foot"><span>PASS LIFE // 02 — OPERATOR TERMINAL</span><span>2026.12</span></div>
     </div>
@@ -137,9 +127,9 @@
             <p class="hero-lead" data-reveal style="--d:.18s">独立开发者 <b>passlife02</b> 的作战档案。七件主打作品、二十处技术坐标，以及一位意外接入终端的特别干员。</p>
             <div class="hero-cta" data-reveal style="--d:.24s">
               <a class="btn btn-gold" href="#records"><span>进入作战记录</span><b>→</b></a>
-              <a class="btn btn-line" href="#operator"><span>查看特别干员</span><b>↘</b></a>
+              <a class="btn btn-line" href="#modules"><span>查看能力模块</span><b>↘</b></a>
             </div>
-            <div class="hero-meta" data-reveal style="--d:.3s"><span>LOC // ONLINE</span><span>ID // PASSLIFE02</span><span>ROLE // 独立开发者 · 创意工程师</span><span class="hm-bgm"><i></i> BGM // FEUERWERK REQUIEM</span></div>
+            <div class="hero-meta" data-reveal style="--d:.3s"><span>LOC // ONLINE</span><span>ID // PASSLIFE02</span><span>ROLE // 独立开发者 · 创意工程师</span><span class="hm-bgm"><i></i> BGM // JUGGERNAUT — SCOTT BUCKLEY</span></div>
           </div>
 
           <div class="hero-stage" id="heroStage" data-reveal style="--d:.12s">
@@ -177,85 +167,15 @@
         <div class="hero-foot container"><span><i></i> SCROLL TO DEPLOY</span><span>把想法，做成能跑的东西。</span><span>P.L // 02 — 2026</span></div>
       </section>
 
-      <!-- ══════════ 01 / OPERATOR ══════════ -->
-      <section class="operator" id="operator" data-section="operator" aria-label="特别干员档案">
-        <div class="op-bg" aria-hidden="true">
-          <span class="op-watermark">OPERATOR</span>
-          <span class="op-burst"></span><span class="op-grid"></span>
-          <span class="op-railtxt">PERSONNEL FILE 00 // TANYA DEGURECHAFF // 203RD AERIAL MAGE BATTALION // IMPERIAL ARMY //</span>
-        </div>
-        <div class="container">
-          <header class="sec-head light">
-            <div class="sec-top" data-reveal><span class="sec-code"><b>01</b> SPECIAL GUEST // 特别干员</span><span class="sec-meta">FILE 00 / 20 — TANYA DEGURECHAFF</span></div>
-            <div class="sec-title-row">
-              <h2 class="sec-title cn" data-reveal style="--d:.05s">把战场，<br>算成一道<span class="mark">生存题</span>。</h2>
-              <div class="sec-side" data-reveal style="--d:.1s"><b>// THE DEVIL OF THE RHINE</b><p>终端里接入的第一位特别干员。<br>不是官方联动，只是一次原创同人生成视觉的致敬。</p></div>
-            </div>
-          </header>
-
-          <div class="op-gridwrap">
-            <div class="op-visual" data-reveal>
-              <div class="op-frame">
-                <div class="op-frametop"><span>IMPERIAL ARMY // 203RD</span><span>ELITE II // 6★</span></div>
-                <div class="op-artwrap">
-                  <span class="op-artgrid" aria-hidden="true"></span>
-          <img class="op-art" src="assets/img/gen/operator-full.webp" width="1152" height="1536" alt="原创 AI 生成的干员全身立绘：银金短发、冰蓝双眼、墨绿长军装红边、黑靴，一手托着悬浮的黄铜星轨计算球">
-                  <span class="op-artbig" aria-hidden="true">TANYA</span>
-                  <span class="op-artsheen" aria-hidden="true"></span>
-                </div>
-                <div class="op-rarity" aria-label="六星"><b>6</b><span>★★★★★★</span><small>TOP OPERATOR</small></div>
-                <div class="op-framebot"><span>ART // ORIGINAL AI KEY VISUAL</span><span>ART DIR // FEUERWERK · 2026</span></div>
-              </div>
-              <div class="op-faces">
-                <div class="op-faces-head"><span>EXPRESSION MATRIX</span><span>表情演算 // 04 FACES</span></div>
-                <div class="op-faces-grid">
-                  <figure><span class="op-face f-calm" role="img" aria-label="原创生成表情：冷静"></span><figcaption>冷静 <i>CALM</i></figcaption></figure>
-                  <figure><span class="op-face f-side" role="img" aria-label="原创生成表情：侧目冷笑"></span><figcaption>侧脸 <i>SMIRK</i></figcaption></figure>
-                  <figure><span class="op-face f-shock" role="img" aria-label="原创生成表情：惊愕"></span><figcaption>惊愕 <i>SHOCK</i></figcaption></figure>
-                  <figure><span class="op-face f-grin" role="img" aria-label="原创生成表情：邪笑"></span><figcaption>邪笑 <i>GRIN</i></figcaption></figure>
-                </div>
-              </div>
-            </div>
-
-            <div class="op-data" data-reveal style="--d:.12s">
-              <div class="op-class"><span>CLASS</span><b>航空魔导士</b><em>SKY CASTER</em></div>
-              <h3 class="op-name">TANYA <span>DEGURECHAFF</span></h3>
-              <p class="op-jp">ターニャ・デグレチャフ <i>//</i> THE DEVIL OF THE RHINE</p>
-              <p class="op-lead">金发碧眼的帝国航空魔导士。外表是幼女，内里是精于算计的军人；把每一次出击，都当作通向安稳后方的筹码。</p>
-              <blockquote class="op-quote">“我不是在战斗，<br>我是在计算生存的最优解。”</blockquote>
-              <div class="op-tags"><span>帝国军</span><span>203 航空魔导士大队</span><span>Type 95 演算宝珠</span><span>魔导炮术</span></div>
-
-              <div class="op-bars">
-                <div class="op-barshead"><span>APTITUDE // 能力评估</span><small>FAN DATA · 非官方设定</small></div>
-                <div class="obar"><span>机动性</span><div><i style="--w:93%"></i></div><b>S</b></div>
-                <div class="obar"><span>火力</span><div><i style="--w:98%"></i></div><b>S</b></div>
-                <div class="obar"><span>战术</span><div><i style="--w:96%"></i></div><b>S</b></div>
-                <div class="obar"><span>生存</span><div><i style="--w:81%"></i></div><b>A</b></div>
-                <div class="obar"><span>协同</span><div><i style="--w:66%"></i></div><b>B</b></div>
-              </div>
-
-              <div class="op-cta"><a class="btn btn-gold" href="#records"><span>检阅作战记录</span><b>→</b></a><a class="btn btn-line" href="https://youjo-senki.jp/tv/character/" target="_blank" rel="noopener"><span>原型作品官网</span><b>↗</b></a></div>
-              <p class="op-credit">谭雅·德古雷查夫原型来自《幼女战记》© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会。本页人物、表情与场景均为原创 AI 生成同人视觉，仅作非商业展示，不代表官方，也未复用官方立绘。</p>
-            </div>
-          </div>
-
-          <div class="curator" data-reveal>
-            <img class="curator-avatar" src="assets/img/avatar.png" width="420" height="420" alt="passlife02 的 GitHub 头像">
-            <div class="curator-copy"><span>CURATOR // TERMINAL OWNER</span><h4>PASSLIFE02 <i>//</i> <span>独立开发者</span> <i>·</i> <span>创意工程师</span></h4><p>设计并维护这座终端的人。写代码，也画界面；把日常的小问题，做成一件件能运行的兵器。</p></div>
-            <a class="btn btn-line" href="#modules"><span>查看能力模块</span><b>↗</b></a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ══════════ 02 / RECORDS ══════════ -->
+<!-- ══════════ 02 / RECORDS ══════════ -->
       <section class="records" id="records" data-section="records" aria-label="作战记录与作品">
         <div class="rec-bg" aria-hidden="true"><span class="rec-ghost">RECORDS</span><span class="rec-flare"></span><span class="rec-grid"></span></div>
         <div class="container">
           <header class="sec-head light">
-            <div class="sec-top" data-reveal><span class="sec-code"><b>02</b> DEPLOYED WORKS // 作战记录</span><span class="sec-meta">07 SELECTED BUILDS / 20 REPOSITORIES</span></div>
+            <div class="sec-top" data-reveal><span class="sec-code"><b>01</b> DEPLOYED WORKS // 作战记录</span><span class="sec-meta">07 SELECTED BUILDS / 20 REPOSITORIES</span></div>
             <div class="sec-title-row">
               <h2 class="sec-title cn" data-reveal style="--d:.05s">七件主打作品，<br>全部<span class="mark">实弹上膛</span>。</h2>
-              <div class="sec-side" data-reveal style="--d:.1s"><b>// SELECTED COMBAT RECORDS</b><p>七件作品，七种武器。<br>拖动卡组，或用左右方向键逐件检阅。</p></div>
+              <div class="sec-side" data-reveal style="--d:.1s"><b>// SELECTED COMBAT RECORDS</b><p>七件作品，七种武器。<br>点按卡片切换，点当前主卡或箭头翻阅；也可拖拽、按方向键。</p></div>
             </div>
           </header>
 
@@ -271,10 +191,12 @@
               <div class="rec-ctrl"><button id="recPrev" type="button" aria-label="上一个作品">← <span>PREV</span></button><div class="rec-dots" id="recDots" role="tablist" aria-label="切换作品"></div><button id="recNext" type="button" aria-label="下一个作品"><span>NEXT</span> →</button></div>
             </div>
 
-            <div class="deck" id="deck" tabindex="0" role="group" aria-label="作品卡组：可拖动，或使用左右方向键切换；点击中心卡片打开完整档案">
+            <div class="deck" id="deck" tabindex="0" role="group" aria-label="作品卡组：点击两侧卡片切换，点击当前主卡打开完整档案；也可拖拽或使用左右方向键">
               <span class="deck-glow" aria-hidden="true"></span>
               <div class="deck-cards" id="deckCards"></div>
-              <div class="deck-hud" aria-hidden="true"><span>DRAG / SWIPE</span><span>← → KEYS</span><span>CLICK CARD TO OPEN</span></div>
+              <button type="button" class="deck-hot deck-hot-prev" id="deckHotPrev" aria-label="上一张作品（左侧卡片）"><span>← PREV</span></button>
+              <button type="button" class="deck-hot deck-hot-next" id="deckHotNext" aria-label="下一张作品（右侧卡片）"><span>NEXT →</span></button>
+              <div class="deck-hud" aria-hidden="true"><span>CLICK CARD TO SWITCH</span><span>← → KEYS</span><span>CLICK ACTIVE CARD TO OPEN</span></div>
             </div>
           </div>
 
@@ -290,7 +212,7 @@
         <div class="neural-bg" aria-hidden="true"><span class="neural-ghost">NEURAL</span><span class="neural-glow ng1"></span><span class="neural-glow ng2"></span></div>
         <div class="container">
           <header class="sec-head light">
-            <div class="sec-top" data-reveal><span class="sec-code"><b>03</b> NEURAL LINK // 技术图谱</span><span class="sec-meta">20 COORDINATES / ONE LIVING NETWORK</span></div>
+            <div class="sec-top" data-reveal><span class="sec-code"><b>02</b> NEURAL LINK // 技术图谱</span><span class="sec-meta">20 COORDINATES / ONE LIVING NETWORK</span></div>
             <div class="sec-title-row">
               <h2 class="sec-title cn" data-reveal style="--d:.05s">二十个坐标，<br>接入同一张<span class="mark cyan">神经网络</span>。</h2>
               <div class="sec-side" data-reveal style="--d:.1s"><b>// ALL PROJECTS, ORBITAL VIEW</b><p>七件主打作品与十三份补充档案，<br>在这张轨道星图里连成一张网。</p></div>
@@ -348,7 +270,7 @@
         <div class="mod-bg" aria-hidden="true"><span class="mod-watermark">CAPABILITY</span><span class="mod-grid"></span><span class="mod-stripe"></span></div>
         <div class="container">
           <header class="sec-head dark">
-            <div class="sec-top" data-reveal><span class="sec-code"><b>04</b> CAPABILITY MATRIX // 能力模块</span><span class="sec-meta">FIVE MODULES / NINETEEN BUILDS</span></div>
+            <div class="sec-top" data-reveal><span class="sec-code"><b>03</b> CAPABILITY MATRIX // 能力模块</span><span class="sec-meta">FIVE MODULES / NINETEEN BUILDS</span></div>
             <div class="sec-title-row">
               <h2 class="sec-title cn" data-reveal style="--d:.05s">把问题拆开，<br>把体验<span class="mark">做完整</span>。</h2>
               <div class="sec-side" data-reveal style="--d:.1s"><b>// FIVE FRONTS, ONE WORKBENCH</b><p>我不把作品锁进单一标签。<br>五种能力互相借工具，也借眼光。</p></div>
@@ -371,7 +293,7 @@
         <div class="contact-bg" aria-hidden="true"><span class="contact-watermark">SIGNAL</span><span class="contact-red"></span><span class="contact-grid"></span></div>
         <div class="container">
           <header class="sec-head dark">
-            <div class="sec-top" data-reveal><span class="sec-code"><b>05</b> SIGNAL OUT // 联络终端</span><span class="sec-meta">SAY HELLO / OR JUST SAY HI</span></div>
+            <div class="sec-top" data-reveal><span class="sec-code"><b>04</b> SIGNAL OUT // 联络终端</span><span class="sec-meta">SAY HELLO / OR JUST SAY HI</span></div>
             <div class="sec-title-row">
               <h2 class="sec-title cn" data-reveal style="--d:.05s">有想法，<br>就把它<span class="mark">投递出去</span>。</h2>
               <div class="sec-side" data-reveal style="--d:.1s"><b>// OPEN CHANNEL</b><p>这个网站没有后台、没有追踪器。<br>最好的联络方式，仍然是 GitHub。</p></div>
@@ -405,9 +327,9 @@
           <span class="foot-logo">PASS LIFE <i>//</i> 02</span>
           <p>把想法，做成能跑的东西。<br>独立开发者 · 创意工程师</p>
         </div>
-        <div class="foot-nav"><a href="#home">00 中枢</a><a href="#operator">01 干员</a><a href="#records">02 记录</a><a href="#neural">03 智网</a><a href="#modules">04 模块</a><a href="#contact">05 联络</a><a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB ↗</a></div>
+        <div class="foot-nav"><a href="#home">00 中枢</a><a href="#records">01 记录</a><a href="#neural">02 智网</a><a href="#modules">03 模块</a><a href="#contact">04 联络</a><a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB ↗</a></div>
         <div class="foot-credit">
-          <p><b>FAN-MADE // 原创同人视觉实验</b><br>设计语法受《明日方舟》及同人实验网站启发；谭雅·德古雷查夫原型来自《幼女战记》© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会。本页主视觉、全身立绘、表情与场景均为原创 AI 生成同人视觉，未复用官方立绘；背景音乐为本站原创合成，未使用动画或游戏音频。与版权方无关联，仅作个人非商业展示。</p>
+          <p><b>FAN-MADE // 原创同人视觉实验</b><br>设计语法受《明日方舟》及同人实验网站启发；谭雅·德古雷查夫原型来自《幼女战记》© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会。主视觉、场景与道具均为原创 AI 生成同人视觉，未复用官方立绘。背景音乐《Juggernaut》by Scott Buckley，依 CC-BY 4.0 授权使用（www.scottbuckley.com.au）。与版权方无关联，仅作个人非商业展示。</p>
         </div>
       </div>
       <div class="container foot-bottom"><span>© 2026 PASSLIFE02. ALL BUILDS BELONG TO THEIR MAKER.</span><span><i class="led"></i> STATUS: ALWAYS BUILDING</span><a href="#home">BACK TO TOP ↑</a></div>
@@ -445,16 +367,15 @@
       <button id="lvCancel" type="button">取消 CANCEL <b>×</b></button>
     </div>
   </div>
-  <button class="bgm-dock" id="bgmDock" type="button" aria-pressed="false" aria-label="播放或暂停原创背景音乐 FEUERWERK REQUIEM">
+  <button class="bgm-dock" id="bgmDock" type="button" aria-pressed="false" aria-label="播放或暂停背景音乐 Juggernaut — Scott Buckley">
     <span class="bgm-disc" aria-hidden="true"><i></i></span>
-    <span class="bgm-copy"><b>FEUERWERK // REQUIEM FOR THE RHINE</b><small id="bgmMeta">ORIGINAL BGM · 01:20 LOOP · CLICK TO ARM</small></span>
+<span class="bgm-copy"><b>JUGGERNAUT // SCOTT BUCKLEY</b><small id="bgmMeta">CC-BY 4.0 · 03:42 · WAR DRUMS · CLICK TO PLAY</small></span>
   </button>
   <audio id="requiemAudio" preload="auto" loop>
-    <source src="assets/audio/feuerwerk-requiem.ogg" type="audio/ogg">
-    <source src="assets/audio/feuerwerk-requiem.mp3" type="audio/mpeg">
+    <source src="assets/audio/juggernaut-scott-buckley.ogg" type="audio/ogg">
+    <source src="assets/audio/juggernaut-scott-buckley.mp3" type="audio/mpeg">
   </audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <canvas class="sparkcanvas" id="sparkCanvas" aria-hidden="true"></canvas>
 
   <script src="assets/js/content.js" defer></script>
   <script src="assets/js/art.js" defer></script>

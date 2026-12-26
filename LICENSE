@@ -26,14 +26,21 @@ THIRD-PARTY EXCLUSIONS & FAN-PROJECT NOTICE
 
 As of v6, this repository ships no official "Youjo Senki / The Saga of Tanya
 the Evil" character render, nor any official Arknights / Endfield game asset.
-The five files under assets/img/gen/ are original AI-generated fan visuals
-commissioned for this project (provenance in NOTICE.md); the original music
-under assets/audio/ and all code and hand-authored graphics are project work.
-The MIT License above applies to the project author's contribution only. It
-does not grant any rights in the Youjo Senki character, names or franchise,
-which remain the property of their rights holders: (c) Carlo Zen, KADOKAWA /
-Youjo Senki Production Committee. This is an unofficial, non-commercial fan
-exhibition; do not present the fan visuals as official art or merchandise.
+The four files under assets/img/gen/ are original AI-generated fan visuals
+commissioned for this project (provenance in NOTICE.md); all code and
+hand-authored graphics are project work. The MIT License above applies to the
+project author's contribution only. It does not grant any rights in the
+Youjo Senki character, names or franchise, which remain the property of their
+rights holders: (c) Carlo Zen, KADOKAWA / Youjo Senki Production Committee.
+This is an unofficial, non-commercial fan exhibition; do not present the fan
+visuals as official art or merchandise.
+
+The background music files assets/audio/juggernaut-scott-buckley.{ogg,mp3}
+contain "Juggernaut" by Scott Buckley, licensed under Creative Commons
+Attribution 4.0 International (CC-BY 4.0), NOT under the MIT License above.
+Track: https://www.scottbuckley.com.au/library/juggernaut/ - License:
+https://creativecommons.org/licenses/by/4.0/ - Required credit: "Juggernaut"
+by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 
 The self-hosted fonts in assets/fonts/ are licensed under the SIL Open Font
 License 1.1 (see the license texts in that directory) and are not covered by

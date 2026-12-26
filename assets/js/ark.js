@@ -82,28 +82,46 @@
     if (page) page.inert = true;
 
     const steps = [
-      [0, 'ESTABLISHING TACTICAL LINK', 'STEP 01 / 05'],
-      [14, 'DECRYPTING PERSONNEL FILE', 'STEP 02 / 05'],
-      [32, 'VERIFYING OPERATOR SIGNATURE', 'STEP 03 / 05'],
-      [54, 'LOADING COMBAT RECORDS', 'STEP 04 / 05'],
-      [78, 'SYNCHRONIZING NEURAL LINK', 'STEP 05 / 05'],
-      [100, 'ACCESS GRANTED', 'LINK ESTABLISHED']
+      [0, 'STALKING PREY // 锁定猎物', 'PHASE 01 / 05'],
+      [8, 'SCENT OF BLOOD // 嗅到血腥', 'PHASE 02 / 05'],
+      [36, 'RIPPING THE LEASH // 扯断缰绳', 'PHASE 03 / 05'],
+      [70, 'MAD DOG PROTOCOL // 狂犬协议', 'PHASE 04 / 05'],
+      [88, 'NO GODS. NO MERCY. // 无神，无赦', 'PHASE 05 / 05'],
+      [100, 'UNLEASH THE HOUND // 放犬', 'LOCKED']
     ];
-    const dur = 2450, start = performance.now();
-    let last = -1;
+    const dur = 3200, start = performance.now();
+    let last = -1, lastPhase = 0;
+    /* Deliberately irregular hunting curve: the loader creeps, lunges, freezes,
+       then bites forward to the next checkpoint. It should feel rabid, not smooth. */
+    function bite(t) {
+      const segs = [
+        [0.00, 0.00, 0.14, 0.09], [0.14, 0.09, 0.22, 0.09],
+        [0.22, 0.09, 0.27, 0.37], [0.27, 0.37, 0.46, 0.41],
+        [0.46, 0.41, 0.49, 0.72], [0.49, 0.72, 0.63, 0.74],
+        [0.63, 0.74, 0.67, 0.77], [0.67, 0.77, 0.71, 0.78],
+        [0.71, 0.78, 0.75, 0.95], [0.75, 0.95, 0.86, 0.97],
+        [0.86, 0.97, 0.89, 1.00], [0.89, 1.00, 1.00, 1.00]
+      ];
+      for (const [a, va, b, vb] of segs) {
+        if (t <= b) { const k = (t - a) / (b - a); const e = k * k * (3 - 2 * k); return va + (vb - va) * e; }
+      }
+      return 1;
+    }
     function frame(now) {
       if (bootDone) return;
       const t = Math.min(1, (now - start) / dur);
-      const eased = t < .5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-      const p = Math.round(eased * 100);
+      const p = Math.round(bite(t) * 100);
       if (p !== last) {
         last = p;
         pct.textContent = pad(p); bar.style.width = p + '%';
         let s = steps[0]; for (const st of steps) if (p >= st[0]) s = st;
         status.textContent = s[1]; step.textContent = s[2];
+        const ph = p >= 100 ? 5 : (p >= 86 ? 4 : (p >= 70 ? 3 : (p >= 36 ? 2 : 1)));
+        if (ph !== lastPhase) { lastPhase = ph; boot.dataset.phase = String(ph); }
       }
       if (t < 1) requestAnimationFrame(frame); else finish(false);
     }
+    boot.dataset.phase = '1';
     requestAnimationFrame(frame);
     if (btn) btn.addEventListener('click', () => finish(true));
     document.addEventListener('keydown', (e) => { if (!bootDone && boot && !boot.hidden && (e.key === 'Escape' || e.key === 'Enter') && !(e.target && e.target.closest && e.target.closest('#bootEnter'))) finish(true); });
@@ -188,25 +206,8 @@
       reveals.forEach((el) => io.observe(el));
     }
 
-    // hero pointer parallax
-    const hero = $('#home'), stage = $('#heroStage'), op = $('#heroOperator');
-    if (hero && stage && op && !isReduce() && fineMQ.matches) {
-      const big = $('.stage-bigword', stage), ring = $('.stage-ring', stage), blockA = $('.sb-a', stage), blockB = $('.sb-b', stage);
-      hero.addEventListener('pointermove', (e) => {
-        const r = hero.getBoundingClientRect();
-        const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
-        const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-        op.style.setProperty('--px', nx.toFixed(3)); op.style.setProperty('--py', ny.toFixed(3));
-        if (big) big.style.translate = `${(-nx * 8).toFixed(1)}px ${(-ny * 6).toFixed(1)}px`;
-        if (ring) ring.style.translate = `${(nx * 10).toFixed(1)}px ${(ny * 8).toFixed(1)}px`;
-        if (blockA) blockA.style.translate = `${(-nx * 13).toFixed(1)}px ${(-ny * 10).toFixed(1)}px`;
-        if (blockB) blockB.style.translate = `${(nx * 9).toFixed(1)}px ${(ny * 7).toFixed(1)}px`;
-      }, { passive: true });
-      hero.addEventListener('pointerleave', () => {
-        op.style.setProperty('--px', 0); op.style.setProperty('--py', 0);
-        [big, ring, blockA, blockB].forEach((el) => { if (el) el.style.translate = '0px 0px'; });
-      });
-    }
+    // v7: pointer parallax removed. The key visual is a composed still image;
+    // it no longer shifts or tilts whenever the cursor crosses the page.
   }
 
   /* ────────────────────────── CHANNELS ────────────────────────── */
@@ -289,6 +290,14 @@
     const prev = $('#recPrev'), next = $('#recNext');
     if (prev) prev.addEventListener('click', () => go(-1));
     if (next) next.addEventListener('click', () => go(1));
+    // v7: real pointer hit-testing on cards rotated inside a preserve-3d context
+    // is unreliable (Chrome returns the deck background under the visible flank).
+    // Plain 2D hit zones over the left/right exposed card flanks make clicking
+    // a side card dependable on every engine, while keeping the active card
+    // itself fully clickable.
+    const hotPrev = $('#deckHotPrev'), hotNext = $('#deckHotNext');
+    if (hotPrev) hotPrev.addEventListener('click', () => go(-1));
+    if (hotNext) hotNext.addEventListener('click', () => go(1));
     dots.forEach((b) => b.addEventListener('click', () => select(Number(b.dataset.i))));
 
     cards.forEach((el) => {
@@ -309,19 +318,21 @@
     });
     deck.addEventListener('pointerdown', (e) => {
       if (e.button != null && e.button !== 0) return;
-      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false };
-      try { deck.setPointerCapture(e.pointerId); } catch (err) {}
+      if (e.target.closest && e.target.closest('.deck-hot')) return;
+      // v7: do NOT capture the pointer on pointerdown. Capturing here retargeted
+      // the subsequent `click` to the deck itself, so clicking a side card did
+      // nothing and only dragging could switch cards. Capture starts only when
+      // a real drag begins.
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, captured: false };
     });
     deck.addEventListener('pointermove', (e) => {
       const rect = deck.getBoundingClientRect();
       if (drag) {
         const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { drag.moved = true; suppressClick = true; deck.style.transform = `translateX(${Math.max(-22, Math.min(22, dx * .12))}px)`; }
-      } else if (!isReduce() && fineMQ.matches) {
-        const card = $('.dcard.is-active .dcard-inner', deck);
-        if (card) {
-          const nx = (e.clientX - rect.left) / rect.width - .5, ny = (e.clientY - rect.top) / rect.height - .5;
-          card.style.setProperty('--ry', (nx * 9).toFixed(2) + 'deg'); card.style.setProperty('--rx', (-ny * 8).toFixed(2) + 'deg');
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          drag.moved = true; suppressClick = true;
+          if (!drag.captured) { drag.captured = true; try { deck.setPointerCapture(e.pointerId); } catch (err) {} }
+          deck.style.transform = `translateX(${Math.max(-22, Math.min(22, dx * .12))}px)`;
         }
       }
     }, { passive: true });
@@ -331,7 +342,7 @@
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
       if (d.moved && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
       setTimeout(() => { suppressClick = false; }, 40);
-      try { deck.releasePointerCapture(d.id); } catch (err) {}
+      if (d.captured) { try { deck.releasePointerCapture(d.id); } catch (err) {} }
     }
     deck.addEventListener('pointerup', endDrag);
     deck.addEventListener('pointercancel', () => { drag = null; suppressClick = false; deck.style.transform = ''; });
@@ -497,11 +508,12 @@
       ctx.strokeStyle = 'rgba(255,198,61,.72)'; ctx.lineWidth = 1; ctx.strokeRect(bx + .5, by + .5, tw - 1, th - 1);
       ctx.fillStyle = '#ffc63d'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(label, bx + 10, by + th / 2 + .5);
     }
+    /* v7: the constellation is interactive, not a perpetual animation.
+       It renders once on enter / selection / hover, then rests completely still. */
     function loop(now) {
       if (!visible) { running = false; raf = 0; return; }
-      if (!isReduce()) { t += Math.min(48, Math.max(0, now - lastNow)); }
       lastNow = now; draw();
-      if (!isReduce()) raf = requestAnimationFrame(loop); else { running = false; raf = 0; }
+      running = false; raf = 0;
     }
     function start() { if (running || isReduce() || !visible) return; running = true; lastNow = performance.now(); raf = requestAnimationFrame(loop); }
     function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
@@ -531,10 +543,10 @@
       if (hit !== hover) {
         hover = hit; canvas.style.cursor = hit >= 0 ? 'pointer' : 'crosshair';
         if (hoverLabel) hoverLabel.textContent = hit >= 0 ? ('TARGET // ' + ALL[hit].no + ' ' + ALL[hit].title) : 'HOVER A NODE';
-        if (isReduce()) draw();
+        draw();
       }
     }, { passive: true });
-    canvas.addEventListener('pointerleave', () => { hover = -1; canvas.style.cursor = 'crosshair'; if (hoverLabel) hoverLabel.textContent = 'HOVER A NODE'; if (isReduce()) draw(); });
+    canvas.addEventListener('pointerleave', () => { hover = -1; canvas.style.cursor = 'crosshair'; if (hoverLabel) hoverLabel.textContent = 'HOVER A NODE'; draw(); });
     canvas.addEventListener('pointerdown', (e) => { if (e.button != null && e.button !== 0) return; down = { x: e.clientX, y: e.clientY }; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} });
     canvas.addEventListener('pointerup', (e) => {
       if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
@@ -816,7 +828,7 @@
   safe('neural', initNeural);
   safe('folio', initFolio);
   safe('copy', initCopy);
-  /* v6: the three-oscillator placeholder is replaced by the real original score in requiem.js. */
-  safe('sparks', initSparks);
+    /* v7: sound is handled by requiem.js (licensed JUGGERNAUT score + MAD DOG boot). */
+  /* v7: global star-trail sparkles removed — they made the whole page feel twitchy. */
   html.dataset.ark = 'ready';
 })();

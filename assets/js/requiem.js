@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   FEUERWERK / REQUIEM — layered motion, embers, and the original score.
+   FEUERWERK / JUGGERNAUT — licensed score, embers and floating score dock.
    Loads after ark.js. No dependencies, no network calls.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -55,12 +55,15 @@
     stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
   }
 
-  /* ────────────────────────── BGM / 原创配乐 FEUERWERK REQUIEM ────────────────────────── */
+  /* ────────────────────────── BGM / 'Juggernaut' by Scott Buckley (CC-BY 4.0) ────────────────────────── */
   function initBgm() {
     const audio = $('#requiemAudio'), dock = $('#bgmDock'), meta = $('#bgmMeta'), soundBtn = $('#soundBtn'), toastEl = $('#toast');
     if (!audio) return;
     const KEY = 'feuerwerk-bgm';
     const TARGET = 0.56;
+    const TRACK = 'JUGGERNAUT // SCOTT BUCKLEY';
+    const RIGHTS = 'CC-BY 4.0';
+    const LENGTH = '03:42';
     let wantOn = false;            // the listener has asked for music (or it is playing)
     let dismissed = false;         // explicitly switched off; don't auto-arm again this session
     let fadeTimer = 0, toastTimer = 0;
@@ -82,14 +85,14 @@
       if (dock) { dock.classList.toggle('is-playing', on); dock.setAttribute('aria-pressed', on ? 'true' : 'false'); }
       if (soundBtn) {
         soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        soundBtn.setAttribute('aria-label', on ? '暂停原创背景音乐 FEUERWERK REQUIEM' : '播放原创背景音乐 FEUERWERK REQUIEM');
+        soundBtn.setAttribute('aria-label', on ? '暂停背景音乐 Juggernaut — Scott Buckley' : '播放背景音乐 Juggernaut — Scott Buckley');
         const lab = $('.sound-label', soundBtn); if (lab) lab.textContent = on ? '配乐 ON' : '配乐';
         const eq = $('.eq', soundBtn); if (eq) eq.style.display = '';
       }
       if (meta) {
-        if (on) meta.textContent = 'REQUIEM FOR THE RHINE · ' + fmt(audio.currentTime) + ' / 01:20 · ORIGINAL SCORE';
-        else if (wantOn) meta.textContent = 'ORIGINAL BGM · 01:20 LOOP · WAITING FOR SIGNAL';
-        else meta.textContent = 'ORIGINAL BGM · 01:20 LOOP · CLICK TO ' + (dismissed ? 'ARM' : 'PLAY');
+        if (on) meta.textContent = TRACK + ' · ' + fmt(audio.currentTime) + ' / ' + LENGTH + ' · ' + RIGHTS;
+        else if (wantOn) meta.textContent = 'WAR DRUMS · ' + LENGTH + ' · ' + RIGHTS + ' · WAITING FOR SIGNAL';
+        else meta.textContent = 'WAR DRUMS · ' + LENGTH + ' · ' + RIGHTS + ' · CLICK TO ' + (dismissed ? 'PLAY' : 'PLAY');
       }
       html.dataset.bgm = on ? 'playing' : (wantOn ? 'armed' : 'idle');
     }
@@ -114,7 +117,7 @@
         if (result && typeof result.then === 'function') await result;
         fadeTo(TARGET, 1100); remember('on');
         syncUI();
-        if (navigator.userActivation && navigator.userActivation.isActive) toast('原创配乐已接入 — FEUERWERK REQUIEM');
+        if (navigator.userActivation && navigator.userActivation.isActive) toast('配乐已接入 — JUGGERNAUT · SCOTT BUCKLEY');
         return true;
       } catch (err) {
         wantOn = false; syncUI();
@@ -139,7 +142,7 @@
     audio.addEventListener('play', () => { if (wantOn) syncUI(); });
     audio.addEventListener('playing', syncUI);
     audio.addEventListener('pause', syncUI);
-    audio.addEventListener('timeupdate', () => { if (wantOn && isPlaying() && meta) meta.textContent = 'REQUIEM FOR THE RHINE · ' + fmt(audio.currentTime) + ' / 01:20 · ORIGINAL SCORE'; });
+    audio.addEventListener('timeupdate', () => { if (wantOn && isPlaying() && meta) meta.textContent = TRACK + ' · ' + fmt(audio.currentTime) + ' / ' + LENGTH + ' · ' + RIGHTS; });
     if (dock) dock.addEventListener('click', (e) => { e.preventDefault(); toggle(); });
     if (soundBtn) soundBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggle(); }, true);
 
@@ -187,7 +190,6 @@
   }
 
   function safe(name, fn) { try { return fn(); } catch (err) { console.error('[requiem] ' + name, err); return null; } }
-  safe('embers', initEmbers);
-  safe('tilt', initTilt);
+  /* v7: no generated embers or pointer-tilt loops. The page stays still unless the visitor acts. */
   safe('bgm', initBgm);
 })();

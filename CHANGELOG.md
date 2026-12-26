@@ -1,5 +1,35 @@
 # CHANGELOG
 
+## v7.0 — MAD DOG 狂犬检录 · 美术聚焦 · 战鼓配乐（2026-12-26）
+
+**把 v6 的独立「干员档案」整章撤掉，让明日方舟式界面成为唯一骨架；谭雅只留在生成主视觉和全新的狂犬主题检录里。**
+
+### 检录与主视觉
+
+- **全新 MAD DOG / 狂犬 Boot Gate**：新增第 5 张 AI 原创主视觉 `assets/img/gen/mad-dog-boot.webp`（失控笑容、冰蓝瞳孔、红色燃烧都城、碎裂光环、青色电弧）。全屏 `狂犬` 巨型字、`MAD DOG` 红框标、`WARNING // 狂犬已脱离缰绳`、双斜切警示块、倾斜黄色标语带、`203 AERIAL MAGE BATTALION` 圆章、五段状态文案、条块进度、SKIP 与 100% 黄色 `ACCESS GRANTED` 闪光。
+- **移动端专属检录排版**：390×844 下标题单行、副标不互压、进度块与 SKIP 同处底部安全区；自动完成或点 SKIP，无横向溢出、无惰性滚动。
+- **删除独立干员章节**：`#operator` 整段 HTML / CSS / JS 引用删除；`operator-full.webp` 与 `expression-sheet.webp` 从仓库删除。首屏导航与页脚从 6 项收敛为 5 项，章节重新编号 01–04；首屏次按钮改为「查看能力模块」。
+- **保留全部原创资产**：`keyvisual.webp`、`imperial-capital.webp`、`field-desk.webp` 继续承担首屏、暗色章节背景与 Kriegsspiel 插曲；没有重新引入任何官方 Tanya 图、游戏截图或 UI 素材。
+
+### 配乐
+
+- **背景音乐更换为 Scott Buckley《Juggernaut》**（CC-BY 4.0，03:42，战鼓 / 铜管 / 弦乐）；`assets/audio/juggernaut-scott-buckley.{ogg,mp3}`，保留完整署名、曲目时长与许可链接。
+- 删除 v6 的合成曲 `feuerwerk-requiem.{mp3,ogg}` 与 `scripts/make-bgm.py`。音乐在检录结束 / 点击 / Enter 后自动尝试接入；右上「配乐 ON/OFF」与滚出首屏后的悬浮唱片坞均可控制，`localStorage` 记忆开关；`?skipboot=1` 不自动播放。
+
+### 交互、版式与修正
+
+- **3D 卡组真实可点**：新增左右 2D 热区（`.deck-hot`）覆盖侧卡；取消 pointerdown 阶段的指针捕获，拖拽超过阈值才捕获；结果：点侧卡切换、点当前主卡打开、拖拽 / 方向键 / 分页点全部正常。加入键盘直达、触屏滑动兼容与无拖动误触保护。
+- **动态全部静止化**：关闭常驻 ember、光带、背景推镜、摇盘、LED 等装饰性循环，仅在检录 / 悬停 / 滚动揭示等有意义的瞬间保留动效；`prefers-reduced-motion` 全部降级。
+- **新增生成视觉的纵深背景**：作战记录、神经拓扑叠入帝国都城大幅暗影；神经画布更像悬浮在战场上空；插曲桌景改为 eager 加载并在移动端减淡遮罩，确保图片实际显示。
+- **排版与提示文字**：records 副标改为「点按卡片切换；点当前主卡或箭头翻阅；也可拖拽、按方向键」；桌面 / 手机统一为当前可实现的操作；页面标题、描述、OG 与 JSON-LD 更新为「原创干员终端」。
+- **修掉 3D 命中与滚动错位**：`elementFromPoint` 在 preserve-3d 卡上的错位用 2D 热区规避；卡片切换动画结束后再点主卡（验证脚本等待约 760ms），移动端卷宗实测 844px 视口 / 907px 内容可滚动。
+- **字体**：Noto Sans SC 900 子集按 v7 新文案重建（约 925 字符），继续全部自托管；9 个活动字体面不变。
+
+### 验收
+
+- `scripts/verify.mjs` 升级为 32 项：静态 7、桌面检录与配乐 6、记录卡组与 PRTS 闸门 4、神经 / 插曲 / 模块 / 复制 3、移动端 5、响应式与 reduced-motion 6、运行时卫生 1。
+- 结果：**32 / 32 ALL GREEN**；桌面 1440×7208，手机 390×8665，无横向溢出；CI 与 GitHub Pages 自动部署。
+
 ## v6.0 — 原创主视觉 · 原创配乐 · 完整纵深（2026-12-26）
 
 **Arknights-first 的骨架保留，原来的官方谭雅立绘全部撤下，换成专门生成的原创 AI 同人视觉和一首真正的背景纯音乐。** After feedback that v5 still reused official Tanya character renders directly and needed deeper art direction / interaction / atmosphere, the visual assets and soundtrack were rebuilt around original material.

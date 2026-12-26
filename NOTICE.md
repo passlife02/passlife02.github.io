@@ -1,6 +1,6 @@
 # NOTICE — credits, sources & fan-project boundary
 
-`PASSLIFE // 02 — TANYA · 特别干员终端` is an independent, **non-commercial, unofficial fan-made personal portfolio** for GitHub user **@passlife02**. It is not affiliated with, sponsored, endorsed by, or officially connected to:
+`PASSLIFE // 02 — FEUERWERK · MAD DOG PROTOCOL` is an independent, **non-commercial, unofficial fan-made personal portfolio** for GitHub user **@passlife02**. It is not affiliated with, sponsored, endorsed by, or officially connected to:
 
 - Shanghai Hypergryph Network Technology Co., Ltd. (上海鹰角网络科技有限公司), rights holder of *Arknights / 明日方舟*, *Arknights: Endfield / 明日方舟：终末地* and related properties;
 - the rights holders of *Youjo Senki / 幼女戦記 / The Saga of Tanya the Evil* — **© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会**;
@@ -9,19 +9,18 @@
 
 ## Artwork actually shipped in this repository
 
-### 1 · Original AI-generated fan visuals (five files)
+### 1 · Original AI-generated fan visuals (four files)
 
-As of **v6** (2026-12-26), every character and scene illustration in the site was newly generated with an image-generation model for this portfolio, then converted to WebP and cropped in CSS. **No official *Tanya the Evil* character render or screenshot is included in the v6 tree.** Earlier v5 official files (`tanya-main.webp`, `tanya-full.png`, `tanya-face-*.png`, `tanya-faces.png`, `tanya-main-orig.png`) were removed from the working tree; they remain only in git history.
+As of **v7** (2026-12-26), every character and scene illustration in the site is an original image-generation-model work made for this portfolio, then converted to WebP. **No official *Tanya the Evil* character render, screenshot, or footage is included in the v7 tree.** Earlier v5 official files (`tanya-main.webp`, `tanya-full.png`, `tanya-face-*.png`, `tanya-faces.png`, `tanya-main-orig.png`) were removed from the working tree in v6; the v6 operator images (`operator-full.webp`, `expression-sheet.webp`) were removed in v7; they remain only in git history.
 
 | Shipped file | Generated source (outside repo) | Use |
 | --- | --- | --- |
-| `assets/img/gen/keyvisual.webp` (1536×1152) | `dsh-image-gen/image-d63ad6e1.png` (sha256 `d63ad6e1…`) | Boot gate and hero key visual: silver-blond officer in dark emerald uniform and peaked cap, burning gothic war cathedral, airships, cyan magic, golden halo |
-| `assets/img/gen/operator-full.webp` (1152×1536) | `dsh-image-gen/image-0f6cf8a9.png` (sha256 `0f6cf8a9…`) | Full-body operator portrait with hovering brass computation orb |
-| `assets/img/gen/expression-sheet.webp` (1024×1024) | `dsh-image-gen/image-4382bed9.png` (sha256 `4382bed9…`) | 2×2 fan expression sheet: calm / smirk / shock / manic grin (four CSS crops) |
+| `assets/img/gen/keyvisual.webp` (1536×1152) | `dsh-image-gen/image-d63ad6e1.png` (sha256 `d63ad6e1…`) | Hero key visual: silver-blond officer in dark emerald uniform and peaked cap, burning gothic war cathedral, airships, cyan magic, golden halo |
+| `assets/img/gen/mad-dog-boot.webp` (1536×1152) | `dsh-image-gen/image-1e7d799b.png` (sha256 `1e7d799b…`) | **MAD DOG / 狂犬** full-screen boot gate on desktop and mobile: feral grin, crimson burning sky, shattered halo, cyan lightning, torn gothic towers |
 | `assets/img/gen/imperial-capital.webp` (1536×1152) | `dsh-image-gen/image-209354ae.png` (sha256 `209354ae…`) | Gothic imperial capital backdrop for hero / records / neural / PRTS link gate |
 | `assets/img/gen/field-desk.webp` (1536×1152) | `dsh-image-gen/image-07dd38b8.png` (sha256 `07dd38b8…`) | Hero postcard + `Kriegsspiel` interlude still-life |
 
-The generation briefs were authored for this site, asking for an **original fan reimagining** rather than a copy of any existing official illustration. The images are presented as *原创 AI 生成同人视觉 / ORIGINAL FAN KEY VISUAL*, never as official game art, official collaboration, merchandise or licensed material. The name **Tanya Degurechaff / 谭雅·德古雷查夫** and *Youjo Senki* remain the property of their rights holders. The fan visuals and original score are distributed as part of this non-commercial project under the repository's MIT licence **only to the extent of the project author's own contribution**; no rights in the underlying character or franchise are granted or claimed.
+The generation briefs were authored for this site, asking for an **original fan reimagining** rather than a copy of any existing official illustration. The images are presented as *原创 AI 生成同人视觉 / ORIGINAL FAN KEY VISUAL*, never as official game art, official collaboration, merchandise or licensed material. The name **Tanya Degurechaff / 谭雅·德古雷查夫** and *Youjo Senki* remain the property of their rights holders. The fan visuals are distributed as part of this non-commercial project under the repository's MIT licence **only to the extent of the project author's own contribution**; no rights in the underlying character or franchise are granted or claimed.
 
 ### 2 · Original code-drawn visuals
 
@@ -44,9 +43,13 @@ All remaining visual material was hand-authored for this repository under the MI
 
 The Saira variable file originally came from the public skill repository `hhikr/endfield-ui-skill`; it is used **only as an SIL OFL font**, with its licence kept alongside, not as copied skill code or templates.
 
-### 4 · Original soundtrack
+### 4 · Licensed background music (not project-original)
 
-`assets/audio/feuerwerk-requiem.mp3` and `assets/audio/feuerwerk-requiem.ogg` — **FEUERWERK REQUIEM**, 80.0-second seamless loop (D minor, 72 BPM, 24 bars). Composed and rendered locally by `scripts/make-bgm.py` (Python + NumPy synthesis, ffmpeg encoding) with pure algorithmic waveforms and circular convolution reverb, with no external recordings, samples, loops, MIDI files or commercial music. The intermediate WAV is written to the system temporary directory and removed after encoding. It is original project music under the repository MIT licence.
+`assets/audio/juggernaut-scott-buckley.ogg` and `assets/audio/juggernaut-scott-buckley.mp3` contain **“Juggernaut” by Scott Buckley** (03:42), used under **Creative Commons Attribution 4.0 International (CC-BY 4.0)**.
+
+- Track page: <https://www.scottbuckley.com.au/library/juggernaut/> — released under CC-BY 4.0: <https://creativecommons.org/licenses/by/4.0/>.
+- Required attribution as supplied by the composer: **“Juggernaut” by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au**. The same credit and licence link appear in the site footer, the JSON-LD/audio labels and the player metadata.
+- Changes: format conversion, stereo/mono handling and loudness normalisation for web delivery via ffmpeg; the composition is otherwise played as a looping track. These files are **not** project-original and are **not** covered by the repository's MIT licence. The earlier v6 synthetic track `FEUERWERK REQUIEM` and `scripts/make-bgm.py` were removed in v7.
 
 ## Official pages studied as design / character reference (no files shipped)
 
@@ -61,7 +64,7 @@ These pages were opened during the v6 research pass on 2026-12-26. Only observat
 
 ### Character reference pages (external link only)
 
-- *Youjo Senki* TV anime official site — <https://youjo-senki.jp/tv/> and character page <https://youjo-senki.jp/tv/character/>. In earlier v5 research, official images were inspected; v5 briefly shipped them. **v6 no longer ships them.** The character page is linked from the operator card as the prototype reference, with the copyright line **© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会** visible in the section and footer.
+- *Youjo Senki* TV anime official site — <https://youjo-senki.jp/tv/> and character page <https://youjo-senki.jp/tv/character/>. In earlier v5 research, official images were inspected and briefly shipped; **v6 and v7 no longer ship any of them**, and the standalone operator card was removed in v7. The copyright line **© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会** remains visible in the site footer.
 
 ## GitHub / portfolio design research
 
@@ -78,22 +81,24 @@ Earlier passes (v2–v6) studied the following public projects and personal site
 
 The owner supplied Douyin short links during earlier rounds; those specific videos could not be opened directly (login / verification wall). In the v5 research pass, public Bilibili reference videos were reviewed for the Arknights-dominant direction: an interactive fan site case study, Arknights / Rhine Lab / Endfield-inspired personal web experiments, an official event UI motion record, a personal-site update montage, the open-source Rhine Lab archive and personal-page reconstruction. They were used to calibrate ambition and interaction roles (cinematic entry, 3D content deck, archive transitions, per-chapter atmosphere). No frame, audio, character art, code or text from those videos is shipped in this repository, and the project does not claim to reproduce any specific video, scene or game UI.
 
-## v6 research round — sources consulted
+## v6–v7 research rounds — sources consulted
 
-- Official sites listed above were opened on 2026-12-26 and observed through full-page screenshots; the Arknights official preloader / loader states and the ak-ui loading screen (blue blurred 3D scene, large white wordmark, sliding white progress blob) were especially studied for the new boot gate. **No actual image from those captures is shipped.**
+- Official sites listed above were opened on 2026-12-26 and observed through full-page screenshots; the Arknights official preloader / loader states and the ak-ui loading screen (blue blurred 3D scene, large white wordmark, sliding white progress blob) were especially studied for loading transitions and layered key art. **No actual image from those captures is shipped.**
 - The owner's screenshot of a third-party API-key console was used only to confirm that image generation was available; no credential, key, account data or URL from that screenshot is reproduced anywhere in this repository, documentation or site.
+- **v7 direction check:** after the owner noted that the standalone operator annex felt like a character sheet bolted onto the page, the operator chapter and its two images were removed. The page returns to an Arknights-led terminal, with Tanya limited to the generated hero key visual and a dedicated **MAD DOG / 狂犬** boot gate. A fifth generated image (`mad-dog-boot.webp`) was produced for that gate. No official Tanya artwork, site code or game asset was imported at any point of v6–v7.
 
 ## Boundaries in plain language
 
 - **No official *Arknights* / *Endfield* asset is shipped**: no operators, logos, UI captures, icons, images, music, voice lines, models or textures.
-- **No official *Youjo Senki* render is shipped in v6**: no official character art, screenshots, voice lines, anime footage, music or official logo files. Character name and archetype appear as an explicitly labelled non-commercial fan tribute; all character visuals are original AI-generated fan art.
-- **No third-party code / templates / illustrations** are shipped, except the SIL OFL font files listed above.
+- **No official *Youjo Senki* render is shipped in v6 or v7**: no official character art, screenshots, voice lines, anime footage, official music or official logo files. Character name and archetype appear as an explicitly labelled non-commercial fan tribute; all character visuals are original AI-generated fan art.
+- **No third-party code / templates / illustrations** are shipped, except the SIL OFL font files listed above. The only third-party media is the CC-BY 4.0 track *Juggernaut* by Scott Buckley, credited above and in the site.
 - **Social channels**: GitHub and this website are the only verified official channels. WeChat / QQ / Douyin / Bilibili remain disabled with the honest label **「待绑定」**; no QR codes, IDs or links were invented.
 - **No tracking, no cookies, no external runtime requests.** Fonts, images, audio and scripts are served same-origin. The only outbound actions are user-clicked links, protected by the PRTS exit gate.
 
 ## Licence summary
 
-- Original code, writing, layout, UI and original generated-for-this-project assets, and original music: **MIT License**, see [LICENSE](LICENSE).
+- Original code, writing, layout, UI and original generated-for-this-project assets (excluding the licensed track): **MIT License**, see [LICENSE](LICENSE).
 - Fonts: **SIL Open Font License 1.1**, texts kept in `assets/fonts/`.
+- *Juggernaut* by Scott Buckley: **CC-BY 4.0** (see attribution above); not MIT-licensed.
 - *Arknights*, *Arknights: Endfield*, *Youjo Senki* and all related marks / characters: property of their respective rights holders. This project claims no ownership and grants no rights to those franchises.
 - Please do not reuse the fan-made AI character images commercially or present them as official art or merchandise.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Dependency-free verification for PASSLIFE // 02 — FEUERWERK (v6).
+/* Dependency-free verification for PASSLIFE // 02 — FEUERWERK · MAD DOG PROTOCOL (v7).
  * Requires Node 22+, Python (only for the local static server) and Chrome.
  *   node scripts/verify.mjs
  *   node scripts/verify.mjs --shots docs/screenshots
@@ -20,12 +20,13 @@ const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   if (argv[i].startsWith('--')) {
     const key = argv[i].slice(2);
-    if (key === 'help') { console.log('usage: node scripts/verify.mjs [--shots <output-directory>]'); process.exit(0); }
+    if (key === 'help') { console.log('usage: node scripts/verify.mjs [--shots <output-directory>] [--only <substring>]'); process.exit(0); }
     arg[key] = argv[++i];
   }
 }
 const shotsDir = arg.shots ? path.resolve(process.cwd(), arg.shots) : null;
 if (shotsDir) fs.mkdirSync(shotsDir, { recursive: true });
+const only = arg.only || process.env.VERIFY_ONLY || '';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const MIME = {
@@ -173,9 +174,27 @@ class Browser {
     })()`;
     await this.evaluate(`(() => { const el = document.querySelectorAll(${JSON.stringify(selector)})[${index}]; if (el) el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); return true; })()`);
     await sleep(140);
-    const p = await this.evaluate(locate);
+    let p = await this.evaluate(locate);
+    if (!p || p.at === 'none') { await sleep(260); p = await this.evaluate(locate); }
     if (!p) throw new Error('click target missing: ' + selector);
     if (p.w < 2 || p.h < 2) throw new Error('click target has zero size: ' + selector);
+    if (!p.hit) {
+      // 3D-transformed cards have an axis-aligned bounding box whose center can
+      // fall on the background behind the rotated card. Find a point that is
+      // really inside the target, the way a person would click its visible face.
+      p = await this.evaluate(`(() => {
+        const el = document.querySelectorAll(${JSON.stringify(selector)})[${index}];
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        for (let gy = 1; gy <= 15; gy++) for (let gx = 1; gx <= 15; gx++) {
+          const x = Math.round(r.left + r.width * gx / 16), y = Math.round(r.top + r.height * gy / 16);
+          if (x < 2 || y < 2 || x > innerWidth - 2 || y > innerHeight - 2) continue;
+          const at = document.elementFromPoint(x, y);
+          if (at && el.contains(at)) return { x, y, w: Math.round(r.width), h: Math.round(r.height), hit: true, at: at.tagName };
+        }
+        return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), w: Math.round(r.width), h: Math.round(r.height), hit: false, at: 'none' };
+      })()`);
+    }
     if (!p.hit) throw new Error(`click target covered at (${p.x},${p.y}): ${p.at}`);
     await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: p.x, y: p.y });
     await this.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: p.x, y: p.y, button: 'left', buttons: 1, clickCount: 1 });
@@ -244,6 +263,7 @@ let sectionName = '';
 function section(name) { sectionName = name; console.log('\n' + name); }
 function assert(condition, message) { if (!condition) throw new Error(message); }
 async function check(name, fn) {
+  if (only && !name.includes(only)) { console.log('  SKIP  ' + name); return; }
   const started = Date.now();
   let timer = 0;
   try {
@@ -264,17 +284,20 @@ let chrome = null, ws = null, profileDir = null, browser = null;
 
 try {
   section('Static delivery & source invariants');
-  await check('entry document + all v6 local assets respond 200', async () => {
+  await check('v7 entry + every local asset respond 200', async () => {
     const needed = [
-      'index.html', 'assets/css/ark.css', 'assets/css/requiem.css', 'assets/js/content.js', 'assets/js/art.js', 'assets/js/ark.js', 'assets/js/requiem.js',
-      'assets/fonts/fonts.css', 'assets/fonts/barlow-condensed-500.woff2', 'assets/fonts/barlow-condensed-600.woff2',
-      'assets/fonts/barlow-condensed-700.woff2', 'assets/fonts/barlow-condensed-800.woff2', 'assets/fonts/saira-var.woff2',
-      'assets/fonts/jetbrains-mono-400.woff2', 'assets/fonts/jetbrains-mono-500.woff2', 'assets/fonts/jetbrains-mono-700.woff2',
-      'assets/fonts/noto-sans-sc-900.woff2', 'assets/fonts/OFL.txt', 'assets/fonts/Saira-OFL.txt', 'assets/fonts/OFL-barlow-condensed.txt',
-      'assets/img/gen/keyvisual.webp', 'assets/img/gen/operator-full.webp', 'assets/img/gen/expression-sheet.webp',
-      'assets/img/gen/imperial-capital.webp', 'assets/img/gen/field-desk.webp',
+      'index.html', 'assets/css/ark.css', 'assets/css/requiem.css',
+      'assets/js/content.js', 'assets/js/art.js', 'assets/js/ark.js', 'assets/js/requiem.js',
+      'assets/fonts/fonts.css', 'assets/fonts/saira-var.woff2',
+      'assets/fonts/barlow-condensed-500.woff2', 'assets/fonts/barlow-condensed-600.woff2',
+      'assets/fonts/barlow-condensed-700.woff2', 'assets/fonts/barlow-condensed-800.woff2',
+      'assets/fonts/jetbrains-mono-400.woff2', 'assets/fonts/jetbrains-mono-500.woff2',
+      'assets/fonts/jetbrains-mono-700.woff2', 'assets/fonts/noto-sans-sc-900.woff2',
+      'assets/fonts/OFL.txt', 'assets/fonts/Saira-OFL.txt', 'assets/fonts/OFL-barlow-condensed.txt',
+      'assets/img/gen/keyvisual.webp', 'assets/img/gen/imperial-capital.webp',
+      'assets/img/gen/field-desk.webp', 'assets/img/gen/mad-dog-boot.webp',
       'assets/img/avatar.png', 'assets/img/favicon.svg', 'assets/img/og-cover.png',
-      'assets/audio/feuerwerk-requiem.ogg', 'assets/audio/feuerwerk-requiem.mp3',
+      'assets/audio/juggernaut-scott-buckley.ogg', 'assets/audio/juggernaut-scott-buckley.mp3',
       'scripts/subset-fonts.mjs', 'scripts/noto-sans-sc-900.chars.txt',
     ];
     for (const rel of needed) {
@@ -283,49 +306,50 @@ try {
     }
     return `${needed.length} files`;
   });
-  await check('v6 entry is FEUERWERK and no legacy framework files remain', async () => {
+  await check('v7 is a single lean terminal: five sections, no operator annex, no legacy framework', async () => {
     const html = read('index.html');
-    assert(html.includes('assets/css/ark.css') && html.includes('assets/css/requiem.css'), 'v6 css missing from index');
-    assert(html.includes('assets/js/ark.js') && html.includes('assets/js/requiem.js'), 'v6 js missing from index');
-    assert(/<title>[^<]*FEUERWERK[^<]*原创干员终端/.test(html), 'v6 title missing');
+    assert(html.includes('assets/css/ark.css') && html.includes('assets/css/requiem.css'), 'v7 css missing');
+    assert(html.includes('assets/js/ark.js') && html.includes('assets/js/requiem.js'), 'v7 js missing');
+    assert(/<title>[^<]*FEUERWERK[^<]*原创干员终端/.test(html), 'v7 title missing');
     assert(/<html lang="zh-CN"/.test(html) && /<h1[\s>]/.test(html), 'missing zh-CN / h1');
+    for (const id of ['home', 'records', 'neural', 'notes', 'modules', 'contact']) assert(html.includes(`id="${id}"`), `section missing: ${id}`);
+    assert(!html.includes('id="operator"') && !html.includes('id="operator"'), 'operator annex still in index');
+    assert(!html.includes('operator-full.webp') && !html.includes('expression-sheet.webp'), 'operator art still linked');
+    assert(html.includes('狂犬') && html.includes('MAD DOG') && html.includes('JUGGERNAUT') && html.includes('SCOTT BUCKLEY'), 'v7 boot / score copy missing');
     for (const old of ['assets/css/style.css', 'assets/css/overdrive.css', 'assets/css/field.css', 'assets/css/ashfront.css', 'assets/js/app.js', 'assets/js/atlas.js', 'assets/js/ashfront.js', 'assets/js/warroom.js']) {
       assert(!html.includes(old), `stale dependency still linked: ${old}`);
-      assert(!fs.existsSync(path.join(ROOT, old)), `legacy stylesheet/script still in tree: ${old}`);
+      assert(!fs.existsSync(path.join(ROOT, old)), `legacy file still in tree: ${old}`);
     }
-    for (const old of ['assets/img/citadel.svg', 'assets/img/field-station.svg', 'assets/img/topo-light.svg']) assert(!fs.existsSync(path.join(ROOT, old)), `legacy illustration still in tree: ${old}`);
-    assert(html.includes('TANYA') && html.includes('DEGURECHAFF') && html.includes('PASSLIFE'), 'operator copy missing');
-    return 'ark + requiem only';
+    return 'HOME → RECORDS → NEURAL → MODULES → CONTACT';
   });
-  await check('v6 visuals are original AI assets; no official Tanya renders remain in tree', async () => {
-    for (const rel of ['assets/img/gen/keyvisual.webp', 'assets/img/gen/operator-full.webp', 'assets/img/gen/expression-sheet.webp', 'assets/img/gen/imperial-capital.webp', 'assets/img/gen/field-desk.webp']) {
-      assert(fs.existsSync(path.join(ROOT, rel)) && fs.statSync(path.join(ROOT, rel)).size > 20000, `generated art missing/tiny: ${rel}`);
+  await check('four original AI visuals only; operator crops and official renders are gone', async () => {
+    for (const rel of ['assets/img/gen/keyvisual.webp', 'assets/img/gen/imperial-capital.webp', 'assets/img/gen/field-desk.webp', 'assets/img/gen/mad-dog-boot.webp']) {
+      assert(fs.existsSync(path.join(ROOT, rel)) && fs.statSync(path.join(ROOT, rel)).size > 100000, `generated art missing/tiny: ${rel}`);
     }
-    for (const gone of ['tanya-main.webp', 'tanya-main-orig.png', 'tanya-full.png', 'tanya-face-calm.png', 'tanya-face-side.png', 'tanya-face-shock.png', 'tanya-face-grin.png', 'tanya-faces.png']) {
-      assert(!fs.existsSync(path.join(ROOT, 'assets/img', gone)), `official-render derivative still present: ${gone}`);
+    for (const gone of ['assets/img/gen/operator-full.webp', 'assets/img/gen/expression-sheet.webp', 'assets/img/tanya-main.webp', 'assets/img/tanya-main-orig.png', 'assets/img/tanya-full.png']) {
+      assert(!fs.existsSync(path.join(ROOT, gone)), `obsolete Tanya art still present: ${gone}`);
     }
     const html = read('index.html');
-    assert(!/assets\/img\/tanya-/i.test(html), 'official Tanya render still referenced in index');
-    assert(html.includes('ORIGINAL FAN KEY VISUAL') && html.includes('原创 AI 生成同人视觉'), 'original-art disclosure missing');
-    return '5 generated art files, 0 official renders';
+    assert(!/assets\/img\/tanya-/i.test(html), 'official Tanya render referenced in index');
+    assert(html.includes('ORIGINAL FAN KEY VISUAL') && html.includes('原创 AI 生成同人视觉'), 'generated-art disclosure missing');
+    return '4 bespoke images, 0 official renders';
   });
-  await check('all local href/src targets referenced by index exist', async () => {
+  await check('every local href/src target referenced by index exists', async () => {
     const html = read('index.html');
     const refs = [...html.matchAll(/(?:href|src)="([^"#][^"]*)"/g)].map((m) => m[1]);
     const local = [...new Set(refs.filter((u) => !/^(https?:|mailto:|tel:|data:)/i.test(u)))];
     for (const rel of local) assert(fs.existsSync(path.join(ROOT, rel.split('?')[0])), `missing referenced file: ${rel}`);
     return `${local.length} local targets`;
   });
-  await check('font stack: 9 active faces, Barlow + Saira + Noto subset, licenses kept', async () => {
+  await check('font stack: 9 active faces, Barlow + Saira + JetBrains + Noto subset, licences kept', async () => {
     const css = read('assets/fonts/fonts.css');
     const faces = (css.match(/@font-face/g) || []).length;
     assert(faces === 9, `expected 9 active faces, found ${faces}`);
     for (const name of ['Barlow Condensed', 'Saira', 'JetBrains Mono', 'Noto Sans SC']) assert(css.includes(name), `font family missing: ${name}`);
     for (const gone of ['Noto Serif SC', 'UnifrakturCook', 'Stardos Stencil', 'Cormorant', 'Special Elite', 'Bebas Neue', 'Anton']) assert(!css.includes(gone), `obsolete font in css: ${gone}`);
     const bytes = fs.statSync(path.join(ROOT, 'assets/fonts/noto-sans-sc-900.woff2')).size;
-    assert(bytes > 120000, `CJK subset too small (${bytes} bytes)`);
-    for (const gone of ['noto-serif-sc-900-0.woff2', 'cormorant-600-italic.woff2', 'unifraktur-400-normal.woff2', 'specialelite-400-normal.woff2', 'bebas-neue-400.woff2', 'anton-400.woff2']) assert(!fs.existsSync(path.join(ROOT, 'assets/fonts', gone)), `stale font file still present: ${gone}`);
-    return `${faces} faces, CJK subset ${bytes} bytes`;
+    assert(bytes > 130000, `CJK subset too small (${bytes} bytes)`);
+    return `${faces} faces, Noto subset ${bytes} bytes`;
   });
   await check('JavaScript parses and source has no placeholder markers', async () => {
     for (const rel of ['assets/js/content.js', 'assets/js/art.js', 'assets/js/ark.js', 'assets/js/requiem.js', 'scripts/verify.mjs', 'scripts/subset-fonts.mjs']) {
@@ -333,26 +357,32 @@ try {
       assert(r.status === 0, `${rel}: ${(r.stderr || '').split('\n')[0]}`);
     }
     for (const rel of ['index.html', 'assets/css/ark.css', 'assets/css/requiem.css', 'assets/js/ark.js', 'assets/js/requiem.js']) {
-      const src = read(rel);
-      assert(!/\b(TODO|FIXME|Lorem ipsum)\b/i.test(src), `placeholder text in ${rel}`);
+      assert(!/\b(TODO|FIXME|Lorem ipsum)\b/i.test(read(rel)), `placeholder text in ${rel}`);
     }
     return 'node --check ×6';
   });
-  await check('fan-made attribution is explicit: Arknights inspiration + original AI visuals + original score + Tanya credit', async () => {
+  await check('attribution is explicit: Arknights grammar, original AI fan visuals, CC-BY score, Tanya rights', async () => {
     const html = read('index.html');
-    for (const phrase of ['FAN-MADE // 原创同人视觉实验', '设计语法受《明日方舟》及同人实验网站启发', '© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会', '均为原创 AI 生成同人视觉，未复用官方立绘', '背景音乐为本站原创合成，未使用动画或游戏音频', '仅作个人非商业展示']) {
-      assert(html.includes(phrase), `attribution missing: ${phrase}`);
-    }
-    return 'unofficial fan work; generated art and original score disclosed';
+    for (const phrase of [
+      '设计语法受《明日方舟》及同人实验网站启发',
+      '© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会',
+      '均为原创 AI 生成同人视觉，未复用官方立绘',
+      '《Juggernaut》by Scott Buckley',
+      'CC-BY 4.0',
+      '与版权方无关联，仅作个人非商业展示',
+    ]) assert(html.includes(phrase), `attribution missing: ${phrase}`);
+    assert(!html.includes('背景音乐为本站原创合成') && !html.includes('原创合成配乐'), 'stale synthetic-score copy remains in index');
+    return 'unofficial fan work; images, music and rights disclosed';
   });
 
   const chromePath = findChrome();
   const debugPort = await freePort();
-  profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'passlife02-v5-'));
+  profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'passlife02-v7-'));
   chrome = spawn(chromePath, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
-    '--disable-background-networking', '--disable-sync', '--mute-audio', `--remote-debugging-port=${debugPort}`,
-    `--user-data-dir=${profileDir}`, 'about:blank',
+    '--disable-background-networking', '--disable-sync', '--mute-audio', '--disable-background-timer-throttling',
+    '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
+    `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profileDir}`, 'about:blank',
   ], { stdio: 'ignore' });
   let target = null;
   for (let i = 0; i < 120 && !target; i++) {
@@ -366,382 +396,392 @@ try {
   for (const domain of ['Page', 'Runtime', 'Network', 'Log']) await browser.send(domain + '.enable');
   await browser.send('Browser.grantPermissions', { origin: new URL(base).origin, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] }).catch(() => {});
 
-  section('Desktop — boot gate, original key art, soundtrack & hero (1440 × 1000)');
+  section('Desktop — MAD DOG boot gate, licensed score & hero (1440 × 1000)');
   await browser.metrics(1440, 1000, false);
   await browser.navigate(base + '?verify=boot');
   await browser.ready();
-
-  await check('full-screen original FEUERWERK boot gate appears before the terminal', async () => {
+  await check('boot gate opens on the MAD DOG original AI visual with 狂犬 title, warning, tape and skip control', async () => {
     const s = await browser.evaluate(`(() => {
-      const b = document.getElementById('boot'), k = b.querySelector('.boot-key'), name = b.querySelector('.boot-name'), rar = b.querySelector('.boot-rarity');
-      return { hidden: b.hidden, vis: getComputedStyle(b).visibility, booting: document.body.classList.contains('is-booting'), inert: document.getElementById('page').inert,
-        pct: parseInt(document.getElementById('bootPct').textContent, 10) || 0, status: document.getElementById('bootStatus').textContent, img: k ? k.naturalWidth : 0, src: k ? k.getAttribute('src') : '',
-        title: name ? name.textContent.replace(/\s+/g, ' ').trim() : '', stars: rar ? rar.textContent.includes('★★★★★★') : false, skip: !!document.getElementById('bootEnter') };
+      const b = document.getElementById('boot'), cs = getComputedStyle(b), key = document.querySelector('.md-key');
+      return { display: cs.display, vis: cs.visibility, opacity: cs.opacity, cls: b.className, pct: parseInt(document.getElementById('bootPct').textContent, 10) || 0,
+        title: document.querySelector('.md-title-cn')?.textContent || '', tag: document.querySelector('.md-title-en')?.textContent || '',
+        warning: document.querySelector('.md-warning')?.textContent || '', tape: document.querySelector('.md-tape')?.innerText || '',
+        art: (key?.getAttribute('src') || '') + '|' + (key?.naturalWidth || 0), flash: document.querySelector('.md-flash')?.textContent || '', skip: document.getElementById('bootEnter')?.innerText || '' };
     })()`);
-    assert(!s.hidden && s.vis === 'visible' && s.booting && s.inert, 'boot gate not active: ' + JSON.stringify(s));
-    assert(s.img === 1536 && /gen\/keyvisual\.webp$/.test(s.src), 'generated key visual did not load in boot');
-assert(s.title.replace(/\s+/g, '') === 'TANYADEGURECHAFF' && s.stars && s.skip, 'boot identity / stars / skip missing');
-    await sleep(70);
+    assert(s.display !== 'none' && s.vis === 'visible' && s.opacity > 0.5, 'boot gate not visible: ' + JSON.stringify(s));
+    assert(s.cls.includes('boot-md') && /mad-dog-boot\.webp\|\d+/.test(s.art) && !/\|0$/.test(s.art), 'mad-dog visual not active: ' + s.art);
+    assert(/狂犬/.test(s.title) && /MAD DOG/.test(s.tag), 'v7 boot title wrong: ' + s.title + '/' + s.tag);
+    assert(s.warning.includes('狂犬') && s.tape.includes('TEAR THEM APART'), 'warning / tape copy missing');
+    assert(/狂犬/.test(s.flash) && /SKIP/.test(s.skip), 'boot flash or skip label missing');
+    assert(s.pct >= 0 && s.pct < 100, 'boot percent should be mid-flight: ' + s.pct);
     if (shotsDir) await browser.shot('boot.png');
-    return `original key visual ${s.img}px, boot ${s.pct}%`;
+    return `${s.pct}% · ${s.title} · ${s.tag.trim()}`;
   });
-  await check('boot loading percentage advances while the terminal is initialized', async () => {
-    const readState = () => browser.evaluate(`(() => ({ pct: parseInt(document.getElementById('bootPct').textContent, 10) || 0, step: document.getElementById('bootStep').textContent, bar: document.getElementById('bootBar').style.width }))()`);
-    const a = await readState();
-    await sleep(460);
-    const b = await readState();
-    assert(b.pct > a.pct && b.pct <= 100, `boot progress did not advance: ${a.pct} -> ${b.pct}`);
-    assert(b.bar && b.bar !== '0%', 'boot bar not moving');
-    return `${a.pct}% → ${b.pct}% (${a.step} → ${b.step})`;
-  });
-
-  await browser.click('#bootEnter');
-  await browser.waitFor(`(() => { const b = document.getElementById('boot'); return !!b && (b.hidden || getComputedStyle(b).visibility === 'hidden'); })()`, 7000);
-  await sleep(760);
-
-  await check('skip button closes boot, unlocks page and marks terminal ready', async () => {
-    const s = await browser.evaluate(`(() => { const b = document.getElementById('boot'); return { hidden: b.hidden, vis: getComputedStyle(b).visibility, booting: document.body.classList.contains('is-booting'), inert: document.getElementById('page').inert, ark: document.documentElement.dataset.ark, scrollY: Math.round(scrollY) }; })()`);
-  assert((s.hidden === true || s.vis === 'hidden') && !s.booting && s.inert === false && s.ark === 'ready', 'boot release state wrong: ' + JSON.stringify(s));
-    return 'page inert=false, boot hidden';
-  });
-  await check('real pointer gesture from boot gate arms original score: audio plays, time advances, UI syncs, BGM state saved', async () => {
-    const readState = () => browser.evaluate(`(() => { const a = document.getElementById('requiemAudio'); return { paused: a.paused, ended: a.ended, ct: a.currentTime, duration: a.duration || 0, ready: a.readyState, bgm: document.documentElement.dataset.bgm, vol: a.volume, src: a.currentSrc, pressed: document.getElementById('soundBtn').getAttribute('aria-pressed'), label: (document.querySelector('#soundBtn .sound-label') || {}).textContent || '', dock: document.getElementById('bgmDock').classList.contains('is-playing'), hero: document.body.classList.contains('hero-in-view'), meta: document.getElementById('bgmMeta').textContent, saved: localStorage.getItem('feuerwerk-bgm') }; })()`);
-    const a = await readState();
-    assert(a.bgm === 'playing' && a.paused === false, 'score did not start on real pointer gesture: ' + JSON.stringify(a));
-  assert(a.duration > 78.5 && a.duration < 81.5, `audio duration unexpected: ${a.duration}`);
-    await sleep(620);
-    const b = await readState();
-    assert(b.ct > a.ct + 0.25, `audio clock not advancing: ${a.ct} -> ${b.ct}`);
-    assert(b.pressed === 'true' && b.dock && b.label.includes('ON') && b.saved === 'on', 'playback UI/localStorage not synced: ' + JSON.stringify(b));
-    assert(b.vol > 0.25, `fade-in did not progress (volume ${b.vol})`);
-    return `audio ${a.duration.toFixed(1)}s, ${a.ct.toFixed(2)}s → ${b.ct.toFixed(2)}s, vol ${b.vol.toFixed(2)}`;
-  });
-  await check('desktop hero uses generated AI key visual, generated field-desk postcard and no official renders', async () => {
-    await browser.evaluate('window.scrollTo(0, 0)');
-    await sleep(260);
-    const s = await browser.evaluate(`(() => {
-      const imgs = Array.from(document.querySelectorAll('#home img')).map((i) => ({ src: i.getAttribute('src'), w: i.naturalWidth, ok: i.complete }));
-      const txt = (q) => { const e = document.querySelector(q); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
-      return { imgs, h1: txt('#home h1'), stats: document.querySelectorAll('#home .hstat').length, identity: txt('.hero-identity'), artAlt: (document.querySelector('.hero-art') || {}).alt || '', postcard: document.querySelectorAll('.hero-postcard img').length, callouts: document.querySelectorAll('.hero-callout').length, official: imgs.filter((i) => /tanya-/i.test(i.src || '')).length };
-    })()`);
-    for (const need of ['assets/img/gen/imperial-capital.webp', 'assets/img/gen/keyvisual.webp', 'assets/img/gen/field-desk.webp']) assert(s.imgs.some((i) => i.src === need && i.w > 1000 && i.ok), 'generated hero image missing: ' + need);
-    assert(s.h1.replace(/\s+/g, '').includes('PASSLIFE//02'), 'hero wordmark missing: ' + s.h1);
-    assert(s.stats === 4 && s.identity.includes('TANYA DEGURECHAFF') && s.identity.includes('原创同人主视觉'), 'hero stats/identity wrong');
-    assert(s.artAlt.includes('原创 AI 生成') && s.postcard === 1 && s.callouts === 2 && s.official === 0, 'hero attribution or generated art missing');
-    return 'keyvisual + capital + field-desk loaded, 4 stats, original-art alt text';
-  });
-  await check('hero pointer parallax drives layered 3D stage variables (no video / no official assets)', async () => {
-    const fine = await browser.evaluate(`matchMedia('(pointer:fine)').matches`);
-    if (!fine) return 'skipped: headless reports coarse pointer';
-    await browser.evaluate('window.scrollTo(0, 0)');
-    await sleep(180);
-    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 180, y: 240 });
-    await sleep(90);
-    const a = await browser.evaluate(`(() => { const o = document.getElementById('heroOperator'); return { px: o.style.getPropertyValue('--px'), py: o.style.getPropertyValue('--py'), t: getComputedStyle(o).transform }; })()`);
-    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1000, y: 520 });
-    await sleep(180);
-    const b = await browser.evaluate(`(() => { const o = document.getElementById('heroOperator'); return { px: o.style.getPropertyValue('--px'), py: o.style.getPropertyValue('--py'), t: getComputedStyle(o).transform }; })()`);
-    assert(a.px !== b.px || a.py !== b.py, 'parallax CSS variables did not change: ' + JSON.stringify([a, b]));
-    assert(a.t !== b.t, 'hero operator transform did not respond to pointer');
-    return `--px ${a.px} → ${b.px}, --py ${a.py} → ${b.py}`;
-  });
-  if (shotsDir) {
-    await browser.evaluate(`(() => { const t = document.getElementById('toast'); if (t) t.classList.remove('is-show'); window.scrollTo(0, 0); return true; })()`);
-    await sleep(280);
-    await browser.shot('hero.png');
-  }
-  await check('floating BGM dock hides in hero, appears after hero, and pauses/resumes with persisted state', async () => {
-    await browser.evaluate(`document.getElementById('records').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(620);
-    let s = await browser.evaluate(`(() => { const d = document.getElementById('bgmDock'), c = getComputedStyle(d); return { hero: document.body.classList.contains('hero-in-view'), op: parseFloat(c.opacity), pe: c.pointerEvents, playing: d.classList.contains('is-playing') }; })()`);
-    assert(!s.hero && s.op > 0.85 && s.pe === 'auto' && s.playing, 'BGM dock not revealed after hero: ' + JSON.stringify(s));
-    await browser.click('#bgmDock');
-    await sleep(820);
-    s = await browser.evaluate(`(() => { const a = document.getElementById('requiemAudio'); return { paused: a.paused, bgm: document.documentElement.dataset.bgm, pressed: document.getElementById('soundBtn').getAttribute('aria-pressed'), meta: document.getElementById('bgmMeta').textContent, saved: localStorage.getItem('feuerwerk-bgm'), toast: document.getElementById('toast').textContent }; })()`);
-    assert(s.paused && s.bgm === 'idle' && s.pressed === 'false' && s.saved === 'off', 'BGM pause failed: ' + JSON.stringify(s));
-    assert(s.toast.includes('已静音'), 'BGM pause toast missing: ' + s.toast);
-    await browser.click('#bgmDock');
-    await sleep(760);
-    s = await browser.evaluate(`(() => { const a = document.getElementById('requiemAudio'); return { paused: a.paused, ct: a.currentTime, bgm: document.documentElement.dataset.bgm, pressed: document.getElementById('soundBtn').getAttribute('aria-pressed'), saved: localStorage.getItem('feuerwerk-bgm'), meta: document.getElementById('bgmMeta').textContent }; })()`);
-    assert(!s.paused && s.bgm === 'playing' && s.pressed === 'true' && s.saved === 'on' && /REQUIEM FOR THE RHINE/.test(s.meta), 'BGM resume failed: ' + JSON.stringify(s));
-    return `dock visible after hero; active ${s.ct.toFixed(2)}s`;
-  });
-  await check('operator dossier: generated full-body + 4 generated expression crops + 5 bars + attribution + original source link', async () => {
-    await browser.evaluate(`document.getElementById('operator').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(420);
-    const s = await browser.evaluate(`(() => {
-      const img = document.querySelector('#operator .op-art'), faces = Array.from(document.querySelectorAll('#operator .op-face')), credit = document.querySelector('.op-credit'), official = document.querySelector('#operator .op-cta a[href*="youjo-senki.jp"]'), allImgs = Array.from(document.querySelectorAll('#operator img')).map((i) => ({ src: i.getAttribute('src'), w: i.naturalWidth, ok: i.complete }));
-      return { img: { src: img.getAttribute('src'), w: img.naturalWidth, ok: img.complete }, allImgs, faces: faces.map((f) => { const c = getComputedStyle(f); return { bg: c.backgroundImage, pos: c.backgroundPosition, w: Math.round(f.getBoundingClientRect().width), h: Math.round(f.getBoundingClientRect().height) }; }), bars: document.querySelectorAll('#operator .obar').length, title: document.querySelector('.op-name').textContent.replace(/\s+/g, ' ').trim(), credit: credit.textContent.replace(/\s+/g, ' ').trim(), href: official ? official.getAttribute('href') : '', quote: (document.querySelector('.op-quote') || {}).textContent || '', curator: document.querySelector('.curator h4').textContent.replace(/\s+/g, ' ').trim() };
-    })()`);
-    assert(s.img.ok && s.img.w === 1152 && /gen\/operator-full\.webp$/.test(s.img.src), 'generated full-body art missing: ' + JSON.stringify(s.img));
-    assert(s.faces.length === 4 && s.faces.every((f) => /gen\/expression-sheet\.webp/.test(f.bg) && f.w > 50 && f.h > 50), 'generated expression crops missing: ' + JSON.stringify(s.faces));
-    assert(new Set(s.faces.map((f) => f.pos)).size === 4, 'expression crops do not show four distinct quadrants');
-    assert(s.allImgs.every((i) => !/tanya-/i.test(i.src || '')), 'official Tanya render still used in operator');
-    assert(s.bars === 5 && /TANYA DEGURECHAFF/.test(s.title) && s.href === 'https://youjo-senki.jp/tv/character/', 'operator structure wrong');
-    assert(s.credit.includes('均为原创 AI 生成同人视觉') && s.credit.includes('未复用官方立绘') && s.credit.includes('© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会'), 'operator credit wrong: ' + s.credit);
-    assert(/PASSLIFE02/.test(s.curator) && /创意工程师/.test(s.curator), 'curator line wrong');
-return `full-body ${s.img.w}px + 4 generated faces; source ${s.href.replace(/^https?:\/\//, '')}`;
-  });
-
-  await check('records deck renders 7 generated-art cards; next/prev switches dossier and link', async () => {
-    await browser.evaluate(`document.getElementById('records').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(420);
-    const read = () => browser.evaluate(`(() => ({ active: window.__arkDeck.active, no: document.getElementById('recNo').textContent, repo: document.getElementById('recRepo').textContent, title: document.getElementById('recTitle').textContent, tag: document.getElementById('recTag').textContent, brief: document.getElementById('recBrief').textContent, tags: document.querySelectorAll('#recTags span').length, cards: document.querySelectorAll('#deckCards .dcard').length, act: document.querySelectorAll('#deckCards .dcard.is-active').length, link: document.getElementById('recLink').getAttribute('href'), dots: document.querySelectorAll('#recDots button').length, art: document.querySelectorAll('#deckCards .dcard svg').length }))()`);
-    const a = await read();
-    assert(a.active === 0 && a.no === '01' && a.repo === 'automoth' && a.title === '正则夜航工作台', 'initial dossier wrong: ' + JSON.stringify(a));
-    assert(a.cards === 7 && a.act === 1 && a.dots === 7 && a.art >= 7 && a.brief.length > 20 && a.tags >= 3 && /^https:\/\//.test(a.link), 'deck structure wrong');
-await browser.click('#recNext');
-    await sleep(720);
-    const b = await read();
-    assert(b.active === 1 && b.no === '02' && b.repo !== a.repo && b.title !== a.title && b.link !== a.link, 'next did not switch dossier: ' + JSON.stringify(b));
-    await browser.click('#recPrev');
-    await sleep(700);
-    const c = await read();
-    assert(c.active === 0 && c.repo === 'automoth' && c.title === a.title, 'prev did not restore dossier');
-    return `${a.cards} artist cards; ${a.repo} → ${b.repo} → ${c.repo}`;
-  });
-  await check('records deck drag advances the cover-flow carousel', async () => {
-    await browser.evaluate(`document.getElementById('records').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(250);
-    await browser.drag('#deck', -150, 0);
+  await check('boot percent climbs through MAD DOG phases and is progressively disclosed', async () => {
+    const a = await browser.evaluate(`(() => { const b = document.getElementById('boot'); return { pct: parseInt(document.getElementById('bootPct').textContent, 10) || 0, phase: b.dataset.phase || '', status: document.getElementById('bootStatus')?.textContent || '', bar: (document.getElementById('bootBar') || {}).style.width || '' }; })()`);
     await sleep(850);
-    const s = await browser.evaluate(`(() => ({ active: window.__arkDeck.active, repo: document.getElementById('recRepo').textContent, act: document.querySelectorAll('#deckCards .dcard.is-active').length }))()`);
-    assert(s.active === 1 && s.act === 1, 'deck drag did not advance one card: ' + JSON.stringify(s));
-    await browser.evaluate('window.__arkDeck.select(0)');
-    await sleep(280);
-    return 'drag -150px → next dossier';
+    const b = await browser.evaluate(`(() => { const boot = document.getElementById('boot'); return { pct: parseInt(document.getElementById('bootPct').textContent, 10) || 0, phase: boot.dataset.phase || '', status: document.getElementById('bootStatus')?.textContent || '', bar: (document.getElementById('bootBar') || {}).style.width || '', leaving: boot.classList.contains('is-leaving') }; })()`);
+    assert(b.pct > a.pct || b.pct === 100, `boot percent stalled: ${a.pct} → ${b.pct}`);
+    assert(b.phase !== '' && b.bar !== '', 'boot phase / bar hooks missing');
+    return `${a.pct}% ${a.status} → ${b.pct}% ${b.status} · phase ${b.phase}`;
   });
-  await check('full dossier modal opens for a generated-art record, traps focus, closes with Esc and close button', async () => {
-    await browser.evaluate(`document.getElementById('records').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(260);
-    await browser.click('#recOpen');
-    await sleep(560);
-    let s = await browser.evaluate(`(() => { const f = document.getElementById('folio'), d = document.getElementById('folioDialog'), c = document.getElementById('folioContent'), a = document.activeElement; return { open: f.classList.contains('is-open'), hidden: f.getAttribute('aria-hidden'), title: (document.getElementById('folioTitle') || {}).textContent || '', svg: c.querySelectorAll('svg').length, contentLen: c.innerText.length, live: c.innerText.includes('LIVE DEMO') || c.innerText.includes('在线体验'), focusInside: f.contains(a), bodyOverflow: getComputedStyle(document.body).overflow, dialogScroll: d.scrollHeight > d.clientHeight + 2 }; })()`);
-    assert(s.open && s.hidden === 'false' && /正则夜航工作台/.test(s.title) && s.svg >= 1 && s.contentLen > 250, 'dossier modal not populated: ' + JSON.stringify(s));
-    assert(s.focusInside, 'focus did not move into modal');
-    if (shotsDir) await browser.shot('modal.png');
-    await browser.key('Escape', 'Escape', 27);
-    await sleep(380);
-    s = await browser.evaluate(`(() => { const f = document.getElementById('folio'); return { open: f.classList.contains('is-open'), hidden: f.getAttribute('aria-hidden'), focus: document.activeElement ? document.activeElement.id : '', locked: document.body.classList.contains('modal-open') || document.body.classList.contains('no-scroll') }; })()`);
-    assert(!s.open && s.hidden === 'true', 'Esc did not close dossier: ' + JSON.stringify(s));
-    await browser.click('#recOpen');
-    await sleep(520);
-    await browser.click('#folioClose');
-    await sleep(380);
-    s = await browser.evaluate(`document.getElementById('folio').classList.contains('is-open')`);
-    assert(s === false, 'close button did not close dossier');
-    return 'open → focus inside → Esc close → reopen → close button';
+  await check('real click on boot skip unlocks page and arms JUGGERNAUT; audio clock advances', async () => {
+    await browser.click('#bootEnter');
+    await browser.waitFor('(() => { const b = document.getElementById("boot"); return b.hidden || getComputedStyle(b).visibility === "hidden"; })()', 6000);
+    await sleep(650);
+    const read = () => browser.evaluate(`(() => { const a = document.getElementById('requiemAudio'); return { paused: a.paused, ended: a.ended, ct: a.currentTime, dur: a.duration || 0, ready: a.readyState, src: a.currentSrc, vol: a.volume, bgm: document.documentElement.dataset.bgm, pressed: document.getElementById('soundBtn').getAttribute('aria-pressed'), label: (document.querySelector('#soundBtn .sound-label') || {}).textContent || '', dock: document.getElementById('bgmDock').classList.contains('is-playing'), meta: document.getElementById('bgmMeta').textContent, saved: localStorage.getItem('feuerwerk-bgm'), hero: document.body.classList.contains('hero-in-view') }; })()`);
+    const a = await read();
+    assert(!a.paused && !a.ended && a.ready >= 2, 'audio did not start after user gesture: ' + JSON.stringify(a));
+    assert(/juggernaut-scott-buckley\.(ogg|mp3)$/.test(a.src), 'wrong audio source: ' + a.src);
+    assert(a.dur > 218 && a.dur < 226, `audio duration unexpected: ${a.dur}`);
+    assert(a.bgm === 'playing' && a.pressed === 'true' && /配乐\s*ON/.test(a.label) && a.saved === 'on', 'score UI/state not synced: ' + JSON.stringify(a));
+    assert(/JUGGERNAUT \/\/ SCOTT BUCKLEY/.test(a.meta) && /CC-BY 4\.0/.test(a.meta) && /03:42/.test(a.meta), 'BGM metadata wrong: ' + a.meta);
+    assert(a.vol > 0.1 && a.vol <= 0.6, 'unexpected target volume: ' + a.vol);
+    await sleep(1050);
+    const b = await read();
+    assert(b.ct > a.ct + 0.4 && !b.paused, `audio clock not advancing: ${a.ct} → ${b.ct}`);
+    return `${a.dur.toFixed(1)}s · ${a.ct.toFixed(2)} → ${b.ct.toFixed(2)}s · vol ${b.vol.toFixed(2)} · saved on`;
   });
-  await check('PRTS external link gate animates over generated capital, is cancellable with Esc, and restores focus/inert', async () => {
-    await browser.evaluate(`document.getElementById('records').scrollIntoView({ behavior: 'instant', block: 'start' }); const t = document.getElementById('toast'); if (t) t.classList.remove('is-show');`);
-    await sleep(250);
-    const href = await browser.evaluate(`document.getElementById('recLink').getAttribute('href')`);
-    await browser.click('#recLink');
-    await sleep(470);
-    let s = await browser.evaluate(`(() => { const v = document.getElementById('linkVeil'); const bg = v.querySelector('.lv-bg'); return { open: v.classList.contains('is-open'), aria: v.getAttribute('aria-hidden'), pct: parseInt(document.getElementById('lvPct').textContent, 10) || 0, title: document.getElementById('lvTitle').textContent, dest: document.getElementById('lvDest').textContent, host: document.getElementById('lvHost').textContent, log: document.getElementById('lvLog').textContent, inert: document.getElementById('page').inert, veilBody: document.body.classList.contains('veil-open'), focus: document.activeElement ? document.activeElement.id : '', bg: bg ? bg.naturalWidth : 0, bgSrc: bg ? bg.getAttribute('src') : '' }; })()`);
-  assert(s.open && s.aria === 'false' && s.pct > 20 && s.title === 'DEPLOYING LINK' && s.dest === 'AUTOMOTH' && s.host === 'passlife02.github.io', 'link veil not animating: ' + JSON.stringify(s));
-    assert(s.inert && s.veilBody && s.focus === 'lvCancel' && s.bg === 1536 && /gen\/imperial-capital\.webp$/.test(s.bgSrc), 'link veil background/focus/inert wrong: ' + JSON.stringify(s));
-    assert(/https:\/\/passlife02\.github\.io\/automoth\//.test(href), 'unexpected live demo href: ' + href);
-await sleep(170);
-    const pct2 = await browser.evaluate(`parseInt(document.getElementById('lvPct').textContent, 10) || 0`);
-    assert(pct2 > s.pct, `link veil percentage stuck: ${s.pct} -> ${pct2}`);
-    await browser.key('Escape', 'Escape', 27);
-    await sleep(620);
-    s = await browser.evaluate(`(() => { const v = document.getElementById('linkVeil'); return { open: v.classList.contains('is-open'), out: v.classList.contains('is-out'), aria: v.getAttribute('aria-hidden'), inert: document.getElementById('page').inert, veilBody: document.body.classList.contains('veil-open'), focus: document.activeElement ? document.activeElement.id : '' }; })()`);
-    assert(!s.open && !s.out && s.aria === 'true' && s.inert === false && s.veilBody === false && s.focus === 'recLink', 'link veil cancel/cleanup wrong: ' + JSON.stringify(s));
-    return `${s.dest || ''} veil ${s.pct || ''}`;
-  });
-  await check('Kriegsspiel interlude loads the generated still-life, stays readable and links back to neural map', async () => {
-    await browser.evaluate(`document.getElementById('notes').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(380);
-    const s = await browser.evaluate(`(() => { const im = document.querySelector('.inter-bg'), h = document.querySelector('.inter-script'), q = document.querySelector('.inter-quote'), l = document.querySelector('.inter-link'); return { w: im ? im.naturalWidth : 0, ok: im ? im.complete : false, src: im ? im.getAttribute('src') : '', script: h ? h.textContent : '', quote: q ? q.textContent.replace(/\s+/g, ' ').trim() : '', href: l ? l.getAttribute('href') : '', seall: document.querySelectorAll('.inter-seal').length, shade: getComputedStyle(document.querySelector('.inter-shade')).backgroundImage }; })()`);
-    assert(s.ok && s.w === 1536 && /gen\/field-desk\.webp$/.test(s.src), 'generated field desk image did not load');
-    assert(s.script === 'Kriegsspiel' && s.quote.includes('都要对得起真实的时间') && s.href === '#neural' && s.seall === 1, 'interlude copy/link wrong: ' + JSON.stringify(s));
-    assert(s.shade !== 'none', 'interlude shade layer missing');
-    if (shotsDir) await browser.shot('interlude.png');
-    return '1536px generated still-life + Kriegsspiel quote + #neural link';
-  });
-  await check('neural link canvas: 20 nodes, next switches to archive record, panel syncs, preview opens for archive repo', async () => {
-    await browser.evaluate(`document.getElementById('neural').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(620);
-    let s = await browser.evaluate(`(() => { const c = document.getElementById('neuralCanvas'), r = c.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), cw: c.width, ch: c.height, active: window.__arkNeural.active, no: document.getElementById('npNo').textContent, title: document.getElementById('npTitle').textContent, cn: document.getElementById('npCn').textContent, type: document.getElementById('npType').textContent, index: document.getElementById('npIndex').textContent, pos: document.getElementById('npPos').textContent, links: document.querySelectorAll('#neural .np-actions a').length }; })()`);
-    assert(s.w > 700 && s.h > 360 && s.cw > 700 && s.ch > 360, 'neural canvas too small: ' + JSON.stringify(s));
-    assert(s.active === 0 && s.no === 'W.01' && s.title === 'automoth' && /正则夜航工作台/.test(s.cn) && s.type === 'FEATURED BUILD' && s.index === '01 / 20', 'neural initial state wrong: ' + JSON.stringify(s));
-    const t0 = s.title;
-    await browser.click('#npNext');
-    await sleep(260);
-    s = await browser.evaluate(`(() => ({ active: window.__arkNeural.active, title: document.getElementById('npTitle').textContent, index: document.getElementById('npIndex').textContent, pos: document.getElementById('npPos').textContent }))()`);
-    assert(s.active === 1 && s.title !== t0 && s.index === '02 / 20' && s.pos === '02 / 20', 'neural next failed: ' + JSON.stringify(s));
-    await browser.evaluate('window.__arkNeural.select(7)');
-    await sleep(300);
-    s = await browser.evaluate(`(() => ({ active: window.__arkNeural.active, title: document.getElementById('npTitle').textContent, type: document.getElementById('npType').textContent, kg: document.getElementById('npGhost').textContent, repo: document.getElementById('npRepo').getAttribute('href') }))()`);
-    assert(s.active === 7 && s.type === 'ARCHIVE REPO' && /mythlings/i.test(s.repo) && /mythlings/i.test(s.title), 'archive node state wrong: ' + JSON.stringify(s));
-    await browser.click('#npOpen');
-    await sleep(560);
-    s = await browser.evaluate(`(() => { const f = document.getElementById('folio'), c = document.getElementById('folioContent'); return { open: f.classList.contains('is-open'), title: (document.getElementById('folioTitle') || {}).textContent || '', text: c.innerText.slice(0, 500) }; })()`);
-    assert(s.open && /mythlings/i.test(s.title + ' ' + s.text), 'archive dossier did not open from neural panel: ' + JSON.stringify({ open: s.open, title: s.title }));
-    if (shotsDir) await browser.shot('archive-modal.png');
-    await browser.key('Escape', 'Escape', 27);
-    await sleep(360);
-    await browser.evaluate('window.__arkNeural.select(0)');
-    return 'canvas ' + '≥' + ' 20 nodes via __arkNeural; automoth → #02 → archive #08 modal';
-  });
-  await check('modules + contact: 5 module rows, 6 channel cards (2 linked / 4 honest pending), note is a normal block, copy feedback works', async () => {
-    await browser.evaluate(`document.getElementById('modules').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(350);
-    let s = await browser.evaluate(`(() => ({ mods: document.querySelectorAll('#modList > *').length, modText: document.getElementById('modList').innerText.replace(/\s+/g, ' '), modSvg: document.querySelectorAll('#modList svg').length }))()`);
-    assert(s.mods === 5 && /工具与算法/.test(s.modText) && /游戏与实验/.test(s.modText), 'modules list wrong: ' + JSON.stringify(s));
-    await browser.evaluate(`document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(420);
-    s = await browser.evaluate(`(() => { const g = document.getElementById('channelGrid'), n = document.querySelector('.channel-note'), cs = getComputedStyle(n); const chs = Array.from(g.querySelectorAll('.channel')); return { channels: chs.length, pending: g.querySelectorAll('.channel.is-pending').length, linked: chs.filter((c) => !c.classList.contains('is-pending')).length, count: document.getElementById('channelCount').textContent, noteDisplay: cs.display, noteOverflow: n.scrollWidth > n.clientWidth + 1, noteText: n.innerText.replace(/\s+/g, ' '), btn: document.getElementById('copyBtn').innerText, avatar: document.querySelector('.contact-avatar') ? document.querySelector('.contact-avatar').naturalWidth : (document.querySelector('#contact img') || {}).naturalWidth || 0 }; })()`);
-    assert(s.channels === 6 && s.pending === 4 && s.linked === 2 && /02 \/ 06 LINKED/.test(s.count), 'channel console wrong: ' + JSON.stringify(s));
-    assert(s.noteDisplay === 'block' && !s.noteOverflow && /待绑定/.test(s.noteText) && /public'?|公开/.test(s.noteText), 'channel note block/overflow wrong: ' + JSON.stringify({ d: s.noteDisplay, o: s.noteOverflow }));
-    await browser.click('#copyBtn');
-    await sleep(280);
-    s = await browser.evaluate(`(() => ({ toast: document.getElementById('toast').textContent, btn: document.getElementById('copyBtn').innerText, clip: navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText().catch(() => '') : '' }))()`);
-    assert(/passlife02/i.test(s.toast) || /已复制/.test(s.btn) || s.clip === 'passlife02', 'copy feedback did not show: ' + JSON.stringify(s));
-    return `5 modules, 6 channels (${s.channels || 6}): 2 linked / 4 pending; copy feedback: ${s.btn.trim().replace(/\s+/g, ' ')}`;
-  });
-
-  section('Mobile — responsive hero, generated operator, menu, deck, neural, channels (390 × 844)');
-  await browser.metrics(390, 844, true);
-  await browser.goto(base + '?skipboot=1&bp=mobile');
-  await browser.forceReveal();
-  await browser.evaluate('window.scrollTo(0, 0)');
-  await sleep(360);
-  await check('mobile 390: no horizontal overflow, generated hero fills viewport and brand fits on one line', async () => {
+  await check('hero features original AI key visual + generated field-desk postcard, original disclosure, no annex', async () => {
     const s = await browser.evaluate(`(() => {
-      const sw = document.documentElement.scrollWidth, iw = innerWidth, brand = document.querySelector('.brand'), img = document.querySelector('.hero-art'), bg = document.querySelector('.hero-bgimg');
-      const id = document.querySelector('.hero-identity span'), st = document.querySelector('.hero-stamp');
-      const range = document.createRange(); range.selectNodeContents(id); const ir = range.getBoundingClientRect(), sr = st.getBoundingClientRect();
-      const overlap = !(sr.right < ir.left || sr.left > ir.right || sr.bottom < ir.top || sr.top > ir.bottom);
-      const fs = id ? getComputedStyle(id) : null;
-      return { sw, iw, h: document.documentElement.scrollHeight, brandW: Math.round(brand.getBoundingClientRect().width), brandH: Math.round(brand.getBoundingClientRect().height), art: img ? img.naturalWidth : 0, bg: bg ? bg.naturalWidth : 0, stats: document.querySelectorAll('.hstat').length, postcard: getComputedStyle(document.querySelector('.hero-postcard')).display, overlap, nameVis: fs ? (fs.visibility !== 'hidden' && fs.display !== 'none' && parseFloat(fs.opacity || '1') > 0.5) : false };
+      const art = document.querySelector('.hero-art'), post = document.querySelector('.hero-postcard img');
+      return { art: art ? { src: art.getAttribute('src'), w: art.naturalWidth, ok: art.complete } : null,
+        post: post ? { src: post.getAttribute('src'), w: post.naturalWidth, ok: post.complete } : null,
+        operator: !!document.getElementById('operator'), imgs: Array.from(document.images).map((i) => i.getAttribute('src') || ''),
+        h1: (document.querySelector('.hero h1')?.innerText || '').replace(/\\s+/g, ''), secondary: document.querySelector('.hero-copy .btn-line')?.getAttribute('href') || '',
+        secs: Array.from(document.querySelectorAll('.hstat')).length, identity: (document.querySelector('.hero-identity')?.innerText || '').replace(/\\s+/g, ' ').trim() };
     })()`);
-    assert(s.sw <= s.iw + 1, `mobile overflow: ${s.sw} > ${s.iw}`);
-    assert(s.art === 1536 && s.bg === 1536 && s.stats === 4 && s.nameVis && s.overlap === false, 'mobile hero structure wrong: ' + JSON.stringify(s));
-    assert(s.postcard === 'none' || s.postcard === 'hidden', 'postcard should be hidden on small screens: ' + s.postcard);
-    return `sw ${s.sw}/${s.iw}, doc ${s.h}px, name clear`;
+    assert(s.art && s.art.ok && s.art.w > 1000 && /assets\/img\/gen\/keyvisual\.webp$/.test(s.art.src), 'generated hero art missing: ' + JSON.stringify(s.art));
+    assert(s.post && s.post.ok && s.post.w > 500 && /assets\/img\/gen\/field-desk\.webp$/.test(s.post.src), 'generated postcard missing: ' + JSON.stringify(s.post));
+    assert(!s.operator && !s.imgs.some((x) => /tanya-|operator-full|expression-sheet/i.test(x)), 'annex / official renders still present');
+    assert(s.h1.includes('PASSLIFE') && s.h1.includes('02'), 'hero h1 wrong: ' + s.h1);
+    assert(s.secs === 4, 'hero stats missing: ' + s.secs);
+    assert(s.secondary === '#modules', 'hero secondary CTA should now point to #modules, got ' + s.secondary);
+    assert(s.identity.includes('TANYA DEGURECHAFF') && s.identity.includes('原创同人主视觉'), 'hero identity caption missing');
+    return 'keyvisual + field-desk · secondary → #modules';
   });
-  await check('mobile 390: generated full-body + 4 expression crops visible; operator cards stack inside viewport', async () => {
-    await browser.evaluate(`document.getElementById('operator').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await browser.waitFor(`(() => { const i = document.querySelector('.op-art'); return !!i && i.complete && i.naturalWidth > 0; })()`, 6000);
-    await sleep(360);
-    const s = await browser.evaluate(`(() => { const img = document.querySelector('.op-art'), vec = document.querySelector('.op-visual').getBoundingClientRect(), data = document.querySelector('.op-data').getBoundingClientRect(), faces = Array.from(document.querySelectorAll('.op-face')); return { w: img.naturalWidth, ok: img.complete, visW: Math.round(vec.width), visL: Math.round(vec.left), visR: Math.round(vec.right), dataW: Math.round(data.width), dataL: Math.round(data.left), dataR: Math.round(data.right), faces: faces.length, faceBg: faces.map((f) => getComputedStyle(f).backgroundImage).filter((v) => v.includes('expression-sheet')).length, stats: document.querySelectorAll('.obar').length, iw: innerWidth, credit: (document.querySelector('.op-credit') || {}).textContent || '' }; })()`);
-    assert(s.ok && s.w === 1152 && s.faces === 4 && s.faceBg === 4 && s.stats === 5, 'mobile operator content wrong: ' + JSON.stringify(s));
-    assert(s.visL >= -2 && s.visR <= s.iw + 2 && s.dataL >= -2 && s.dataR <= s.iw + 2, 'mobile operator columns overflow: ' + JSON.stringify(s));
-    assert(s.credit.includes('原创 AI 生成同人视觉'), 'mobile credit missing');
-    return `operator visual ${s.visW}px + copy ${s.dataW}px inside ${s.iw}px`;
+  await check('all decorative motion is frozen at rest: hero, interlude, LED, disc and sparks stay still', async () => {
+    const s = await browser.evaluate(`(() => {
+      const names = (sel) => { const e = document.querySelector(sel); return e ? getComputedStyle(e).animationName : 'missing'; };
+      return { heroArt: names('.hero-art'), heroBg: names('.hero-bgimg'), inter: names('.inter-bg'), disc: names('.bgm-disc i'), led: names('.led'), heroEmbers: !!document.querySelector('.hero-embers'), sparks: !!document.getElementById('sparkCanvas') };
+    })()`);
+    for (const [k, v] of Object.entries({ heroArt: s.heroArt, heroBg: s.heroBg, inter: s.inter, disc: s.disc, led: s.led })) assert(v === 'none', `${k} still animates: ${v}`);
+    assert(!s.heroEmbers && !s.sparks, 'removed embers/sparks returned');
+    return 'animation-name: none across all decorative layers';
   });
-  await check('mobile menu opens as a styled overlay, focuses first link, closes with Esc and restores focus', async () => {
-    await browser.evaluate('window.scrollTo(0, 0)');
-    await sleep(250);
-    await browser.click('#menuBtn');
-    await sleep(360);
-    let s = await browser.evaluate(`(() => { const m = document.getElementById('mobileMenu'), b = document.getElementById('menuBtn'), a = document.activeElement, cs = getComputedStyle(m); return { open: m.classList.contains('is-open'), aria: m.getAttribute('aria-hidden'), inert: m.inert, expanded: b.getAttribute('aria-expanded'), body: document.body.classList.contains('menu-open'), vis: cs.visibility, op: parseFloat(cs.opacity), focus: a ? a.tagName + ':' + (a.getAttribute('href') || '') : '', firstHref: (m.querySelector('a') || {}).getAttribute ? m.querySelector('a').getAttribute('href') : '' }; })()`);
-    assert(s.open && s.aria === 'false' && s.inert === false && s.expanded === 'true' && s.body && s.vis === 'visible' && s.op > 0.8, 'mobile menu did not open: ' + JSON.stringify(s));
-    assert(s.focus === 'A:' + s.firstHref, 'focus not on first menu link: ' + s.focus + ' vs ' + s.firstHref);
-    if (shotsDir) { await browser.shot('mobile-menu.png'); }
-    await browser.key('Escape', 'Escape', 27);
-    await sleep(360);
-    s = await browser.evaluate(`(() => { const m = document.getElementById('mobileMenu'), b = document.getElementById('menuBtn'); return { open: m.classList.contains('is-open'), aria: m.getAttribute('aria-hidden'), expanded: b.getAttribute('aria-expanded'), focus: document.activeElement ? document.activeElement.id : '' }; })()`);
-    assert(!s.open && s.aria === 'true' && s.expanded === 'false' && s.focus === 'menuBtn', 'mobile menu close state wrong: ' + JSON.stringify(s));
-    if (shotsDir) { await browser.evaluate('window.scrollTo(0,0)'); await sleep(160); await browser.shot('mobile-hero.png'); }
-    return 'menu open + first link focused → Esc closes + focus restored';
+  await check('floating score dock appears after hero, pauses/resumes with persisted state', async () => {
+    await browser.evaluate(`window.scrollTo({ top: document.getElementById('records').offsetTop + Math.round(innerHeight * .55), left: 0, behavior: 'instant' })`);
+    await sleep(520);
+    let s = await browser.evaluate(`(() => { const d = document.getElementById('bgmDock'), a = document.getElementById('requiemAudio'); return { hero: document.body.classList.contains('hero-in-view'), cls: d.classList.contains('is-playing'), vis: getComputedStyle(d).visibility, op: parseFloat(getComputedStyle(d).opacity) || 0, rect: (() => { const r = d.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })(), paused: a.paused, ct: a.currentTime }; })()`);
+    assert(!s.hero && s.cls && s.op > 0.5 && s.rect[2] > 100 && s.rect[3] > 30, 'score dock not shown after hero: ' + JSON.stringify(s));
+    await browser.click('#soundBtn');
+    await sleep(820);
+    s = await browser.evaluate(`(() => { const a = document.getElementById('requiemAudio'), d = document.getElementById('bgmDock'); return { paused: a.paused, bgm: document.documentElement.dataset.bgm, pressed: document.getElementById('soundBtn').getAttribute('aria-pressed'), saved: localStorage.getItem('feuerwerk-bgm'), dock: d.classList.contains('is-playing'), toast: document.getElementById('toast').textContent }; })()`);
+    assert(s.paused && s.bgm === 'idle' && s.pressed === 'false' && s.saved === 'off' && !s.dock, 'pause did not persist: ' + JSON.stringify(s));
+    await browser.click('#soundBtn');
+    await sleep(1100);
+    s = await browser.evaluate(`(() => { const a = document.getElementById('requiemAudio'); return { paused: a.paused, ct: a.currentTime, bgm: document.documentElement.dataset.bgm, pressed: document.getElementById('soundBtn').getAttribute('aria-pressed'), saved: localStorage.getItem('feuerwerk-bgm'), label: (document.querySelector('#soundBtn .sound-label') || {}).textContent || '', meta: document.getElementById('bgmMeta').textContent }; })()`);
+    assert(!s.paused && s.bgm === 'playing' && s.pressed === 'true' && s.saved === 'on' && /JUGGERNAUT/.test(s.meta) && /CC-BY 4\.0/.test(s.meta), 'resume failed: ' + JSON.stringify(s));
+    return `dock ${Math.round(s.ct)}s in · paused saved off · resumed saved on`;
   });
-  await check('mobile deck + neural + channels remain usable: next works, 20-node canvas fits, note has no overflow', async () => {
-    await browser.evaluate(`document.getElementById('records').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(350);
-    let s = await browser.evaluate(`(() => ({ cards: document.querySelectorAll('#deckCards .dcard').length, a: window.__arkDeck.active }))()`);
-    assert(s.cards === 7 && s.a === 0, 'mobile deck initial wrong');
-    await browser.click('#recNext');
-    await sleep(680);
-    s = await browser.evaluate(`(() => ({ a: window.__arkDeck.active, no: document.getElementById('recNo').textContent }))()`);
-    assert(s.a === 1 && s.no === '02', 'mobile next failed: ' + JSON.stringify(s));
-    await browser.evaluate(`document.getElementById('neural').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(450);
-    s = await browser.evaluate(`(() => { const c = document.getElementById('neuralCanvas').getBoundingClientRect(); return { w: Math.round(c.width), h: Math.round(c.height), active: window.__arkNeural.active, title: document.getElementById('npTitle').textContent }; })()`);
-assert(s.w > 300 && s.h > 260 && s.active === 0 && s.title === 'automoth', 'mobile neural canvas wrong: ' + JSON.stringify(s));
-    await browser.evaluate(`document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-    await sleep(350);
-    s = await browser.evaluate(`(() => { const n = document.querySelector('.channel-note'); return { channels: document.querySelectorAll('#channelGrid .channel').length, pending: document.querySelectorAll('#channelGrid .channel.is-pending').length, noteDisplay: getComputedStyle(n).display, noteOverflow: n.scrollWidth > n.clientWidth + 1, sw: document.documentElement.scrollWidth, iw: innerWidth }; })()`);
-    assert(s.channels === 6 && s.pending === 4 && s.noteDisplay === 'block' && !s.noteOverflow && s.sw <= s.iw + 1, 'mobile channels wrong: ' + JSON.stringify(s));
-    return 'deck NEXT → 02, neural canvas fits, 6 channels / 4 pending, note clean';
-  });
-  if (shotsDir) {
-    await browser.goto(base + '?skipboot=1&bp=mobile-shots');
-    await browser.forceReveal();
-    await browser.evaluate(`(() => { const t = document.getElementById('toast'); if (t) t.classList.remove('is-show'); window.scrollTo(0,0); const bg = document.getElementById('bgmDock'); if (bg) bg.style.display = 'none'; return true; })()`);
-    await sleep(360);
-    await browser.shot('mobile-hero.png');
-    await browser.evaluate(`window.scrollTo(0,0)`);
-    await sleep(160);
-    await browser.shot('mobile-full.png', true);
-    await browser.evaluate(`document.getElementById('recOpen').click()`);
-    await sleep(560);
-    await browser.shot('mobile-modal.png');
-    await browser.evaluate(`document.getElementById('folioClose').click()`);
-  }
 
-  section('Responsive sweep & reduced-motion');
-  await browser.evaluate(`localStorage.removeItem('feuerwerk-bgm')`).catch(() => {});
+  section('Desktop — records: click, arrows, drag, dossier, PRTS gate');
+  await browser.evaluate(`document.getElementById('records').scrollIntoView({ block: 'start', behavior: 'instant' })`);
+  await sleep(350);
+  await check('click a side card (not a drag) switches the active record and dossier copy', async () => {
+    const before = await browser.evaluate(`({ t: document.getElementById('recTitle').textContent.trim(), active: Number(document.querySelector('.dcard.is-active').dataset.i), n: document.querySelectorAll('.dcard').length })`);
+    assert(before.n === 7 && before.active === 0 && before.t === '正则夜航工作台', 'initial deck state wrong: ' + JSON.stringify(before));
+    await browser.click('#deckHotNext');
+    await sleep(420);
+    const after = await browser.evaluate(`({ t: document.getElementById('recTitle').textContent.trim(), active: Number(document.querySelector('.dcard.is-active').dataset.i), repo: document.getElementById('recRepo').textContent.trim(), tag: document.getElementById('recTag').textContent.trim() })`);
+    assert(after.active === 1 && after.t === '掌心三维小精灵' && after.t !== before.t, 'side-card click did not switch record: ' + JSON.stringify({ before, after }));
+    await browser.click('.dcard.is-active');
+    await browser.waitFor('document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(350);
+    const modal = await browser.evaluate(`({ open: document.getElementById('folio').classList.contains('is-open'), title: document.getElementById('folioTitle').textContent.trim(), bodyClass: document.body.classList.contains('folio-open') })`);
+    assert(modal.open && /holomend|掌心三维小精灵/i.test(modal.title) && modal.bodyClass, 'clicking active card should open its dossier: ' + JSON.stringify(modal));
+    await browser.key('Escape', 'Escape', 27);
+    await browser.waitFor('!document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(250);
+    return `click side card → ${after.t} · click active card → ${modal.title}`;
+  });
+  await check('arrow buttons and drag both advance the deck', async () => {
+    await browser.click('#recDots button[data-i="0"]');
+    await sleep(350);
+    await browser.click('#recNext');
+    await sleep(350);
+    let s = await browser.evaluate(`({ active: Number(document.querySelector('.dcard.is-active').dataset.i), t: document.getElementById('recTitle').textContent.trim() })`);
+    assert(s.active === 1, 'NEXT arrow did not advance: ' + JSON.stringify(s));
+    await browser.click('#recPrev');
+    await sleep(350);
+    s = await browser.evaluate(`({ active: Number(document.querySelector('.dcard.is-active').dataset.i) })`);
+    assert(s.active === 0, 'PREV arrow did not go back: ' + JSON.stringify(s));
+    await browser.drag('#deck', -180, 0);
+    await sleep(420);
+    const d = await browser.evaluate(`({ active: Number(document.querySelector('.dcard.is-active').dataset.i), t: document.getElementById('recTitle').textContent.trim() })`);
+    assert(d.active !== 0, 'drag did not advance deck: ' + JSON.stringify(d));
+    await browser.click('#recDots button[data-i="0"]');
+    await sleep(300);
+    return `NEXT → 1 · PREV → 0 · drag → ${d.active} (${d.t})`;
+  });
+  await check('dossier: full-screen modal traps focus, locks page, closes with Escape and restores focus', async () => {
+    await browser.click('#recOpen');
+    await browser.waitFor('document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(420);
+    const a = await browser.evaluate(`(() => {
+      const f = document.getElementById('folio'), d = document.getElementById('folioDialog'), c = document.getElementById('folioContent'), a = document.activeElement;
+      return { open: f.classList.contains('is-open'), aria: f.getAttribute('aria-hidden'), role: d.getAttribute('role'), modal: d.getAttribute('aria-modal'), inert: document.getElementById('page').inert,
+        locked: getComputedStyle(document.body).overflow, inside: d.contains(a), title: document.getElementById('folioTitle').textContent.trim(), links: d.querySelectorAll('a[href]').length, scrollable: c.scrollHeight > c.clientHeight };
+    })()`);
+    assert(a.open && a.aria === 'false' && a.role === 'dialog' && a.modal === 'true' && a.inert && a.inside, 'folio modal a11y state wrong: ' + JSON.stringify(a));
+    assert(/正则夜航工作台/.test(a.title) && a.links >= 2, 'folio content wrong: ' + JSON.stringify(a));
+    for (let i = 0; i < 5; i++) await browser.key('Tab', 'Tab', 9);
+    const b = await browser.evaluate(`(() => { const d = document.getElementById('folioDialog'), a = document.activeElement; return { inside: d.contains(a), tag: a.tagName, text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 24) }; })()`);
+    assert(b.inside, 'Tab escaped the modal: ' + JSON.stringify(b));
+    if (shotsDir) { await browser.shot('modal.png'); }
+    await browser.key('Escape', 'Escape', 27);
+    await browser.waitFor('!document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(420);
+    const c = await browser.evaluate(`(() => { const f = document.getElementById('folio'); return { open: f.classList.contains('is-open'), aria: f.getAttribute('aria-hidden'), inert: document.getElementById('page').inert, focus: document.activeElement && document.activeElement.id, bodyClass: document.body.className }; })()`);
+    assert(!c.open && c.aria === 'true' && !c.inert && c.focus === 'recOpen', 'folio did not restore after Esc: ' + JSON.stringify(c));
+    return `focus trapped (${b.text}) · Esc → #${c.focus}`;
+  });
+  await check('PRTS external link gate animates over generated capital, cancels with Esc, and completes on its own', async () => {
+    await browser.evaluate(`(() => { window.__opened = []; window.open = (url) => { window.__opened.push(url); return { opener: null }; }; return true; })()`);
+    await browser.click('#recLink');
+    await sleep(280);
+    const a = await browser.evaluate(`(() => { const v = document.getElementById('linkVeil'); return { open: v.classList.contains('is-open'), aria: v.getAttribute('aria-hidden'), pct: parseInt(document.getElementById('lvPct').textContent, 10) || 0, title: document.getElementById('lvTitle').textContent, dest: document.getElementById('lvDest').textContent, host: document.getElementById('lvHost').textContent, log: document.getElementById('lvLog').textContent, inert: document.getElementById('page').inert, body: document.body.classList.contains('veil-open'), bg: getComputedStyle(v.querySelector('.lv-bg') || v).backgroundImage || '', focus: document.activeElement && document.activeElement.id, opened: window.__opened.length }; })()`);
+    assert(a.open && a.aria === 'false' && a.title === 'DEPLOYING LINK' && a.dest === 'AUTOMOTH' && a.host === 'passlife02.github.io' && a.inert && a.body && a.opened === 0, 'link gate state wrong: ' + JSON.stringify(a));
+    assert(a.pct > 0 && a.pct < 100, 'link gate should be mid-progress: ' + a.pct);
+    await sleep(230);
+    const b = await browser.evaluate(`({ pct: parseInt(document.getElementById('lvPct').textContent, 10) || 0, log: document.getElementById('lvLog').textContent })`);
+    assert(b.pct > a.pct || b.pct === 100, `link progress did not advance: ${a.pct} → ${b.pct}`);
+    await browser.key('Escape', 'Escape', 27);
+    await sleep(620);
+    const c = await browser.evaluate(`({ open: document.getElementById('linkVeil').classList.contains('is-open'), aria: document.getElementById('linkVeil').getAttribute('aria-hidden'), inert: document.getElementById('page').inert, focus: document.activeElement && document.activeElement.id, opened: window.__opened.length })`);
+    assert(!c.open && c.aria === 'true' && !c.inert && c.focus === 'recLink' && c.opened === 0, 'Esc should cancel gate and restore focus: ' + JSON.stringify(c));
+    await browser.click('#recLink');
+    await sleep(440);
+    if (shotsDir) await browser.shot('link-veil.png');
+    await browser.waitFor('window.__opened && window.__opened.length === 1 && !document.getElementById("linkVeil").classList.contains("is-open")', 4000);
+    const d = await browser.evaluate(`({ url: window.__opened[0], inert: document.getElementById('page').inert, body: document.body.classList.contains('veil-open'), aria: document.getElementById('linkVeil').getAttribute('aria-hidden') })`);
+    assert(/^https:\/\/passlife02\.github\.io\/automoth\/$/.test(d.url) && !d.inert && !d.body && d.aria === 'true', 'link gate did not hand off cleanly: ' + JSON.stringify(d));
+    return `${a.pct}% → ${b.pct}% ${b.log} · Esc restored #recLink · auto-opened ${d.url}`;
+  });
+
+  section('Desktop — neural map, interlude, modules, channels, copy');
+  await check('neural network: 20-node canvas renders, next updates the dossier, previews open for live & archive repos', async () => {
+    await browser.evaluate(`document.getElementById('neural').scrollIntoView({ behavior: 'instant', block: 'start' })`);
+    await sleep(520);
+    const a = await browser.evaluate(`(() => {
+      const cv = document.getElementById('neuralCanvas'), r = cv.getBoundingClientRect(), g = cv.getContext('2d'), d = g.getImageData(Math.floor(r.width * .5 - 180), Math.floor(r.height * .5 - 140), 360, 280).data;
+      let opaque = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 8) opaque++;
+      return { active: window.__arkNeural.active, count: document.getElementById('npPos').textContent.split('/')[1].trim(), no: document.getElementById('npNo').textContent.trim(), title: document.getElementById('npTitle').textContent.trim(), cn: document.getElementById('npCn').textContent.trim(), pos: document.getElementById('npPos').textContent.trim(), opaque, w: Math.round(r.width), h: Math.round(r.height), bg: document.getElementById('npRepo').getAttribute('href') };
+    })()`);
+    assert(a.active === 0 && a.count === '20' && a.no === 'W.01' && a.title === 'automoth' && a.cn === '正则夜航工作台' && a.pos === '01 / 20' && a.opaque > 150, 'initial neural state wrong: ' + JSON.stringify(a));
+    await browser.click('#npNext');
+    await sleep(360);
+    const b = await browser.evaluate(`({ no: document.getElementById('npNo').textContent.trim(), title: document.getElementById('npTitle').textContent.trim(), cn: document.getElementById('npCn').textContent.trim(), pos: document.getElementById('npPos').textContent.trim(), repo: document.getElementById('npRepo').getAttribute('href') })`);
+    assert(b.no === 'W.02' && b.title === 'holomend' && b.pos === '02 / 20' && /\/holomend$/.test(b.repo), 'neural next did not sync: ' + JSON.stringify(b));
+    await browser.click('#npOpen');
+    await browser.waitFor('document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(380);
+    const m1 = await browser.evaluate(`({ title: document.getElementById('folioTitle').textContent.trim(), links: Array.from(document.querySelectorAll('#folioDialog a[href]')).map((a) => a.getAttribute('href')) })`);
+    assert(/掌心三维小精灵/.test(m1.title) && m1.links.length >= 1 && m1.links.some((h) => /github\.com\/passlife02\/holomend$/.test(h)), 'neural live preview wrong: ' + JSON.stringify(m1));
+    await browser.key('Escape', 'Escape', 27);
+    await browser.waitFor('!document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(350);
+    await browser.evaluate(`window.__arkNeural.select(12)`);
+    await sleep(380);
+    const c = await browser.evaluate(`({ no: document.getElementById('npNo').textContent.trim(), title: document.getElementById('npTitle').textContent.trim(), cn: document.getElementById('npCn').textContent.trim(), pos: document.getElementById('npPos').textContent.trim(), repo: document.getElementById('npRepo').getAttribute('href') })`);
+    assert(c.title === 'clipchef' && c.repo === 'https://github.com/passlife02/clipchef' && c.pos === '13 / 20', 'archive node preview wrong: ' + JSON.stringify(c));
+    await browser.click('#npOpen');
+    await browser.waitFor('document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(380);
+    const m2 = await browser.evaluate(`({ title: document.getElementById('folioTitle').textContent.trim(), text: document.getElementById('folioContent').innerText, links: Array.from(document.querySelectorAll('#folioDialog a[href]')).map((a) => a.getAttribute('href')) })`);
+    assert(/剪个小厨/.test(m2.title) && /clipchef/.test(m2.text) && m2.links.some((h) => /github\.com\/passlife02\/clipchef$/.test(h)), 'archive dossier wrong: ' + JSON.stringify(m2).slice(0, 240));
+    await browser.key('Escape', 'Escape', 27);
+    await browser.waitFor('!document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(300);
+    await browser.evaluate(`window.__arkNeural.select(0)`);
+    await sleep(220);
+    return `20 nodes / ${a.opaque} ink px · 01→02 · archive clipchef opens dossier`;
+  });
+  await check('Kriegsspiel interlude uses the generated field-desk still-life and links back to neural', async () => {
+    const s = await browser.evaluate(`(() => { const bg = document.querySelector('.inter-bg'); return { src: bg.getAttribute('src') || '', ok: bg.complete && bg.naturalWidth > 800, vis: getComputedStyle(bg).display, title: document.querySelector('.inter-script')?.textContent || '', quote: document.querySelector('.inter-quote')?.innerText || '', link: document.querySelector('.inter-copy a')?.getAttribute('href') || '', imgCount: document.querySelectorAll('.inter-bg').length }; })()`);
+    assert(/assets\/img\/gen\/field-desk\.webp$/.test(s.src) && s.ok && s.vis !== 'none' && s.title.includes('Kriegsspiel') && s.link === '#neural', 'interlude wrong: ' + JSON.stringify(s));
+    assert(/地图上的每一个坐标/.test(s.quote), 'interlude quote missing');
+    return 'field-desk.webp loaded · back to #neural';
+  });
+  await check('modules + channels: 5 rows, 13 ledger links, 6 channels (2 linked, 4 honest pending), copy feedback', async () => {
+    const s = await browser.evaluate(`(() => {
+      const rows = Array.from(document.querySelectorAll('#modList .mod-row')), counts = rows.map((r) => (r.querySelector('.mod-n') || r).textContent.trim());
+      const ch = Array.from(document.querySelectorAll('#channelGrid .channel')), linked = ch.filter((c) => c.tagName === 'A' && c.classList.contains('linked') || c.tagName === 'A'), pending = ch.filter((c) => c.classList.contains('is-pending'));
+      const note = document.querySelector('.channel-note'), ncs = getComputedStyle(note), nr = note.getBoundingClientRect();
+      return { rows: rows.length, counts, ledger: document.querySelectorAll('#ledgerList .ledger-row').length, channels: ch.length, linked: linked.length, pending: pending.length, site: !!document.querySelector('#channelGrid .is-site'), countLabel: document.getElementById('channelCount').textContent.trim(), noteDisplay: ncs.display, noteH: Math.round(nr.height), noteText: note.innerText.slice(0, 34) };
+    })()`);
+    assert(s.rows === 5 && s.ledger === 13, `modules/ledger counts wrong: ${JSON.stringify(s)}`);
+    assert(s.channels === 6 && s.linked === 2 && s.pending === 4 && s.site && /02 \/ 06 LINKED/.test(s.countLabel), 'channels wrong: ' + JSON.stringify(s));
+    assert(s.noteDisplay === 'block' && s.noteH > 20 && s.noteText.includes('NOTE'), 'channel note is not a normal flowing block: ' + JSON.stringify(s));
+    await browser.click('#copyBtn');
+    await sleep(450);
+    const c = await browser.evaluate(`({ toast: document.getElementById('toast').textContent, shown: document.getElementById('toast').classList.contains('is-show'), label: document.querySelector('#copyBtn span').textContent, clip: '' })`);
+    assert(c.shown && /passlife02/.test(c.toast) && /已复制|失败/.test(c.toast), 'copy feedback missing: ' + JSON.stringify(c));
+    return `5 modules · 13 ledger · 6 channels (02 linked / 04 pending) · ${c.label} · ${c.toast}`;
+  });
+
+  section('Mobile — MAD DOG boot, layout, menu, deck & channels (390 × 844)');
+  await browser.metrics(390, 844, true);
+  await browser.navigate(base + '?verify=mobileboot');
+  await browser.ready();
+  await check('mobile boot: MAD DOG art fills 390×844, 狂犬 title/tape/skip fit, auto-completes cleanly', async () => {
+    const a = await browser.evaluate(`(() => {
+      const b = document.getElementById('boot'), t = document.querySelector('.md-title').getBoundingClientRect(), skip = document.getElementById('bootEnter').getBoundingClientRect(), warn = document.querySelector('.md-warning').getBoundingClientRect(), hd = document.querySelector('.md-top').getBoundingClientRect(), key = document.querySelector('.md-key');
+      return { vis: getComputedStyle(b).visibility, cls: b.className, pct: parseInt(document.getElementById('bootPct').textContent, 10) || 0, title: (document.querySelector('.md-title')?.innerText || '').replace(/\\s+/g, ''), art: (key?.getAttribute('src') || '') + '|' + (key?.naturalWidth || 0), tw: Math.round(t.width), th: Math.round(t.height), skipR: Math.round(skip.right), skipB: Math.round(skip.bottom), warnR: Math.round(warn.right), hdH: Math.round(hd.height), sw: document.documentElement.scrollWidth, iw: innerWidth };
+    })()`);
+    assert(a.vis === 'visible' && /mad-dog-boot\.webp\|[1-9]\d+/.test(a.art) && /狂犬/.test(a.title), 'mobile MAD DOG boot missing: ' + JSON.stringify(a));
+    assert(a.skipR <= a.iw && a.skipB <= 844 && a.warnR <= a.iw && a.tw > 150 && a.th > 100 && a.sw <= a.iw, 'mobile boot overflows: ' + JSON.stringify(a));
+    if (shotsDir) await browser.shot('mobile-boot.png');
+    await browser.waitFor('(() => { const b = document.getElementById("boot"); return b.hidden || getComputedStyle(b).visibility === "hidden" || getComputedStyle(b).display === "none"; })()', 8000);
+    await sleep(350);
+    const b = await browser.evaluate(`({ vis: getComputedStyle(document.getElementById('boot')).visibility, disp: getComputedStyle(document.getElementById('boot')).display, sw: document.documentElement.scrollWidth, iw: innerWidth, ready: document.documentElement.dataset.ark })`);
+    assert((b.vis === 'hidden' || b.disp === 'none') && b.sw <= b.iw && b.ready === 'ready', 'mobile boot did not clear cleanly: ' + JSON.stringify(b));
+    return `${a.pct}% visible → auto clear · no overflow`;
+  });
+  await check('mobile page: 30 reveals, no horizontal overflow, all blocks fit and generated hero art loads', async () => {
+    const s = await browser.scrollThrough();
+    assert(s.revealed === s.total && s.total >= 30 && s.sw <= s.iw, 'mobile reveal/overflow wrong: ' + JSON.stringify(s));
+    const b = await browser.evaluate(`(() => {
+      const sel = ['#home', '#records', '#deck', '#neural', '.neural-stage', '#notes', '#modules', '#contact', '.site-foot'];
+      const out = sel.map((x) => { const e = document.querySelector(x), r = e ? e.getBoundingClientRect() : null; return { x, l: r ? Math.round(r.left) : null, r: r ? Math.round(r.right) : null, w: r ? Math.round(r.width) : null, sw: e ? e.scrollWidth : 0, cw: e ? e.clientWidth : 0 }; });
+      const art = document.querySelector('.hero-art');
+      return { out, iw: innerWidth, art: { ok: art.complete, w: art.naturalWidth }, operator: !!document.getElementById('operator'), post: getComputedStyle(document.querySelector('.hero-postcard')).display };
+    })()`);
+    for (const r of b.out) assert(r.w > 0 && r.l >= -1 && r.r <= b.iw + 1, `mobile block overflows: ${JSON.stringify(r)}`);
+    assert(b.art.ok && b.art.w > 1000 && !b.operator, 'mobile hero art / operator state wrong: ' + JSON.stringify(b.art));
+    return `${s.total} reveals · 9 blocks within ${b.iw}px · hero ${b.art.w}px`;
+  });
+  await check('mobile menu opens as styled overlay, focuses first link, closes with Esc and restores focus', async () => {
+    await browser.evaluate(`window.scrollTo({ top: 0, left: 0, behavior: 'instant' })`);
+    await sleep(200);
+    await browser.click('#menuBtn');
+    await sleep(280);
+    let s = await browser.evaluate(`(() => { const m = document.getElementById('mobileMenu'), a = document.activeElement; return { open: m.classList.contains('is-open'), aria: m.getAttribute('aria-hidden'), vis: getComputedStyle(m).visibility, focus: a ? (a.getAttribute('href') || a.id || a.tagName) : '', inert: m.inert, body: document.body.classList.contains('menu-open'), items: m.querySelectorAll('a[href]').length, expand: document.getElementById('menuBtn').getAttribute('aria-expanded') }; })()`);
+    assert(s.open && s.aria === 'false' && s.vis === 'visible' && s.focus === '#home' && !s.inert && s.expand === 'true' && s.items === 5, 'mobile menu did not open properly: ' + JSON.stringify(s));
+    if (shotsDir) await browser.shot('mobile-menu.png');
+    await browser.key('Escape', 'Escape', 27);
+    await sleep(320);
+    s = await browser.evaluate(`(() => { const m = document.getElementById('mobileMenu'); return { open: m.classList.contains('is-open'), aria: m.getAttribute('aria-hidden'), inert: m.inert, focus: document.activeElement && document.activeElement.id, body: document.body.classList.contains('menu-open'), expand: document.getElementById('menuBtn').getAttribute('aria-expanded') }; })()`);
+    assert(!s.open && s.aria === 'true' && s.inert && s.focus === 'menuBtn' && !s.body && s.expand === 'false', 'mobile menu did not close/restore: ' + JSON.stringify(s));
+    return '5 overlay links · focuses #home · Esc → #menuBtn';
+  });
+  await check('mobile records: side-card click switches, active card opens scrollable dossier, Esc closes', async () => {
+    await browser.evaluate(`document.getElementById('records').scrollIntoView({ behavior: 'instant', block: 'start' })`);
+    await sleep(320);
+    await browser.click('#deckHotNext');
+    await sleep(420);
+    let s = await browser.evaluate(`({ active: Number(document.querySelector('.dcard.is-active').dataset.i), t: document.getElementById('recTitle').textContent.trim(), sw: document.documentElement.scrollWidth, iw: innerWidth })`);
+    assert(s.active === 1 && /掌心三维小精灵/.test(s.t) && s.sw <= s.iw, 'mobile card click failed: ' + JSON.stringify(s));
+    await browser.evaluate(`document.getElementById('recDots').querySelector('button[data-i="0"]').click()`);
+    // The active card slides back into place over ~550ms after a dot jump.
+    // Clicking it while it is still moving can split pointerdown/pointerup
+    // across two targets, so let the deck settle like a person would.
+    await sleep(760);
+    await browser.click('.dcard.is-active');
+    await browser.waitFor('document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(450);
+    const m = await browser.evaluate(`(() => { const f = document.getElementById('folio'), d = document.getElementById('folioDialog'), c = document.getElementById('folioContent'), r = d.getBoundingClientRect(); return { open: f.classList.contains('is-open'), title: document.getElementById('folioTitle').textContent.trim(), r: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], iw: innerWidth, ih: innerHeight, sc: c.scrollHeight, cc: c.clientHeight, overflowY: getComputedStyle(c).overflowY, inert: document.getElementById('page').inert }; })()`);
+    assert(m.open && /正则夜航工作台/.test(m.title) && m.r[0] >= -1 && m.r[2] <= m.iw + 1 && m.sc > m.cc && /auto|scroll/.test(m.overflowY) && m.inert, 'mobile folio wrong: ' + JSON.stringify(m));
+    if (shotsDir) await browser.shot('mobile-modal.png');
+    await browser.key('Escape', 'Escape', 27);
+    await browser.waitFor('!document.getElementById("folio").classList.contains("is-open")', 2500);
+    await sleep(300);
+    await browser.evaluate(`window.__arkNeural.select(0)`);
+    await browser.evaluate(`window.__arkDeck.select(0)`);
+    await sleep(220);
+    return `click card → ${s.t} · dossier ${m.cc}px viewport / ${m.sc}px content`;
+  });
+  await check('mobile neural + channels: canvas fits, 20 nodes, 6 cards with site full-width, note flows in block, copy gives feedback', async () => {
+    const n = await browser.evaluate(`(() => { const c = document.getElementById('neuralCanvas'), r = c.getBoundingClientRect(), v = document.getElementById('npPrev'), w = document.getElementById('npNext'); return { cw: Math.round(r.width), cwRight: Math.round(r.right), prevL: Math.round(v.getBoundingClientRect().left), nextR: Math.round(w.getBoundingClientRect().right), iw: innerWidth, pos: document.getElementById('npPos').textContent.trim(), count: document.getElementById('npPos').textContent.split('/')[1].trim() }; })()`);
+    assert(n.count === '20' && n.cwRight <= n.iw + 1 && n.prevL >= 0 && n.nextR <= n.iw + 1, 'mobile neural overflow: ' + JSON.stringify(n));
+    const s = await browser.evaluate(`(() => { const ch = Array.from(document.querySelectorAll('#channelGrid .channel')), site = document.querySelector('#channelGrid .is-site').getBoundingClientRect(), note = document.querySelector('.channel-note'), nr = note.getBoundingClientRect(), cs = getComputedStyle(note); return { channels: ch.length, linked: ch.filter((c) => c.tagName === 'A').length, pending: ch.filter((c) => c.classList.contains('is-pending')).length, siteW: Math.round(site.width), gridW: Math.round(document.getElementById('channelGrid').getBoundingClientRect().width), noteDisplay: cs.display, noteH: Math.round(nr.height), noteR: Math.round(nr.right), sw: document.documentElement.scrollWidth, iw: innerWidth }; })()`);
+    assert(s.channels === 6 && s.linked === 2 && s.pending === 4 && s.siteW > s.gridW * .86 && s.noteDisplay === 'block' && s.noteR <= s.iw + 1 && s.sw <= s.iw, 'mobile channels wrong: ' + JSON.stringify(s));
+    await browser.click('#copyBtn');
+    await sleep(450);
+    const c = await browser.evaluate(`({ shown: document.getElementById('toast').classList.contains('is-show'), toast: document.getElementById('toast').textContent, label: document.querySelector('#copyBtn span').textContent })`);
+    assert(c.shown && /passlife02/.test(c.toast), 'mobile copy feedback missing: ' + JSON.stringify(c));
+    return `neural ${n.cw}px / 20 nodes · channels ${s.channels} (site ${s.siteW}/${s.gridW}px) · ${c.label}`;
+  });
+
+  section('Responsive sweep & reduced motion');
   for (const [w, h] of [[320, 700], [360, 780], [768, 1024], [1024, 768], [1920, 1080]]) {
-    await check(`${w} × ${h}: no horizontal overflow, all v6 key blocks and generated art fit`, async () => {
-      await browser.metrics(w, h, w <= 768);
-      await browser.goto(base + `?skipboot=1&bp=${w}`);
-      await browser.forceReveal();
-      await sleep(240);
-      const s = await browser.evaluate(`(() => {
-        const r = (q) => { const el = document.querySelector(q); if (!el) return null; const b = el.getBoundingClientRect(); return { w: Math.round(b.width), l: Math.round(b.left), r: Math.round(b.right), h: Math.round(b.height) }; };
-        const names = ['#home', '#operator', '.op-gridwrap', '#records', '#deck', '#neural', '.neural-stage', '#notes', '#modules', '#modList', '#contact', '.channel-panel', '.site-foot'];
-        const range = document.createRange(); range.selectNodeContents(document.querySelector('.hero-identity span'));
-        const ident = range.getBoundingClientRect(), stamp = document.querySelector('.hero-stamp').getBoundingClientRect();
-        const overlap = !(stamp.right < ident.left || stamp.left > ident.right || stamp.bottom < ident.top || stamp.top > ident.bottom);
-        const imgs = Array.from(document.querySelectorAll('main img')).filter((i) => i.getAttribute('src')).map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 }));
-        return { sw: document.documentElement.scrollWidth, iw: innerWidth, h: document.documentElement.scrollHeight, overlap, blocks: Object.fromEntries(names.map((n) => [n, r(n)])), cards: document.querySelectorAll('#deckCards .dcard').length, imgs };
+    await check(`${w} × ${h}: no horizontal overflow, all v7 blocks and generated hero art fit`, async () => {
+      await browser.metrics(w, h, w < 700);
+      await browser.goto(base + `?skipboot=1&verify=${w}`, { waitBoot: false });
+      await browser.waitFor(`(() => { const a = document.querySelector('.hero-art'); return !!a && a.complete && a.naturalWidth > 1000; })()`, 5000);
+      await sleep(260);
+      const s = await browser.forceReveal();
+      const r = await browser.evaluate(`(() => {
+        const sel = ['#home', '#records', '#deck', '#neural', '.neural-stage', '#notes', '#modules', '#contact', '.site-foot'];
+        const boxes = sel.map((x) => { const e = document.querySelector(x), q = e ? e.getBoundingClientRect() : null; return { x, l: q ? q.left : -99, r: q ? q.right : 99999, w: q ? q.width : 0 }; });
+        const art = document.querySelector('.hero-art');
+        return { iw: innerWidth, sw: document.documentElement.scrollWidth, boxes, art: { ok: art.complete, w: art.naturalWidth }, operator: !!document.getElementById('operator'), ch: document.querySelectorAll('#channelGrid .channel').length, wraps: document.documentElement.scrollWidth <= innerWidth + 1 };
       })()`);
-      assert(s.sw <= s.iw + 1, `overflow: sw ${s.sw} > ${s.iw}`);
-      assert(s.cards === 7 && s.overlap === false, `cards or Tanya name overlap wrong: ${JSON.stringify({ cards: s.cards, overlap: s.overlap })}`);
-      for (const [name, b] of Object.entries(s.blocks)) assert(b && b.w > 80 && b.l >= -2 && b.r <= s.iw + 2, `block out of bounds: ${name} ${JSON.stringify(b)}`);
-      assert(s.imgs.every((i) => i.ok), 'broken image in main: ' + JSON.stringify(s.imgs.filter((i) => !i.ok)));
-      return `doc ${s.iw}×${s.h}, ${Object.keys(s.blocks).length} blocks fit, Tanya name clear`;
+      assert(r.art.ok && r.art.w > 1000 && !r.operator && r.ch === 6 && r.wraps, `${w}: art/channels/overflow issue: ${JSON.stringify({ art: r.art, op: r.operator, ch: r.ch, sw: r.sw, iw: r.iw })}`);
+      for (const b of r.boxes) assert(b.w > 0 && b.l >= -1 && b.r <= r.iw + 1, `${w} × ${h}: ${b.x} out of viewport: ${JSON.stringify(b)}`);
+      return `doc ${r.iw}px wide · 9 blocks fit · hero ${r.art.w}px`;
     });
   }
-  await check('prefers-reduced-motion: skips boot immediately, reveals everything, disables smooth motion, still interactive', async () => {
+  await check('prefers-reduced-motion: skips boot immediately, reveals all, disables motion, still interactive', async () => {
     await browser.metrics(1440, 1000, false);
     await browser.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-    await browser.goto(base + '?verify=reduced-motion');
-    await sleep(360);
-    const s = await browser.evaluate(`(() => { const boot = document.getElementById('boot'), anim = getComputedStyle(document.querySelector('.stage-ring')).animationDuration, anim2 = getComputedStyle(document.querySelector('.boot-key')).animationDuration; return { hidden: boot.hidden, vis: getComputedStyle(boot).visibility, booting: document.body.classList.contains('is-booting'), ready: document.documentElement.dataset.ark, inert: document.getElementById('page').inert, reveals: document.querySelectorAll('[data-reveal].is-in').length, total: document.querySelectorAll('[data-reveal]').length, anim, anim2, cards: document.querySelectorAll('#deckCards .dcard').length, deck: window.__arkDeck.active, neural: window.__arkNeural.active }; })()`);
-    assert((s.hidden === true || s.vis === 'hidden') && !s.booting && s.ready === 'ready' && !s.inert, 'reduced-motion did not skip boot: ' + JSON.stringify(s));
-    assert(s.reveals === s.total && s.cards === 7 && s.deck === 0 && s.neural === 0, 'reduced-motion content incomplete: ' + JSON.stringify(s));
-    assert(parseFloat(s.anim) <= 0.001, 'animations still running: ' + s.anim);
+    await browser.navigate(base + '?verify=reduced');
+    await browser.ready();
+    await sleep(250);
+    const s = await browser.evaluate(`(() => { const b = document.getElementById('boot'), cs = getComputedStyle(b); const t = parseFloat(getComputedStyle(document.querySelector('.btn-gold')).transitionDuration) || 0; return { bootGone: b.hidden || cs.visibility === 'hidden' || cs.display === 'none', revealed: document.querySelectorAll('[data-reveal].is-in').length, total: document.querySelectorAll('[data-reveal]').length, dur: t, deck: document.querySelectorAll('.dcard').length, active: Number(document.querySelector('.dcard.is-active').dataset.i), art: getComputedStyle(document.querySelector('.md-art')).animationDuration }; })()`);
+    assert(s.bootGone && s.total >= 30 && s.revealed === s.total && s.dur < 0.01 && s.deck === 7, 'reduced-motion initial state wrong: ' + JSON.stringify(s));
+    await browser.evaluate(`window.scrollTo({ top: document.getElementById('records').offsetTop + 200, behavior: 'instant' })`);
+    await sleep(200);
+    await browser.click('#deckHotNext');
+    await sleep(320);
+    const b = await browser.evaluate(`({ active: Number(document.querySelector('.dcard.is-active').dataset.i), t: document.getElementById('recTitle').textContent.trim() })`);
+    assert(b.active === 1 && /掌心三维小精灵/.test(b.t), 'reduced-motion interaction broken: ' + JSON.stringify(b));
     await browser.send('Emulation.setEmulatedMedia', { features: [] });
-    return `boot skipped, ${s.reveals}/${s.total} revealed, animation ${s.anim}`;
+    return `boot skipped · ${s.revealed}/${s.total} revealed · transition ${s.dur}s · card click works`;
   });
 
   section('Runtime audit');
-await check('final console + network audit is clean (0 uncaught errors)', async () => {
-assert(browser.errors.length === 0, browser.errors.slice(0, 4).join(' | '));
-return '0 console errors / failed requests';
-});
+  await check('final console + network audit is clean (0 uncaught errors)', async () => {
+    assert(browser.errors.length === 0, browser.errors.slice(0, 5).join(' | '));
+    return '0 console errors / failed requests';
+  });
 
-if (shotsDir) {
-  await browser.metrics(1440, 1000, false);
-  await browser.goto(base + '?skipboot=1&bp=doc-desktop');
-  await browser.forceReveal();
-  await browser.evaluate(`(() => { const t = document.getElementById('toast'); if (t) t.classList.remove('is-show'); const d = document.getElementById('bgmDock'); if (d) d.style.display = 'none'; window.scrollTo(0, 0); return true; })()`);
-  await sleep(380);
-  await browser.shot('desktop-full.png', true);
-  await browser.evaluate(`(() => { const d = document.getElementById('bgmDock'); if (d) d.style.display = ''; document.getElementById('records').scrollIntoView({ behavior: 'instant', block: 'start' }); return true; })()`);
-  await sleep(300);
-  await browser.click('#recLink');
-  await sleep(470);
-  await browser.shot('link-veil.png');
-  await browser.key('Escape', 'Escape', 27);
-  await sleep(600);
-}
+  if (shotsDir) {
+    await browser.metrics(1440, 1000, false);
+    await browser.goto(base + '?skipboot=1&verify=shots', { waitBoot: false });
+    await browser.forceReveal();
+    await browser.evaluate(`(() => { const a = document.getElementById('requiemAudio'); if (a) { try { a.pause(); } catch (e) {} } const d = document.getElementById('bgmDock'); if (d) d.style.display = 'none'; const t = document.getElementById('toast'); if (t) t.classList.remove('is-show'); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); return true; })()`);
+    await sleep(420);
+    await browser.shot('desktop-full.png', true);
+    await browser.shot('hero.png');
+    const full = fs.readFileSync(path.join(shotsDir, 'hero.png'));
+    assert(full.length > 20000, 'hero shot unexpectedly tiny');
 
+    await browser.metrics(390, 844, true);
+    await browser.goto(base + '?skipboot=1&verify=shots-mobile', { waitBoot: false });
+    await browser.forceReveal();
+    await browser.evaluate(`(() => { const d = document.getElementById('bgmDock'); if (d) d.style.display = 'none'; const t = document.getElementById('toast'); if (t) t.classList.remove('is-show'); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); return true; })()`);
+    await sleep(420);
+    await browser.shot('mobile-hero.png');
+    await browser.shot('mobile-full.png', true);
+    await browser.evaluate(`window.scrollTo({ top: 0, left: 0, behavior: 'instant' })`);
+    await sleep(200);
+    await browser.click('#menuBtn');
+    await sleep(360);
+    await browser.shot('mobile-menu.png');
+    await browser.key('Escape', 'Escape', 27);
+    await sleep(420);
+  }
 } catch (err) {
   console.error('\nFATAL: ' + (err && err.stack || err));
   results.push({ ok: false, section: sectionName, name: 'fatal', error: String(err) });
