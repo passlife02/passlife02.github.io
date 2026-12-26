@@ -1,247 +1,220 @@
 <div align="center">
 
-<img src="docs/screenshots/hero.png" alt="PASSLIFE//02 FEUERWERK：黑金军旅档案、哥特式城邦剪影、德文黑体字与原创 SVG 插画" width="100%">
+<img src="docs/screenshots/hero.png" alt="PASSLIFE // 02 — TANYA · 特别干员终端：黑金战术终端、六星干员谭雅与右侧官方角色视觉" width="100%">
 
-# PASSLIFE // 02 — FEUERWERK
+# PASSLIFE // 02 — TANYA · 特别干员终端
 
-**灰烬作战档案 / ASCHENFRONT**
+**RESPECT THE ARKNIGHTS. BORROW THE DEVIL.**
+`独立开发者 · 创意工程师` 的非商业同人作战终端。
 
-`独立开发者 · 创意工程师` 的个人作战档案馆。<br>
-黑金纸面 × 德文哥特字报 × 原创城邦剪影 × 余烬粒子 × 二十坐标战线。
+明日方舟式的干员档案 / 六星稀有度 / 3D 作战记录卡组 / 神经网络 / PRTS 外链部署页，<br>
+加上《谭雅战记》官方角色视觉与谭雅·冯·德古雷查夫特别干员档案。
 
 [**在线访问 →**](https://passlife02.github.io/) · [GitHub @passlife02](https://github.com/passlife02)
 
-![HTML](https://img.shields.io/badge/HTML-CSS-JS-0b0b0d?style=flat-square&labelColor=d6ad5c)
-![Dependencies](https://img.shields.io/badge/runtime_deps-0-b42f2b?style=flat-square&labelColor=0b0b0d)
-![Checks](https://img.shields.io/badge/verify-36_passed-5f9e98?style=flat-square&labelColor=0b0b0d)
-![License](https://img.shields.io/badge/license-MIT-d6ad5c?style=flat-square&labelColor=0b0b0d)
+![HTML](https://img.shields.io/badge/HTML-CSS-JS-080b0f?style=flat-square&labelColor=ffc63d)
+![Dependencies](https://img.shields.io/badge/runtime_deps-0-ff5226?style=flat-square&labelColor=080b0f)
+![Checks](https://img.shields.io/badge/verify-38_passed-69e6ff?style=flat-square&labelColor=080b0f)
+![License](https://img.shields.io/badge/code-MIT-ffc63d?style=flat-square&labelColor=080b0f)
 
 </div>
 
-## 这不是上一版的换皮
+## v5：从页面框架彻底换成「干员终端」
 
-**v4 是一次整站重写，而不是在旧框架上叠 CSS。**
+**不是继续往旧版上叠 CSS。** v4 的 `ashfront.css / ashfront.js / warroom.js / citadel.svg`、旧字体半成品和旧截图已经全部从当前代码树删除，只在 git 历史中保留。现在入口 `index.html` 只加载：
 
-- v1–v3 的 `style.css`、`overdrive.css`、`field.css`、`app.js`、`atlas.js`、旧观测站插画、等高线底图与旧字体子集已**从仓库中删除**，只留在 git 历史里。
-- 新的 `index.html` 只加载 `assets/css/ashfront.css` 与四个脚本：`content.js` → `art.js` → `warroom.js` → `ashfront.js`。
-- 从开机检录、外链离场动画、章节结构、弹层到移动端菜单全部重写；没有框架、没有构建步骤、没有生成式位图、没有第三方运行时请求。
-- 所有视觉素材都是手写 SVG / CSS / Canvas 粒子 / WebAudio 程序原声，共 7 件主题作品图 + 1 件通用档案图 + 1 座哥特城邦剪影。
+```text
+index.html → assets/css/ark.css
+           → assets/js/content.js → art.js → ark.js
+           → assets/fonts/ + assets/img/tanya-*.png / tanya-main.webp
+```
+
+- **加载页就是谭雅，不再是一张自绘剪影。** 首次载入先看到《谭雅战记》官方主视觉近景（军帽、金发、冰蓝瞳孔、红宝石吊坠）：全屏 `TANYA DEGURECHAFF` 六星干员检录页，0 → 100% 的真实扫描、五段状态文案、进度条、扫描线和 “ACCESS GRANTED” 闪光，再切入终端。可以 Enter / 点击 `SKIP` / Esc 跳过，`?skipboot=1` 或减少动态效果会直接进站。
+- **点击外链也有独立的 Arknights 式加载页。** 点任何外部链接（项目源码、在线 Demo、官方角色页、GitHub）不会直接跳走：先拉下全屏 **PRTS // EXTERNAL LINK GATE** —— `DEPLOYING LINK` 巨型字、目标代号、斜切橙金战术色块、0 → 100% 路线验证进度、`VERIFYING DESTINATION / ENCRYPTING ROUTE TOKEN / ACCESS GRANTED` 状态轮转；完成后才 `window.open`，可 `取消 CANCEL` 或 Esc 中止。验证脚本会真实点击并断言 `window.open` 的 URL 与焦点归还。
+- **《明日方舟》是主视觉语法；《谭雅战记》是实际角色素材。** 方舟侧的干员六星条、职业标签、数值条、档案页、3D 封面流、神经拓扑、工业切角与巨型编号全部是主结构；谭雅侧的官方角色全身、四个官方表情、主视觉立绘与署名直接进入「特别干员」章节，而不是画一座哥特教堂去猜氛围。
 
 ## 六个章节
 
-1. **序章 · 空袭警报式开机 (`#top`)**
-   - 首次访问播放约 3 秒 `FEUERWERK` 检录：原创盾徽、哥特体标题、百分数、横向信号条与“启封完成”。
-   - 之后进入黑金首屏：左上是一张夹着胶带、盖着 `GEHEIM // VERTRAULICH` 与红色火漆的旧纸海报，写着 `PASS LIFE 02`、`Feuerwerk`、“把每一个想法，锻造成能运行的兵器”；右侧是 `Zum Angriff` 黑体字与“机密电报”引文卡。
-   - 背景为原创 `assets/img/citadel.svg`：双塔哥特教堂、玫瑰窗、尖顶、灯火、探照光柱、工业天际线与无人机，叠加 Canvas 浮尘火星、扫光、指针视差与噪点。
+1. **00 中枢 · `#home`**
+   - 巨型 `PASS LIFE // 02` 与灰白红影刷字 + 金色 02；深黑工业网格、青金斜切几何、背景战术圆环与扫描线。
+   - 右侧是官方谭雅主视觉卡：金色超大数字 `02`、六颗星、`GUEST OPERATOR 00`、`CLASS // 航空魔导士 SKY CASTER`、`203` 航空魔导士队徽章、音频标签；卡片随指针做 3D 倾斜。
+   - 下方 `20 公开作品 / 05 编程语言 / 19 年内提交 / 2024 开始构建`；首屏与全页共用《谭雅战记》官方素材署名。
 
-2. **卷宗 · 个人密卷 (`#dossier`)**
-   - 从黑金战场转为暖色旧纸档案。巨大黑红标题“在时代的战壕里，用作品发言”，红色油墨套印。
-   - 左侧自白、三条原则、火漆引文；右侧是带自己 GitHub identicon 的档案证、`GEPRÜFT` 印章、火漆、条码与红色垫纸；底部是五大战线（能力模块）索引条。
-   - 这里不使用任何外部头像、假履历或假社交账号。
+2. **01 特别干员 · `#operator`**
+   - 以「干员档案」方式介绍谭雅而非重复个人简历：左侧 6 星稀有度 + **官方全身立绘**（`tanya-full.png`）+ 巨大竖排 `TANYA` 水印 + 金环轨道；下方 **官方四表情矩阵**（冷静 / 侧脸 / 惊愕 / 狞笑，均为官方角色页表情原图裁切）。
+   - 右侧：青色 `CLASS // 航空魔导士 · SKY CASTER`、`TANYA DEGURECHAFF` / `ターニャ・デグレチャフ` / `THE DEVIL OF THE RHINE`、角色介绍、原创引文“我不是在战斗，我是在计算生存的最优解。”、五条能力条（机动性 S、火力 S、战术 S、生存 A、协同 B）、`检阅作战记录` 与 `官方角色页`。
+   - 下方是策展人 PASS LIFE 02 与个人说明。谭雅素材旁明确标注官方来源与非商业同人边界，不冒充官方联动。
 
-3. **兵装库 · 七件主战作品 (`#armory`)**
-   - 左侧名册（桌面竖排、手机横滑）、中间一张可切换的“战术招贴”巨幅画框、右侧战报。
-   - 七件作品各自对应一张原创 SVG 数据图：`automoth` 自动机、`holomend` 棱晶环绕、`ares-virus-arena` 竞技场雷达、`ad-delivery-admin` 投放折线、`kotoba` 辞书、`smart-site-plc-gateway` 边缘网关、`adv-studio` 时间轴；切换时带扫描、错位与重绘入场。
-   - 支持点击名册、`PREV / NEXT`、`← → ↑ ↓ Home End`；当前项带 `LIVE` 状态（只有确有线上 Demo 时才显示）。
+3. **02 作战记录 · `#records`**
+   - 七件主打作品变成一组可转动的 **3D 纵深卡组**：当前卡最大、两侧卡缩小、旋转并后退，前后卡虚化。支持 `PREV / NEXT`、四个方向键、Home / End、指针拖拽与手机横滑；点击当前卡或 `打开完整档案` 进入详情。
+   - 左侧是巨大序号 `01 / 07`、中文题名、斜体式金句、任务简报、技术栈和 `在线体验 / 打开完整档案`；每件作品仍使用其专属原创 SVG 数据图（自动机、棱晶环、竞技场、曲线、辞书、网关、时间轴）。
+   - 下方黑色档案寄存器列出其余 13 个公开仓库（A.08–A.20），每行可打开通用档案弹层并直达源码。
+   - 弹层是 **深色图版 + 米白纸面档案** 的双栏卷宗：深色原画 + 大号水印、A11Y 对话框、焦点圈定、Esc / 遮罩 / 关闭按钮、背景 `inert`、焦点归还。档案仓库（如 `clipchef`、`skbjy`）也共用此弹层。
 
-4. **作战图 · Lagekarte (`#warroom`)**
-   - 一张 1040 × 560 的原创深青地形/弹道网格图，20 个仓库坐标按五排折返路线排布，金色菱形图钉 + 四位数编号，方向箭头随路段翻转。
-   - 指针/触摸按住拖动平移，横向滚动；键盘方向键按坐标顺序推进，选中节点自动滚入视野并同步右侧黑金电报板。
-   - 右侧面板显示编号、仓库名、中文题名、简介、技术栈、`进入实机 DEMO`（仅真实线上地址）、`查看源码仓库`、`调阅完整任务简报` 与上一站/下一站。
-   - 精选 7 作与其余 13 个档案仓库共用 20 个坐标；档案节点也可以打开完整卷宗（`art.js` 的通用 `archive` 图形）。
+4. **03 技术智网 · `#neural`**
+   - 20 个仓库不是表格，而是一张 Canvas 神经拓扑图：七个主战作品在内环、十三个档案节点在外环，金色连线构成技术网络，每个节点有编号、脉冲与悬停 / 聚焦标签；持续有扫描波与星屑漂移。
+   - 右侧深色电报面板实时显示选中节点的编号、类别、中文题名、简介、技术栈、语言、类型和索引；`PREV / NEXT`、方向键及点击节点都可切换，可 `打开完整档案` 或 `源码仓库`。当前节点用金色准星与连线高亮。
+   - 20 个节点与 7 个精选、13 个档案一一对应；数据改动后拓扑自动重算。
 
-5. **卷宗 · Archivregister (`#ledger`)**
-   - 暖纸上的 13 个档案仓库索引，`A.08–A.20` 编号、中文一句话、语言圆点与 `OPEN ↗` 外链。
-   - 每行悬停反色，外链仍走整屏离场动画。
+5. **04 能力模块 · `#modules`**
+   - 从深黑「作战区」突然切入米白「纸质档案区」，巨型 `CAPABILITY` 水印、黑金编号与 19 项作品统计。
+   - 五个模块：工具与算法 05、视觉与生成 04、界面与产品 03、自动化与系统 05、游戏与实验 02；每项附作品小标签，分类不靠虚构熟练度百分比。
+   - 大号数字 `19` 使用黑色粗斜体与金色错位叠影，配条形码、瞄准镜和引文“工具是兵器，审美是阵地。”
 
-6. **联络 · Fernschreiben (`#dispatch`)**
-   - 旧纸、红黑斜切色块、火漆红标题“有想法，就把它做出来。”、巨型 GitHub 入口与一键复制代号。
-   - **6 格联系频道矩阵**：GitHub 与本站为真实外链；微信 / QQ / 抖音 / 哔哩哔哩在公开检索中未找到可核验账号，如实渲染成不可点击的“待绑定”斜纹卡，不编造二维码、ID 或主页。填入真实 `url` 并设 `state: 'linked'` 即可点亮。
-
-## 交互与动效
-
-- **离场幕（Departure Veil）**：点击任何外链（GitHub、仓库、在线 Demo）先拉下黑金整屏幕布——大号 `ABFLUG`、目标 `GITHUB / EXTERN`、目的地条、扫描线与进度——约 650 ms 后再交还浏览器打开，随后幕布退出。内部导航也走同一套 `TRANSFER` 幕布后更新 hash 与滚动位置；`#hash` 深链与刷新均可用。
-- **开机检录**：`?boot=1` 强制再看一次；`?skipboot=1` 跳过；本次会话用 `sessionStorage.af_booted` 记住已启封；`prefers-reduced-motion` 下自动跳过。右上角随时有“跳过启封”。
-- **开场声场**：顶部“声场”按钮使用 WebAudio 程序合成低频轰鸣、风噪与脉冲（无音频文件），默认静音，只在用户手势后启动。
-- **动效层**：开场遮罩、章节幕布、鼠标余烬/火星拖尾（Canvas）、首屏火星与扫描线、滚动进度、导航章节点亮、标题错位影、数字滚动、地图移动、SVG 画像绘制、按钮切角与反色 hover；`prefers-reduced-motion` 下全部收敛为静态。
-- **卷宗弹层**：点击“调阅作战简报”把作战图扩成居中档案：左侧黑底原画 + 右侧暖纸卷宗（任务简报、实战记录、技术栈、源码/体验入口）。带 `role="dialog"`、`aria-modal`、背景 `inert`、焦点圈定/Esc/遮罩关闭/焦点归还；移动端为全屏纸页。
-- **移动端**：全屏黑底编号菜单（00–05，大号模板字 + 哥特水印，打开时圈定焦点、Esc 关闭、点击后走转场），兵装库名册横滑，作战图独立横滑，频道矩阵卡片堆叠，320–1920 宽度全覆盖。
+6. **05 联络终端 · `#contact`**
+   - 纸白底、巨幅斜切朱红块、橙金高亮标题“有想法，就把它投递出去。”与超大 GitHub 入口 `@passlife02`；`复制代号` 真实写入剪贴板并给出 Toast 反馈（无权限时给出明确失败说明）。
+   - **6 格频道矩阵**：GitHub 与本站为真实外链；微信 / QQ / 抖音 / 哔哩哔哩在公开检索中未找到可核验的 passlife02 账号，继续如实显示为不可点击的斜纹「待绑定」卡。编辑 `content.js` 的 `channels`、填入真实 `url` 并把 `state` 改为 `'linked'` 即可点亮，不编造二维码或 ID。
+   - 页脚含官方谭雅素材版权署名：**© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会**，仅作个人非商业同人展示；其余界面、图形与代码为原创。
 
 ## 界面
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/boot.png" alt="FEUERWERK 开机检录：盾徽、德文哥特标题、进度条"></td>
-    <td width="50%"><img src="docs/screenshots/dossier.png" alt="个人密卷：暖纸、红黑大字、原创 identicon 档案证与火漆"></td>
+    <td width="50%"><img src="docs/screenshots/boot.png" alt="谭雅全屏加载页：TANYA DEGURECHAFF 六星干员检录，21% 扫描进度"></td>
+    <td width="50%"><img src="docs/screenshots/link-veil.png" alt="外链离场加载页：PRTS EXTERNAL LINK GATE，DEPLOYING LINK 巨型字与橙金色块"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/armory.png" alt="兵装库：黑金作战厅、七件主战作品名册与原创自动机图形"></td>
-    <td><img src="docs/screenshots/warroom.png" alt="作战图：20 个金色菱形坐标、金色进攻路线与黑金电报板"></td>
+    <td><img src="docs/screenshots/operator.png" alt="特别干员档案：官方谭雅全身立绘、六星、四表情矩阵与五条能力条"></td>
+    <td><img src="docs/screenshots/records.png" alt="3D 作战记录卡组：七件主打作品、纵深封面流与当前作品卷宗"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/ledger.png" alt="Archivregister：暖纸档案表，13 个实验仓库"></td>
-    <td><img src="docs/screenshots/dispatch.png" alt="联络：红黑纸面、GitHub 入口与六格频道矩阵"></td>
+    <td><img src="docs/screenshots/modal.png" alt="作品弹层：深色原创图版 + 米白档案纸面"></td>
+    <td><img src="docs/screenshots/mobile-hero.png" alt="390px 手机端首屏：PASS LIFE // 02 与谭雅主视觉卡" width="390"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/modal.png" alt="卷宗弹层：左侧黑底原创图像、右侧暖纸任务简报"></td>
-    <td><img src="docs/screenshots/mobile-hero.png" alt="390px 手机端首屏" width="390"></td>
+    <td><img src="docs/screenshots/mobile-menu.png" alt="手机全屏干员菜单"></td>
+    <td><img src="docs/screenshots/mobile-modal.png" alt="手机全屏档案弹层" width="390"></td>
   </tr>
 </table>
 
-更多截图：[开机 boot](docs/screenshots/boot.png) · [首屏 hero](docs/screenshots/hero.png) · [桌面整页](docs/screenshots/desktop-full.png) · [手机整页](docs/screenshots/mobile-full.png) · [手机菜单](docs/screenshots/mobile-menu.png) · [手机作战图](docs/screenshots/mobile-warroom.png) · [手机弹层](docs/screenshots/mobile-modal.png)
+更多截图：[首屏 hero](docs/screenshots/hero.png) · [桌面整页](docs/screenshots/desktop-full.png) · [手机整页](docs/screenshots/mobile-full.png)
 
-## 设计语言：FEUERWERK / ASCHENFRONT
-
-把《明日方舟》的战术档案、工业装置与信息层级，同《谭雅战记》式的德式军旅文书、哥特黑体、宗教建筑剪影、戏仿口号放在同一个剧场里：**旧纸密卷是人的一面，黑金火场是作战的一面。** 两种纸面在六个章节中交替出现，而不是全程一色到底。
+## 设计语言：ARKNIGHTS-FIRST / TANYA AS THE GUEST OPERATOR
 
 | 维度 | 做法 |
 | --- | --- |
-| 底色 | 深夜黑 `#060608 / #0b0b0d`、压暗铁灰 `#111013`、暖旧纸 `#e8e0cf`、骨白 `#efe8d8`、暗金 `#d6ad5c`、亮金 `#ffdc96`、火漆红 `#c0281f / #b42f2b`、少量冷青 `#7bd7d1` 只做数据对照 |
-| 字体 | **Saira**（wght 400–800，可变）承担 `PASS LIFE 02` 与所有粗体数字；**Saira Stencil One** 承担编号与 `ASCHENFRONT` 模板字；**UnifrakturMaguntia** 承担德文哥特 `Feuerwerk / Zum Angriff / Dossier / Archiv`；**Cormorant Garamond Italic** 承担引文与副题；**Special Elite** 承担打字机密电与章戳；**JetBrains Mono** 承担技术注释；**Noto Sans SC 900** 子集承担超厚中文大标题。共 10 个自托管字体面、约 447 KB |
-| 图形 | `citadel.svg` 为纯手写原创：哥特教堂尖塔、玫瑰窗、探照光束、城市剪影、无人机与字符；`art.js` 的 7 张主题图与 1 张 `archive` 通用图全部为原创 SVG；`ashfront.js` 用 Canvas 绘制首屏余烬与鼠标星屑；没有位图插画、没有生成图、没有第三方角色/Logo/截图 |
-| 版式 | 报头式密卷、双栏作战简报、手写编号与章戳、黑红套印影、切角（`clip-path`）、细金线、条码、斜切警戒条、超大淡色水印字；不规则叠放与旋转让页面像一份被摊在桌上的作战档案 |
-| 色彩角色 | 金 = 军令与强调、红 = 危险/火漆/重点、青 = 数据与在线状态、旧纸 = 记录与自白、墨黑 = 战场与画框。没有无意义渐变发光，也没有纯装饰的角色图 |
-| 响应式 | ≤900px：单列重排、字号 clamp、隐藏部分装饰性城市但保留海报层级、名册与地图改横向滚动、弹层全屏；≤480px：手机页头只留品牌/声场/菜单、首屏 2×2 统计与紧凑海报 |
+| 底色 | 深空黑 `#050607`、铁板 `#0c1218`、米白 `#eeece4`、象牙 `#d9d5c9`；信号金 `#ffc63d`、琥珀 `#ff9a1f`、朱橙 `#ff5226`、火红 `#e73722`、冷青 `#69e6ff`。深色段落承担干员 / 卡组 / 神经拓扑，浅色段落承担能力 / 联络 / 文本阅读，形成节奏反差 |
+| 字体 | **Barlow Condensed** 500/600/700/800 承担巨型英文标题、数字、卡组序号；**Saira** 可变承担品牌与正文粗体；**JetBrains Mono** 400/500/700 承担编号、HUD、档案标签；**Noto Sans SC 900** 站点字符子集承担中文巨型标题（当前重建结果 144,892 字节，可用 `node scripts/subset-fonts.mjs` 重新生成）。共 **9 个活动字体面、约 360 KB**，全部自托管、SIL OFL 1.1 |
+| 排版 | 巨型切角数字 / 中文黑体标题压住金色斜块；黑底白字与纸白黑字交替；大量 45° 斜切、斜纹、角标、校准十字、警示带、大号幽灵词（OPERATOR / RECORDS / NEURAL / CAPABILITY / SIGNAL）营造层次；每屏只给一个视觉中心 |
+| 图形 | 谭雅官方主视觉 / 全身 / 四表情为真实位图；你的 GitHub identicon 作为策展人头像；其余全部为手写 CSS/SVG/Canvas：七件作品数据图（仍复用 `art.js` 并重新配色）、神经拓扑、扫描线、星屑、噪点、进度条 |
+| 3D 与动效 | 封面流卡组 `perspective + rotateY + translateZ + scale`；首屏指针驱动 `rotateX/rotateY` 视差；开机 TANYA 扫描、外链 PRTS 部署页、滚动揭示、鼠标金尘、卡片悬停抬升、导航激活条与滚动进度、Canvas 神经节点持续脉冲；`prefers-reduced-motion` 下全部降级 |
+| 响应式 | 1440 / 1920 桌面、1024 / 768 平板、390 / 375 / 360 / 320 手机：卡组在手机变可横滑封面流，神经拓扑与档案面板上下堆叠，干员档案变单列，导航变全屏编号战术菜单，弹层全屏纸面；**所有宽度均无横向溢出** |
 
-**原创边界：** 本站是非官方原创视觉实验，与上海鹰角网络科技有限公司、《明日方舟》系列、《谭雅战记》及其权利方均无关；未使用任何游戏或动画的角色立绘、标识、文本、音频、截图。站内引文（如“不要等待号角。把第一行代码，当作开火。”）均为本项目原创戏仿。语言使用有限的德语军事/档案词（`Feuerwerk` 烟花、`Zum Angriff` 进攻、`Lagekarte` 形势图、`Archivregister` 档案索引、`Fernschreiben` 电报）服务于氛围，不冒充真实历史文献。
+## 字体与授权
 
-## 字体与自托管
+全部字体由 `assets/fonts/fonts.css` 本地加载，运行时不请求 Google Fonts 或任何外部 CDN。字体文件与许可文本位于 `assets/fonts/`：
 
-除沿用此前按 OFL 许可保留的 Saira 可变字体外，其余字体均取自 Google Fonts / 官方字体源的 WOFF2 并放在 `assets/fonts/`；运行时**零外链请求**，许可文件一并保留：
-
-| 字体 | 字重 / 形式 | 许可文件 |
+| 字体 | 字重 / 文件 | 许可 |
 | --- | --- | --- |
-| UnifrakturMaguntia | 400（哥特黑体，拉丁） | `assets/fonts/OFL-unifraktur.txt` |
-| Saira | 可变 `wght 400–800`、`wdth 100–125`（拉丁，32.6 KB，OFL 1.1） | `assets/fonts/Saira-OFL.txt` |
-| Saira Stencil One | 400（模板字，拉丁） | `assets/fonts/OFL-stencil.txt` |
-| Cormorant Garamond | Italic 600 / 700（拉丁） | `assets/fonts/OFL-cormorant.txt` |
-| Special Elite | 400（打字机，拉丁） | `assets/fonts/LICENSE-specialelite.txt` |
-| JetBrains Mono | 400 / 500 / 700（拉丁） | `assets/fonts/OFL.txt` |
-| Noto Sans SC | 900 子集，按全站页面与脚本字符集重新生成（140,452 字节） | `assets/fonts/OFL.txt` |
+| Barlow Condensed | 500 / 600 / 700 / 800，`barlow-condensed-*.woff2` | SIL OFL 1.1 — `OFL-barlow-condensed.txt` |
+| Saira | 可变 `wght 400–800, wdth 100–125%`，`saira-var.woff2` | SIL OFL 1.1 — `Saira-OFL.txt`（沿用自 hhikr/endfield-ui-skill 的 OFL 字体文件） |
+| JetBrains Mono | 400 / 500 / 700，`jetbrains-mono-*.woff2` | SIL OFL 1.1 — `OFL.txt` |
+| Noto Sans SC | 900，站点字符子集 `noto-sans-sc-900.woff2` | SIL OFL 1.1 — `OFL.txt` |
 
-**中文大标题变化后重建子集**（需要一个一次性构建环境，不影响站点运行）：
+**重建中文子集**（只影响构建，不是运行时依赖）：
 
 ```bash
 python -m pip install fonttools brotli
 node scripts/subset-fonts.mjs
 ```
 
-脚本会从 `index.html`、`content.js`、`art.js`、`ashfront.js`、`warroom.js` 收集全部字符并写入 `scripts/noto-sans-sc-900.chars.txt`，必要时下载官方 `NotoSansSC[wght].ttf` 到系统临时目录，实例化 `wght=900` 后子集化为 `assets/fonts/noto-sans-sc-900.woff2`。其余拉丁字体覆盖完整拉丁字符集，无需重建。
+`subset-fonts.mjs` 从 `index.html`、`content.js`、`art.js`、`ark.js` 收集所有字符并写入 `scripts/noto-sans-sc-900.chars.txt`；下载官方 `NotoSansSC[wght].ttf` 到系统临时目录，实例化 `wght=900` 后子集化到 `assets/fonts/noto-sans-sc-900.woff2`。如果修改中文大标题文案，请重建并提交新子集。
 
-## 体验
+## 本地体验
 
 ```powershell
-# 推荐：任意静态服务器（保证字体预载、剪贴板 API 行为与线上一致）
+# 推荐：任意静态服务器（字体、剪贴板与线上行为一致）
 python -m http.server 8765
 # 打开 http://127.0.0.1:8765/
 
-# 直接打开 index.html 也可以：没有 ES Module、没有 fetch，file:// 下可完整浏览
+# 直接打开 index.html 也能浏览；无 ES Module、无 fetch、无 npm install、无构建
 ```
 
-需要现代浏览器（Chrome / Edge / Firefox / Safari 近两年版本）。无 `npm install`，无构建，无环境变量；构建与验证脚本只需要 Node 22+ 和本机 Chrome/Chromium。
+- 重新看开机：`/?boot=1` 或清缓存刷新；跳过开机：`/?skipboot=1`，或 `prefers-reduced-motion: reduce` 自动跳过。
+- 外链部署页：直接点击任何外链；`取消 CANCEL` / Esc 中止，完成后在新标签打开。
+- 无追踪、无第三方运行时请求、无 Cookie、无音频外链；环境声场由 WebAudio 程序合成（默认关闭）。
 
 ## 自动验收
 
 ```bash
-node scripts/verify.mjs                       # 36 项核心断言
-node scripts/verify.mjs --shots docs/screenshots  # 额外捕获桌面/手机截图 = 37 项
+node scripts/verify.mjs                          # 38 项核心断言
+node scripts/verify.mjs --shots docs/screenshots # 同时刷新全部文档截图
 ```
 
-最近一次本地结果：**36 passed · 0 failed**；带 `--shots` 模式 **37 passed · 0 failed**。验证脚本会启动临时本地静态服务器与无头 Chrome，通过 DevTools Protocol 做真浏览器断言，而不是 grep：
+最近结果：**38 / 38 checks passed — ALL GREEN**。`verify.mjs` 零依赖，启动临时静态服务器与独立无头 Chrome，通过 Chrome DevTools Protocol 真实操作页面：
 
 | 分组 | 覆盖 |
 | --- | --- |
-| 静态与源数据 | 全部本地资源 200；旧 v1–v3 样式/脚本/图片已删除；7 精选 + 13 档案 = 20 个不重复仓库；4 统计、3 原则、5 战线、6 频道；10 个活动字体面；Node 语法检查；原创声明 |
-| 开机与首屏 | 真实执行约 3 秒 boot，观察 0–99% 阶段与 `is-ready`；默认会话只启封一次；`?boot=1` 重播；`?skipboot=1` 跳过；首屏海报、城市剪影、7 个章节与 SVG 节点数量；无横向溢出 |
-| 字体 | 7 个活动家族全部 `document.fonts.check` 且状态 loaded：Noto Sans SC 900、UnifrakturMaguntia、Saira Stencil One、Special Elite、JetBrains Mono、Cormorant Garamond、Saira |
-| 离场幕与路由 | 点击 GitHub 外链被拦截，先显示 `ABFLUG` 整屏幕布，等待后 `window.open` 收到正确 URL，再退出并清理；内部导航跑 `TRANSFER` 幕布并更新 hash/scroll/active；新开页面直达 `#armory` 生效 |
-| 兵装库 | 7 个名册项逐一切换，7 张不同主题图（SVG 节点 >30，标题各不相同）；自动机图有背景层与连接线；末项切到 `adv-studio` |
-| 卷宗弹层 | 打开后 `role="dialog"`、`aria-modal`、同一时间只有一个 dialog、背景 `inert`、焦点在弹层内；Tab 圈定；Esc 关闭、焦点归还触发按钮、背景解除 inert；点击“查看源码仓库”外链存在；剪贴板成功或给出说明 Toast |
-| 作战图 | 20 个坐标全部可点选且面板同步；`NEXT/PREV` 与方向键推进；`Next ×8` 后自动横移地图；点击档案坐标（如 `clipchef`）打开档案卷宗、有 `.art-archive`、标题和源码链接正确；Esc 关闭恢复 |
-| 频道矩阵 | 6 格；2 个已连接（GitHub、本站）带 `target=_blank` + `rel noopener`；4 个待绑定为不可点按钮、无 href、显示“待绑定”；手机端本站卡片跨两列不溢出 |
-| 响应式与降级 | 1440×1000、1920×1080、1024×768、768×1024、390×844、375×812、360×800、320×740 全部无横向溢出；手机菜单打开/聚焦/方向键/Esc/点击行动；`prefers-reduced-motion` 跳过 boot 且内容完整 |
-| 运行时卫生 | 0 个未捕获 JS 错误、0 个 console error、0 个失败请求、0 个第三方运行时请求；滚动揭示 13/13 全部激活；声音按钮 `aria-pressed` 可切换；桌面与手机整页截图可复现 |
+| 静态与内容 | 全部 v5 本地资源 200；v4 及更早文件已清除；7 精选 + 13 档案 = 20 仓库数据；4 统计、4 表情、5 能力条、5 模块、6 频道、9 字体面；JS 语法；官方 Tanya 署名与非商业边界文本 |
+| 开机 gate | 全屏谭雅加载页真实展示、图片解码、Tanya 身份文字、进度推进（不只 grep）、`SKIP` 后解除 inert 与 hidden、`?skipboot=1` 直接进入、减少动态效果自动跳过 |
+| 首屏与干员 | 桌面 1440×1000 两栏、标题 / 官方图 / 金块 / 统计；`#operator` 两栏、全身立绘、四表情、五条能力条；手机单列、姓名不被 203 徽章遮挡 |
+| 滚动揭示 | 真实滚动全页，35/35 `[data-reveal]` 全部激活；无横向溢出 |
+| 3D 卡组 | 7 张卡均存在；`next/prev`、←/→、拖拽、手机滑动都切换活动卡；档案标题与序号同步；封面流卡片可打开档案 |
+| 外链部署页 | 点击 `在线体验` 出现 `#linkVeil`、进度递增、目标 `AUTOMOTH`、背景 `inert`、焦点进入；完成后 stub 的 `window.open` 收到正确 URL 并解锁页面；Esc 取消不触发 `window.open` 且焦点归还 |
+| 卷宗弹层 | 打开后 `role=dialog`、`aria-modal`、`aria-labelledby`、背景 `inert`、焦点圈定、Tab 循环、Esc / 遮罩 / 按钮关闭、源码/体验链接正确；档案仓库 `clipchef` 走通用档案图与源码；焦点归还 |
+| 神经拓扑 | 20 节点完整、画布存在、点击 / 上一项 / 下一项 / End 切换活动节点并更新面板、打开档案弹层；`#neural` 面板为当前节点 |
+| 模块与联络 | 五个模块计数 5+4+3+5+2=19；6 个频道 2 个已连接 + 4 个待绑定不可点；复制按钮有成功或说明 Toast；WebAudio 声场按钮 `aria-pressed` 切换；桌面视差响应并离开复位 |
+| 响应式 | 320×700、360×780、390×844、768×1024、1024×768、1440×1000、1920×1080 全宽度无横向溢出，9 个关键区块完整；手机菜单焦点圈定 / Esc / 归还、随滚动高亮、卡组滑动、弹层可滚动且关闭；频道说明在手机是一整段 |
+| 运行时卫生 | 0 未捕获异常、0 console error、0 失败请求、0 第三方运行时请求；减少动态效果下全部可读可用；截图模式刷新桌面/手机/弹窗/菜单/外链页 |
 
-> 验证使用独立的临时 Chrome profile，不接触日常浏览器；`--shots` 会覆盖 `docs/screenshots/` 中的同名文件。`_scratch` 与 `node_modules` 不属于仓库。
+> `verify.mjs` 启动独立的临时 Chrome profile，不接触日常浏览器；`--shots` 会覆盖 `docs/screenshots/` 同名文件。`_scratch/` 不属于仓库。
 
 ## 项目结构
 
 ```text
 passlife02.github.io/
-├─ index.html                       # 唯一入口（496 行）：boot、六章、弹层、菜单、幕布、声场
+├─ index.html                         # v5 唯一入口：boot、六章、弹层、菜单、PRTS 外链部署页
 ├─ assets/
-│  ├─ css/ashfront.css              # ★ v4 完整视觉系统（约 1,145 行，全部新写）
-│  ├─ js/content.js                 # ★ 唯一内容源：SITE_DATA / WORKS(7) / ARCHIVE(13) / MODULES(5) / CHANNELS(6)
-│  ├─ js/art.js                     # ★ 7 张原创主题 SVG + 1 张通用档案图（合 43 KB）
-│  ├─ js/warroom.js                 # ★ 20 坐标 Lagekarte：地图、拖拽/键盘、面板联动
-│  ├─ js/ashfront.js                # ★ 主控：boot、离场幕、路由、兵装库、卷宗弹层、粒子、声场、频道
-│  ├─ fonts/                        # 10 个 WOFF2 + fonts.css + 5 份许可文本
+│  ├─ css/ark.css                     # ★ v5 全新视觉系统（深黑 / 金 / 青 / 米白 + 3D 卡组 + linkveil）
+│  ├─ js/content.js                   # ★ 内容唯一来源：SITE_DATA / WORKS(7) / ARCHIVE(13) / MODULES(5) / CHANNELS(6)
+│  ├─ js/art.js                       # ★ 7 主题原创 SVG + 通用 archive 图
+│  ├─ js/ark.js                       # ★ 唯一主控：boot、菜单、卡组、神经拓扑、卷宗、复制、声场、星屑、外链部署页
+│  ├─ fonts/                          # 9 个 WOFF2 + fonts.css + 3 份 OFL 文本
 │  └─ img/
-│     ├─ citadel.svg                # ★ 原创哥特城邦/探照光/无人机矢量场景（1440 × 900）
-│     ├─ avatar.png                 # 账号自己的 GitHub identicon
-│     ├─ favicon.svg
-│     └─ og-cover.png               # 1200 × 630 分享封面（由 hero 截图生成）
-├─ docs/screenshots/                # 首屏、boot、六章、弹层、桌面/手机整页、手机菜单（14 张）
+│     ├─ tanya-main.webp              # 官方主页主视觉（由 main.png 转 WebP，711×853）
+│     ├─ tanya-full.png               # 官方角色页全身立绘（350×650）
+│     ├─ tanya-face-calm.png / side / shock / grin  # 官方四表情裁切
+│     ├─ avatar.png                   # 账号自己的 GitHub identicon
+│     ├─ favicon.svg                  # 金菱六边徽记
+│     └─ og-cover.png                 # 1200×630 分享封面（由 hero 截图生成）
+├─ docs/screenshots/                  # boot / hero / link-veil / operator / records / modal / 手机等
 ├─ scripts/
-│  ├─ verify.mjs                    # 零依赖 CDP 验收（668 行，36 核心断言 + 截图）
-│  ├─ subset-fonts.mjs              # Noto Sans SC 900 子集重建（一次性）
-│  └─ noto-sans-sc-900.chars.txt    # 当前子集字符集
-├─ .github/workflows/ci.yml         # push / PR 跑 node scripts/verify.mjs
-├─ CHANGELOG.md
-├─ NOTICE.md                        # 原创声明、设计参考、字体与第三方边界
-├─ LICENSE                          # MIT（代码、文案与原创视觉）
-└─ README.md
+│  ├─ verify.mjs                      # 零依赖 CDP 验收（38 项 + 截图）
+│  ├─ subset-fonts.mjs                # Noto Sans SC 900 子集重建
+│  └─ noto-sans-sc-900.chars.txt      # 当前子集字符集
+├─ .github/workflows/ci.yml           # push / PR 自动运行 node scripts/verify.mjs
+├─ CHANGELOG.md · NOTICE.md · LICENSE · README.md
 ```
 
-## 如何更新
+## 如何更新内容
 
-所有作品、文案、频道都在 `assets/js/content.js`；布局与视觉在 `index.html` / `ashfront.css`；主题作品图在 `art.js`；地图坐标在 `warroom.js` 的 `POINTS`。
+- 作品、简介、链接、模块、频道都在 `assets/js/content.js`；改完保持 `WORKS + ARCHIVE` 仍为 20 个不重复 id。神经拓扑与记录卡组会自动根据该数据重新生成。
+- 视觉效果与响应式在 `assets/css/ark.css`；3D 卡组、拓扑、外链部署页在 `assets/js/ark.js`；开机 / 弹层 / 菜单的 DOM 在 `index.html`。
+- 资产生成：`assets/img/tanya-main.webp` 是官方 `main.png` 的无损内容重编码；四个表情来自 `c1r.png` 中的官方表情分区（透明底），全身来自 `c1l.png`。这些不是原创素材，**不要**改用其他来源或声称拥有版权；如替换需同步 `NOTICE.md` 与版权署名。
+- 中文大标题 / 新增文案：重建 Noto 子集，再跑 `node scripts/verify.mjs`。准备改版截图：`node scripts/verify.mjs --shots docs/screenshots`。
+- 联系频道：只把经过本人确认的真实链接填入 `channels[].url` 并设 `state: 'linked'`；当前微信、QQ、抖音、哔哩哔哩保持 `pending` 占位。
 
-```js
-// content.js 例：新增或修改一个精选作品
-{
-  id: 'automoth', no: 'W.01', title: 'automoth', cn: '正则夜航工作台',
-  tagline: '把一条正则，养成一台会走的机器。',
-  category: 'ALGORITHM / DEVTOOL', lang: 'Python', langKey: 'python',
-  stack: ['Python 标准库', 'ε-NFA', '子集构造', 'Moore 划分'],
-  repo: 'https://github.com/passlife02/automoth',
-  live: 'https://passlife02.github.io/automoth/',
-  art: 'automoth', // art.js 中注册的主题图键名
-  bullets: ['→ 自动机算法要点', '→ 页面或工具能力'],
-  brief: '弹层里的任务简报……'
-}
+## 研究来源与原创边界
 
-// 将来确认了真实社交账号后，同时填 url 并切到 linked 即自动变为可点外链（仍经过离场幕）
-{ id: 'douyin', code: 'DY', label: '抖音', cn: 'DOUYIN', handle: '@你的账号',
-  url: 'https://www.douyin.com/user/...', state: 'linked', tone: 'cyan',
-  note: '本人公开主页。' }
-```
+- **主要灵感（仅设计语言与质量标尺，没有复制代码 / 截图 / 模型 / 贴图）**：[Yhmx6/YHMX](https://github.com/Yhmx6/YHMX)（鹰角风味个人终端的全屏叙事、3D 物件、地图与章节切换）、[Funkierry/the-masses-travels](https://github.com/Funkierry/the-masses-travels)（连贯的章节交互叙事）、[reverieach/rhine-lab-art](https://github.com/reverieach/rhine-lab-art) 与 [LBEILC/RhineLabUI](https://github.com/LBEILC/RhineLabUI)（登录门、档案馆、材质与景深）、[hhikr/endfield-ui-skill](https://github.com/hhikr/endfield-ui-skill)（Saira 可变字体与工业终端排版语法）、[YunYouJun/ak-ui](https://github.com/YunYouJun/ak-ui)（功能色 / 动效 / 信息层级研究）、[ak-ui 设计语言](https://ak-ui.yyj.moe/guide/design-language)、[PRTS Design](https://github.com/mooncellwiki/prts-design)、[FlowerTerminal](https://flowersink.com/blog/blog-detail/82) 等。
+- **视频拆解**：本轮以用户提供的 7 条抖音链接为主线（其中 1 条为 Axure 原型工具，未作为视觉参考；其余 6 条用于研究开场、章节组织、切换方式与 3D 交互机制）；另保留 v3/v4 阶段公开 B 站参考的 8 条视频记录（[BV1svUAzdEYC](https://www.bilibili.com/video/BV1svUAzdEYC)、[BV1jwnM6iEsH](https://www.bilibili.com/video/BV1jwnM6iEsH)、[BV1wZpZ6FEnQ](https://www.bilibili.com/video/BV1wZpZ6FEnQ)、[BV1jHNGzsEA7](https://www.bilibili.com/video/BV1jHNGzsEA7)、[BV1JUJk6uE8G](https://www.bilibili.com/video/BV1JUJk6uE8G)、[BV1WFkwBJEhR](https://www.bilibili.com/video/BV1WFkwBJEhR)、[BV1YF411F71B](https://www.bilibili.com/video/BV1YF411F71B)、[BV1wvPdewEr7](https://www.bilibili.com/video/BV1wvPdewEr7)）。它们的画面、音频、代码都没有进入站点。
+- **《谭雅战记》官方素材（本站唯一直接使用的第三方角色美术）**：来自 TV 动画官网 <https://youjo-senki.jp/tv/> 与角色页 <https://youjo-senki.jp/tv/character/>：
+  - `main.png`（`/tv/images/top3/main.png`，711×853）→ `assets/img/tanya-main.webp`，用于全屏开机与首屏主视觉卡；
+  - `c1l.png`（`/tv/assets/character/c1l.png`，350×650）→ `assets/img/tanya-full.png`，用于特别干员全身；
+  - `c1r.png`（`/tv/assets/character/c1r.png`，350×650）中的四枚官方表情 → `tanya-face-calm.png` / `side` / `shock` / `grin`，用于表情矩阵。
+  - 官方版权署名：**© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会**。仅作个人非商业同人展示，不意味着官方合作或授权；素材权利归原权利方，不适用本站代码的 MIT 许可。
+- **《明日方舟》及同类作品**：只借鉴“干员终端 / 六星 / 能力条 / 作战记录 / 神经网络 / 部署页”这类通用界面叙事与视觉语法。**没有使用任何《明日方舟》或《终末地》官方角色立绘、Logo、UI 截图、音频、文本或游戏内资产**；游戏名称与商标属于上海鹰角网络科技有限公司及其权利方。
+- **你的内容**：20 个仓库、7 套原创数据图、GitHub identicon、个人角色设定（独立开发者 · 创意工程师）来自你自己的 GitHub 公开信息和本项目；引文如“把想法，锻造成能运行的兵器。”为本站原创戏仿文案。
+- 本轮提供的抖音链接在匿名抓取时均返回验证/登录壳、搜不到对应 ID；未能直接核验页面本身。README 不声称复刻了某个具体视频，只吸取其演示的**通用机制**（开场 gate、3D 封面流、轨道网络、章节切换、光标星屑、经营化导航等），并以谭雅官方素材与明日方舟式结构重新实现。
 
-- 改精选/档案数据后，保持 `WORKS + ARCHIVE` 共 20 个 id 与 `warroom.js` 的 `POINTS` 一一对应；`scripts/verify.mjs` 会检查数量、顺序、坐标与源码链接，如果改动快照，请同步更新断言。
-- 新主题图：在 `art.js` 里写一个返回 SVG 字符串的函数并注册到 `ART`（键名即 `art` 字段）；新档案统一用 `archive`。
-- 中文大标题/新增文案：按上文重建 Noto Sans SC 900 子集并提交新 woff2 与 charset 文本。
-- 修改完成后务必跑 `node scripts/verify.mjs`；准备截图时加 `--shots docs/screenshots`。CI 会在 Ubuntu + Chrome 上跑同一脚本。
-
-## 设计研究与灵感来源
-
-v4 的方向来自对 8 条公开 B 站演示的完整拆解 + 公开设计/开源项目的交叉取样；**这些只提供设计语法与质量标尺，没有任何文件进入本站素材**：
-
-- **《谭雅战记》方向（军旅文书 / 哥特黑体 / 宗教建筑剪影）**：德式旧纸公文双栏、火漆与检验章、打字机密电、`Feuerwerk` 哥特花体、`Zum Angriff` 口号、尖塔教堂、探照光、无人机与“战争是青春的暴力”式戏仿引文——均为原创构图与原创文案。
-- **《明日方舟》方向（战术海报 / 工业指挥 UI / 档案密度）**：大面积纯黑与金属金、警示条/切角/大号数字、作战地图与电报板、章节名与巨大幽灵字、每次换装一套氛围，而不是普通博客卡片。
-- 前几轮参考过的 [ak-ui 设计语言](https://ak-ui.yyj.moe/guide/design-language)、[FlowerTerminal](https://flowersink.com/blog/blog-detail/82)、[PRTS Design](https://github.com/mooncellwiki/prts-design) 只作为“工业终端/战术编辑设计”的长期背景；[hhikr/endfield-ui-skill](https://github.com/hhikr/endfield-ui-skill)、[Yhmx6/YHMX](https://github.com/Yhmx6/YHMX)、[Funkierry/the-masses-travels](https://github.com/Funkierry/the-masses-travels)、[reverieach/rhine-lab-art](https://github.com/reverieach/rhine-lab-art)、[LBEILC/RhineLabUI](https://github.com/LBEILC/RhineLabUI) 是 v3 阶段研究过的公开项目；v4 未复制其代码、模型、贴图或截图。唯一保留的第三方文件是 `hhikr/endfield-ui-skill` 内以 SIL OFL 1.1 授权的 Saira 可变字体（及其许可文本），用于 `PASS LIFE 02` 等拉丁展示字。
-- 8 条公开视频（仅研究与帧分析，未使用画面或音频）：[BV1svUAzdEYC](https://www.bilibili.com/video/BV1svUAzdEYC)（YHMX 鹰角风味个人站）、[BV1jwnM6iEsH](https://www.bilibili.com/video/BV1jwnM6iEsH)（终末地 UI skill 展示）、[BV1wZpZ6FEnQ](https://www.bilibili.com/video/BV1wZpZ6FEnQ)（众生行记互动网页）、[BV1jHNGzsEA7](https://www.bilibili.com/video/BV1jHNGzsEA7)（多主题个人站）、[BV1JUJk6uE8G](https://www.bilibili.com/video/BV1JUJk6uE8G)（莱茵生命档案馆）、[BV1WFkwBJEhR](https://www.bilibili.com/video/BV1WFkwBJEhR)（众生行记 UI 记录）、[BV1YF411F71B](https://www.bilibili.com/video/BV1YF411F71B)（毕设开场）、[BV1wvPdewEr7](https://www.bilibili.com/video/BV1wvPdewEr7)（莱茵 PV 网页复刻）。
-- 最初用户贴出的两个抖音链接在未登录抓取时返回登录壳/空正文，无法直接核验；后续沿公开设计脉络研究，不声称看过无法访问的内容。
-
-完整来源、字体许可与边界声明见 [NOTICE.md](NOTICE.md)。
+完整素材来源、字体与第三方边界见 [NOTICE.md](NOTICE.md)。
 
 ## License
 
-- **代码、页面文案、原创 SVG 与全部视觉/动效实现**：MIT © 2026 passlife02，见 [LICENSE](LICENSE)。
-- **字体**：UnifrakturMaguntia、Saira、Saira Stencil One、Cormorant Garamond、JetBrains Mono、Noto Sans SC 均为 SIL Open Font License 1.1；Special Elite 为 Apache License 2.0（见 `assets/fonts/LICENSE-specialelite.txt`）。
-- **GitHub identicon 头像**：属于账号 `passlife02` 的公开头像（GitHub 用户内容）；仅作个人身份展示。
-- **《明日方舟》《明日方舟：终末地》《谭雅战记》等名称与相关素材**：归各自权利方所有；本站未使用其任何美术、角色、标志、文本、音乐或界面截图。
+- **本站原创代码、页面文案、原创 SVG / Canvas 图形与排版**：MIT © 2026 passlife02，见 [LICENSE](LICENSE)。
+- **《谭雅战记》官方角色图（`assets/img/tanya-*`）**：不属于 MIT 授权范围，版权归 © カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会 所有，仅作个人非商业同人展示。
+- **字体**：Barlow Condensed、Saira、JetBrains Mono、Noto Sans SC 均为 SIL Open Font License 1.1；许可文本在 `assets/fonts/`。
 
 <div align="center">
-<sub>FEUERWERK // ASCHENFRONT — designed &amp; built as an original tactical archive, 2026</sub><br>
-<sub>“把每一个想法，锻造成能运行的兵器。”</sub>
+<sub>RESPECT THE ARKNIGHTS. BORROW THE DEVIL. — non-commercial fan interface, 2026</sub>
 </div>

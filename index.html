@@ -1,496 +1,424 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PASSLIFE // 02 — FEUERWERK · 灰烬作战档案</title>
-  <meta name="description" content="独立开发者 passlife02 的互动作战档案：七件主战作品、二十处技术坐标、五条工程战线。以代码为炮火，以设计为军势。">
-  <meta name="author" content="passlife02">
-  <meta name="theme-color" content="#09090b">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060709">
+  <title>PASSLIFE // 02 — TANYA · 特别干员终端</title>
+  <meta name="description" content="PASSLIFE // 02 是独立开发者 passlife02 的个人作战终端：七件主打作品、二十处技术坐标，以及特别干员谭雅·德古雷查夫。非官方、纯前端、零框架。">
+  <meta property="og:title" content="PASSLIFE // 02 — TANYA · 特别干员终端">
+  <meta property="og:description" content="七件主打作品、二十处技术坐标。把想法，锻造成能运行的兵器。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PASSLIFE // 02 — FEUERWERK · 灰烬作战档案">
-  <meta property="og:description" content="以代码为炮火，以设计为军势。一份可交互的个人作战档案。">
   <meta property="og:url" content="https://passlife02.github.io/">
   <meta property="og:image" content="https://passlife02.github.io/assets/img/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PASSLIFE // 02 — FEUERWERK">
-  <meta name="twitter:description" content="以代码为炮火，以设计为军势。">
-  <meta name="twitter:image" content="https://passlife02.github.io/assets/img/og-cover.png">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/tanya-main.webp">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/ashfront.css">
-  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"passlife02","url":"https://passlife02.github.io/","jobTitle":"独立开发者 · 创意工程师","sameAs":["https://github.com/passlife02"]}
-  </script>
+  <link rel="stylesheet" href="assets/css/ark.css">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
-<body class="af is-booting">
+<body class="is-booting">
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <!-- shared heraldry -->
-  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="af-crest" viewBox="0 0 120 120">
-        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="60" cy="60" r="56" stroke-width="1.6" stroke-dasharray="2 5"/>
-          <path d="M56 57 C44 51 29 42 9 32 C19 35 31 37 43 43 C31 35 20 26 13 17 C27 23 38 29 49 39 C41 30 35 21 30 12 C41 21 48 29 54 40 C51 32 47 24 44 16 C53 26 57 36 59 46Z" fill="currentColor" stroke="none"/>
-          <path d="M64 57 C76 51 91 42 111 32 C101 35 89 37 77 43 C89 35 100 26 107 17 C93 23 82 29 71 39 C79 30 85 21 90 12 C79 21 72 29 66 40 C69 32 73 24 76 16 C67 26 63 36 61 46Z" fill="currentColor" stroke="none"/>
-          <path d="M60 24 L65 31 L60 38 L55 31Z" fill="currentColor" stroke="none"/>
-          <path d="M60 34 L82 46 V67 C82 82 72 94 60 102 C48 94 38 82 38 67 V46Z" fill="#0b0b0d" stroke="currentColor" stroke-width="3"/>
-          <path d="M60 43 L66 53 L64 72 H72 V78 H64 V92 H56 V78 H48 V72 H56 L54 53Z" fill="currentColor" stroke="none"/>
-          <path d="M60 66 L64 72 L60 78 L56 72Z" fill="#b3221c" stroke="none"/>
-          <path d="M26 91 L34 86 M94 91 L86 86 M30 99 L38 94 M90 99 L82 94" stroke-width="2"/>
-        </g>
-      </symbol>
-      <symbol id="af-ornament" viewBox="0 0 180 16">
-        <path d="M0 8 H68 M112 8 H180" stroke="currentColor" stroke-width="1"/>
-        <path d="M90 1 L97 8 L90 15 L83 8Z" fill="currentColor"/>
-        <path d="M72 8 L78 5 V11Z M108 8 L102 5 V11Z" fill="currentColor"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <!-- 01 · boot / declassification sequence -->
-  <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="启封作战档案">
-    <div class="boot-door boot-door-top" aria-hidden="true"></div>
-    <div class="boot-door boot-door-bottom" aria-hidden="true"></div>
-    <div class="boot-grid" aria-hidden="true"></div>
-    <div class="boot-ghost" aria-hidden="true">02</div>
-    <div class="boot-stripe" aria-hidden="true"></div>
-    <div class="boot-inner">
-      <div class="boot-topline"><span>KAISERLICHES ARCHIV // ABTEILUNG II</span><span>VERSCHLUSS 02 · 2026</span></div>
-      <div class="boot-crest"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#af-crest"/></svg></div>
-      <p class="boot-overline">GEHEIMAKTE / 灰烬作战档案</p>
-      <p class="boot-word" aria-hidden="true">Feuerwerk</p>
-      <h1 class="boot-title">PASS LIFE <span>// 02</span></h1>
-      <p class="boot-cn">将灵感淬成火器，把代码锻成军势。</p>
-      <div class="boot-readout"><span id="bootStatus">校验密封蜡印</span><b id="bootPercent">00</b></div>
-      <div class="boot-bar" role="progressbar" aria-label="启封进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bootBar"></i></div>
-      <div class="boot-meta"><span>ARCHIV 2026</span><span>NO TEMPLATE · NO TRACKERS</span><span>EST. 2024.09</span></div>
-      <button class="boot-skip" id="bootSkip" type="button">跳过启封 <span>SKIP ↵</span></button>
+  <!-- ══════════ BOOT / 登录画面：Arknights-style Tanya ══════════ -->
+  <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="终端启动画面：特别干员谭雅·德古雷查夫">
+    <div class="boot-bg" aria-hidden="true">
+      <span class="boot-burst"></span>
+      <span class="boot-panel boot-panel-a"></span>
+      <span class="boot-panel boot-panel-b"></span>
+      <span class="boot-ghost">TANYA</span>
     </div>
-    <div class="boot-vignette" aria-hidden="true"></div>
+    <figure class="boot-art" aria-hidden="true">
+      <img class="boot-img" src="assets/img/tanya-main.webp" width="711" height="853" alt="">
+      <img class="boot-img boot-img-r" src="assets/img/tanya-main.webp" alt="" aria-hidden="true">
+      <img class="boot-img boot-img-c" src="assets/img/tanya-main.webp" alt="" aria-hidden="true">
+      <span class="boot-scan"></span>
+      <span class="boot-vignette"></span>
+    </figure>
+    <div class="boot-chrome" aria-hidden="true">
+      <span class="boot-cross bc1">+</span><span class="boot-cross bc2">+</span><span class="boot-cross bc3">+</span>
+      <span class="boot-rule br1"></span><span class="boot-rule br2"></span>
+      <span class="boot-rail">OPERATION // ASCHE &amp; FLAMME — FILE 00 — 203RD AERIAL MAGE BATTALION —</span>
+      <span class="boot-gridmark"></span>
+    </div>
+    <header class="boot-top">
+      <div class="boot-brand"><span class="boot-sigil" aria-hidden="true"><i></i><i></i></span><b>PASS LIFE <em>//</em> 02</b><span>PERSONAL OPERATOR TERMINAL</span></div>
+      <div class="boot-topmeta"><span><i class="led"></i> OPERATOR LINK // CONNECTING</span><span>P.L-02 / 2026.12</span></div>
+    </header>
+    <div class="boot-copy">
+      <div class="boot-kicker"><span>SPECIAL GUEST OPERATOR</span><span>FILE 00 / 07</span></div>
+      <div class="boot-rarity" aria-label="六星">★★★★★★<small>TOP OPERATOR</small></div>
+      <h1 class="boot-name"><span>TANYA</span><strong>DEGURECHAFF</strong></h1>
+      <p class="boot-jp">ターニャ・デグレチャフ <i>//</i> THE DEVIL OF THE RHINE</p>
+      <p class="boot-roleline"><span>CLASS</span> 航空魔导士 <b>SKY CASTER</b><span>CV</span> 悠木碧</p>
+      <p class="boot-quote">“让炮火先开口，<br>我只负责计算胜利。”</p>
+      <div class="boot-chips"><span>IMPERIAL ARMY</span><span>203RD AERIAL MAGE BATTALION</span><span>ELITE II</span></div>
+    </div>
+    <div class="boot-side" aria-hidden="true">
+      <span>ARKNIGHTS-INSPIRED FAN INTERFACE</span><i></i><span>TACTICAL DATA LINK : TANYA</span>
+    </div>
+    <div class="boot-foot">
+      <div class="boot-statusline"><span id="bootStatus">ESTABLISHING TACTICAL LINK</span><span>NO TRACKERS // NO FRAMEWORKS</span></div>
+      <div class="boot-loadrow">
+        <div class="boot-loadmain">
+          <div class="boot-pct"><b id="bootPct">00</b><span>%</span></div>
+          <div class="boot-barwrap"><div class="boot-bar"><i id="bootBar"></i><span class="boot-barshaft"></span></div><div class="boot-barmeta"><span>NOW LOADING // 作战数据载入中</span><span>HOSTILE DATA PURGED</span><span id="bootStep">STEP 01 / 05</span></div></div>
+        </div>
+        <button class="boot-skip" id="bootEnter" type="button"><span>SKIP // 跳过登录</span><b>→</b></button>
+      </div>
+    </div>
+    <div class="boot-flash" id="bootFlash" aria-hidden="true"><span>ACCESS GRANTED</span></div>
   </div>
 
-  <!-- 02 · route veil / page-load & link transition -->
-  <div class="veil" id="veil" aria-hidden="true">
-    <div class="veil-ghost" aria-hidden="true">02</div>
-    <div class="veil-stripe" aria-hidden="true"></div>
-    <div class="veil-core">
-      <svg class="veil-crest" viewBox="0 0 120 120" aria-hidden="true"><use href="#af-crest"/></svg>
-      <p class="veil-code"><span id="veilCode">TRANSFER // 00</span><span id="veilDest">目标坐标</span></p>
-      <p class="veil-title" id="veilTitle">WECHSEL</p>
-      <p class="veil-sub" id="veilSub">正在穿过档案长廊……</p>
-      <div class="veil-line"><i></i></div>
+  <div id="page">
+    <!-- top progress -->
+    <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+    <!-- ══════════ TOPBAR ══════════ -->
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#home" aria-label="PASS LIFE 02 首页">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2 40 12v20L22 42 4 32V12Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 16h9l4-5 4 5h3v4h-5l-3 7-3-7h-9Zm10 11v8m-6-22 6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/><path d="M22 28v10" stroke="#ffc83d" stroke-width="3"/></svg>
+        <span class="brand-word">PASS LIFE <i>//</i> 02</span>
+        <span class="brand-sub">OPERATOR TERMINAL</span>
+      </a>
+      <nav class="mainnav" id="mainnav" aria-label="主导航">
+        <a href="#home" data-nav="home"><small>00</small>中枢</a>
+        <a href="#operator" data-nav="operator"><small>01</small>干员</a>
+        <a href="#records" data-nav="records"><small>02</small>记录</a>
+        <a href="#neural" data-nav="neural"><small>03</small>智网</a>
+        <a href="#modules" data-nav="modules"><small>04</small>模块</a>
+        <a href="#contact" data-nav="contact"><small>05</small>联络</a>
+      </nav>
+      <div class="top-actions">
+        <div class="clock" aria-label="上海时间"><i class="led"></i><span id="clock">--:--:--</span><small>UTC+8</small></div>
+        <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="切换环境声场">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">声场</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span>MENU</span><i></i><i></i></button>
+      </div>
+    </header>
+
+    <!-- mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mm-head"><span>NAVIGATION // 导航</span><button id="mmClose" type="button" aria-label="关闭菜单">CLOSE <b>×</b></button></div>
+      <nav class="mm-nav" aria-label="移动端导航">
+        <a href="#home" data-nav="home"><small>00</small><b>中枢</b><em>HOME</em></a>
+        <a href="#operator" data-nav="operator"><small>01</small><b>干员</b><em>OPERATOR</em></a>
+        <a href="#records" data-nav="records"><small>02</small><b>记录</b><em>RECORDS</em></a>
+        <a href="#neural" data-nav="neural"><small>03</small><b>智网</b><em>NEURAL LINK</em></a>
+        <a href="#modules" data-nav="modules"><small>04</small><b>模块</b><em>CAPABILITY</em></a>
+        <a href="#contact" data-nav="contact"><small>05</small><b>联络</b><em>CONTACT</em></a>
+      </nav>
+      <div class="mm-foot"><span>PASS LIFE // 02 — OPERATOR TERMINAL</span><span>2026.12</span></div>
     </div>
-  </div>
 
-  <!-- 03 · pointer + sparks -->
-  <div class="cursor" id="cursor" aria-hidden="true"><i></i><b></b></div>
-  <canvas class="spark-canvas" id="sparkCanvas" aria-hidden="true"></canvas>
-
-  <!-- header -->
-  <header class="af-header" id="afHeader">
-    <a class="af-brand js-route" href="#top" data-route="序章" data-code="00" aria-label="PASS LIFE 02 · 回到序章">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#af-crest"/></svg>
-      <span class="brand-word">PASS LIFE <i>// 02</i></span>
-      <span class="brand-sub">FEUERWERK</span>
-    </a>
-    <nav class="primary-nav" aria-label="主导航">
-      <a href="#top" data-nav="top" class="is-active" data-code="00"><i>00</i><span>序章</span></a>
-      <a href="#dossier" data-nav="dossier" data-code="01"><i>01</i><span>密卷</span></a>
-      <a href="#armory" data-nav="armory" data-code="02"><i>02</i><span>兵装库</span></a>
-      <a href="#warroom" data-nav="warroom" data-code="03"><i>03</i><span>作战图</span></a>
-      <a href="#ledger" data-nav="ledger" data-code="04"><i>04</i><span>卷宗</span></a>
-      <a href="#dispatch" data-nav="dispatch" data-code="05"><i>05</i><span>联络</span></a>
-    </nav>
-    <div class="header-tools">
-      <span class="hd-clock" id="clock" aria-label="当前时间">00:00:00 <i>UTC+8</i></span>
-      <button class="hd-sound" id="soundBtn" type="button" aria-pressed="false" aria-label="开启或关闭环境声场"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>声场</b></button>
-      <a class="hd-github" href="https://github.com/passlife02" target="_blank" rel="noopener" aria-label="GitHub passlife02">GH <span>↗</span></a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="afMenu"><span class="menu-word">MENU</span><i aria-hidden="true"><b></b><b></b><b></b></i></button>
-    </div>
-    <div class="scroll-line" aria-hidden="true"><i id="scrollBar"></i></div>
-  </header>
-
-  <!-- mobile menu -->
-  <div class="af-menu" id="afMenu" hidden>
-    <div class="af-menu-ghost" aria-hidden="true">02</div>
-    <nav class="af-menu-nav" aria-label="移动导航">
-      <a href="#top" data-menu-link data-nav="top" data-code="00"><i>00</i><span>序章</span><em>PROLOG</em></a>
-      <a href="#dossier" data-menu-link data-nav="dossier" data-code="01"><i>01</i><span>密卷</span><em>PERSONALAKTE</em></a>
-      <a href="#armory" data-menu-link data-nav="armory" data-code="02"><i>02</i><span>兵装库</span><em>ARSENAL</em></a>
-      <a href="#warroom" data-menu-link data-nav="warroom" data-code="03"><i>03</i><span>作战图</span><em>LAGEKARTE</em></a>
-      <a href="#ledger" data-menu-link data-nav="ledger" data-code="04"><i>04</i><span>卷宗</span><em>ARCHIV</em></a>
-      <a href="#dispatch" data-menu-link data-nav="dispatch" data-code="05"><i>05</i><span>联络</span><em>KONTAKT</em></a>
-    </nav>
-    <div class="af-menu-foot"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#af-crest"/></svg><span>FEUERWERK // 灰烬作战档案</span><a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB ↗</a></div>
-  </div>
-
-  <!-- side rail -->
-  <aside class="side-rail" aria-hidden="true">
-    <span class="side-word">ARCHIV</span>
-    <span class="side-track"><i id="railFill"></i></span>
-    <span class="side-index" id="railIndex">00 / 06</span>
-  </aside>
-
-  <main id="main">
-    <!-- ============================================================ HERO -->
-    <section class="hero" id="top" data-section="top" data-label="序章" aria-label="序章 · 灰烬前线">
-      <div class="hero-bg" aria-hidden="true">
-        <div class="hero-sun"></div>
-        <img class="hero-citadel" id="heroCitadel" src="assets/img/citadel.svg" alt="" width="1440" height="900">
-        <div class="hero-beam hero-beam-a"></div>
-        <div class="hero-beam hero-beam-b"></div>
-        <div class="hero-smoke hero-smoke-a"></div>
-        <div class="hero-smoke hero-smoke-b"></div>
-        <div class="hero-smoke hero-smoke-c"></div>
-        <div class="hero-fire"></div>
-        <canvas id="emberCanvas"></canvas>
-        <div class="hero-vignette"></div>
-        <div class="hero-grain"></div>
-      </div>
-      <div class="hero-vertical hero-vertical-left" aria-hidden="true">KAISERLICHES ARCHIV · ABTEILUNG II · FEUERWERK · 02</div>
-      <div class="hero-vertical hero-vertical-right" aria-hidden="true">OPERATION // ASCHENFRONT — MMXXVI</div>
-      <div class="hero-ghost" aria-hidden="true">II</div>
-
-      <div class="hero-inner">
-        <article class="poster" id="heroPoster" aria-labelledby="heroTitle">
-          <span class="poster-fold poster-fold-a" aria-hidden="true"></span>
-          <span class="poster-fold poster-fold-b" aria-hidden="true"></span>
-          <div class="poster-top"><span><i></i> GEHEIM // VERTRAULICH</span><span>AKTE 02 — 20 OBJEKTE</span></div>
-          <p class="poster-issue"><span>KAISERLICHES TECHNISCHES ARCHIV</span><b>ABTEILUNG II — FEUERWERK</b></p>
-          <h1 class="poster-title" id="heroTitle">
-            <span class="pt-pass">PASS</span>
-            <span class="pt-life">LIFE<i class="pt-02">02</i></span>
-          </h1>
-          <div class="poster-subrow">
-            <span class="poster-gothic">Feuerwerk</span>
-            <span class="poster-translit">FEUERWERK <i>/</i> 烽火作品集<br><small>PERSONAL WAR ARCHIVE OF A CODE SMITH</small></span>
-          </div>
-          <div class="poster-stamp" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><use href="#af-crest"/></svg>
-            <span>ARCHIV<br>GEPRÜFT</span><b>02</b>
-          </div>
-          <p class="poster-cn">把每一个想法，<br><em>锻造成能运行的兵器。</em></p>
-          <p class="poster-lead">独立开发者 passlife02 的作战档案：七件主战作品、二十处技术坐标、五条工程战线。以代码为炮火，以设计为军势。</p>
-          <div class="poster-actions">
-            <a class="btn btn-blood js-route" href="#armory" data-route="兵装库" data-code="02"><span>检阅兵装库</span><i>→</i></a>
-            <a class="btn btn-ink js-route" href="#dossier" data-route="密卷" data-code="01"><span>调阅个人密卷</span><i>↘</i></a>
-          </div>
-          <div class="poster-foot"><span>LOC: ONLINE</span><span>EST. 2024.09</span><span>NO. P.L-02</span><span>CODE × DESIGN × CONVICTION</span></div>
-        </article>
-
-        <aside class="hero-side" aria-label="徽记与密令">
-          <div class="hero-side-crest"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#af-crest"/></svg></div>
-          <p class="hero-side-word gothic">Zum Angriff</p>
-          <p class="hero-side-cap">OPERATION II / ASCHENFRONT<br>IMPERIAL ARCHIVE — 2026</p>
-          <div class="hero-float" id="heroFloat">
-            <div class="hfc-head"><span> ◎ SECRET DISPATCH</span><span>NO. 02</span></div>
-            <p>“不要等待号角。<br>把第一行代码，<br>当作开火。”</p>
-            <div class="hfc-foot"><span>— 作战手记 / P.L</span><i></i></div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="hero-bottom">
-        <div class="hero-stats" id="heroStats" aria-label="档案数字"></div>
-        <div class="hero-cue"><span class="cue-box">↓</span><span>SCROLL TO ADVANCE</span><i></i><span class="cue-cn">向战争学习秩序，向艺术学习反叛。</span><span class="cue-end">ARCHIV <b>02</b> / 2026</span></div>
-      </div>
-    </section>
-
-    <!-- ============================================================ DOSSIER -->
-    <section class="dossier af-section" id="dossier" data-section="dossier" data-label="密卷">
-      <div class="dossier-watermark" aria-hidden="true">Dossier</div>
-      <div class="dossier-cross cross-a" aria-hidden="true">+</div>
-      <div class="dossier-cross cross-b" aria-hidden="true">+</div>
-      <div class="wrap">
-        <header class="sec-head" data-reveal>
-          <div class="sec-meta"><span class="sec-num stencil">01</span><i></i><span>PERSONALAKTE <b>/</b> 个人密卷</span><span class="sec-end">GEHEIM — FÜR DEN DIENSTGEBRAUCH</span></div>
-          <div class="sec-title-row">
-            <h2 class="sec-title">在时代的战壕里，<br><em>用作品<u>发言</u>。</em></h2>
-            <p class="sec-side">不等待被授予军衔。<br>每一个能运行的作品，<br>就是一张战功状。</p>
-          </div>
-        </header>
-
-        <div class="dossier-stage">
-          <div class="dossier-copy" data-reveal>
-            <p class="dossier-lead">你好，我是 <strong>passlife02</strong>。一名喜欢把想法从「如果……」推到「它真的能运行」的独立开发者。</p>
-            <p>我的公开作品从工具、界面与三维生成，一直延伸到工业数据网关、网络自动化和游戏原型。它们看起来不属于同一个抽屉，但出发点很一致：遇到一个值得琢磨的问题，就用合适的语言和图形把它讲清楚、做出来。</p>
-            <p>在 <strong>2026 年</strong>，我把 <strong>19 个</strong>公开项目更新到了可以交付的状态——有能离线带走的单文件工具，有可以拖拽把玩的三维小精灵，也有带完整测试的工业参考实现。这个网站是它们的索引，也是我继续动手的下一站。</p>
-            <blockquote class="epigraph">“工具是武器，审美是阵地。<br>而好奇心，是唯一不会熄灭的火药库。”<cite>— FIELD NOTE / 2026</cite></blockquote>
-            <ol class="principles" id="principleList"></ol>
-          </div>
-
-          <div class="dossier-art" data-reveal>
-            <div class="dossier-stack">
-              <span class="dossier-sheet sheet-back" aria-hidden="true"></span>
-              <span class="dossier-sheet sheet-red" aria-hidden="true"></span>
-              <span class="dossier-clip" aria-hidden="true"></span>
-              <article class="id-card" id="dossierCard" tabindex="0" aria-label="PASSLIFE02 身份档案卡；移动指针或聚焦可倾转案卷">
-                <div class="id-sheen" aria-hidden="true"></div>
-                <div class="id-watermark" aria-hidden="true">02</div>
-                <div class="id-top"><span>KAISERLICHES ARCHIV <i>//</i> PERSONALAKTE</span><b>FORM 02-B</b></div>
-                <div class="id-head">
-                  <div class="id-photo">
-                    <img src="assets/img/avatar.png" alt="passlife02 的 GitHub 像素头像" width="420" height="420">
-                    <span class="id-photo-tape" aria-hidden="true"></span>
-                    <i class="id-photo-tag">FOTO / IDENTICON</i>
-                  </div>
-                  <div class="id-headline">
-                    <span class="id-role">FIELD ENGINEER <i>/</i> 独立开发者 · 创意工程师</span>
-                    <h3>PASS LIFE <em>02</em></h3>
-                    <p>创意工程师 · 把想法做成能跑的东西</p>
-                  </div>
-                </div>
-                <dl class="id-fields">
-                  <div><dt>ALIAS / 代号</dt><dd>passlife02</dd></div>
-                  <div><dt>ROLE / 职能</dt><dd>独立开发者 · 创意工程师</dd></div>
-                  <div><dt>FOCUS / 专攻</dt><dd>TOOLS · UI · 3D · PLAY</dd></div>
-                  <div><dt>ENLISTED / 入伍</dt><dd>2024.09 → PRESENT</dd></div>
-                  <div><dt>STATUS / 状态</dt><dd><i class="status-dot"></i> BUILDING — OPEN TO CURIOSITY</dd></div>
-                  <div><dt>ETHOS / 信条</dt><dd><b>拆开来看</b> → <b>做成能用</b> → <b>保持好玩</b></dd></div>
-                </dl>
-                <div class="id-bottom">
-                  <div class="id-bars" aria-hidden="true"></div>
-                  <p>THIS IS NOT AN OFFICIAL DOCUMENT.<br>JUST A SELF-REPORT FROM THE BUILD LOG.</p>
-                  <div class="id-roundel" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#af-crest"/></svg><span>BUILD<br>KEEP<br>GOING</span></div>
-                </div>
-                <span class="id-red-stamp" aria-hidden="true">GEPRÜFT<small>ARCHIV 02 / 2026</small></span>
-                <span class="id-tab" aria-hidden="true">ID // P.L-02</span>
-              </article>
-              <span class="dossier-wax" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#af-crest"/></svg><b>02</b></span>
+    <main id="main">
+      <!-- ══════════ 00 / HERO ══════════ -->
+      <section class="hero" id="home" data-section="home" aria-label="首页">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="hero-grid"></span>
+          <span class="hero-glow g1"></span><span class="hero-glow g2"></span>
+          <span class="hero-arc"></span>
+          <span class="hero-ghost">TANYA</span>
+          <span class="hero-rail rail-l">P.L-02 // TACTICAL PERSONAL TERMINAL // 20 BUILDS // EST.2024 //</span>
+          <span class="hero-rail rail-r">OPERATOR LINK ESTABLISHED // TANYA DEGURECHAFF // FILE 00 //</span>
+        </div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="hero-kicker" data-reveal><i></i><span>TACTICAL PERSONAL TERMINAL</span><b>//</b><em>个人作战终端</em></p>
+            <h1 class="hero-h1" aria-label="PASS LIFE 02" data-reveal style="--d:.06s">
+              <span class="h1-pass">PASS</span>
+              <span class="h1-life">LIFE</span>
+              <span class="h1-no"><i>//</i><b>02</b></span>
+            </h1>
+            <p class="hero-cn cn" data-reveal style="--d:.12s">把想法，锻造成<br><span>能运行的兵器。</span></p>
+            <p class="hero-lead" data-reveal style="--d:.18s">独立开发者 <b>passlife02</b> 的作战档案。七件主打作品、二十处技术坐标，以及一位意外接入终端的特别干员。</p>
+            <div class="hero-cta" data-reveal style="--d:.24s">
+              <a class="btn btn-gold" href="#records"><span>进入作战记录</span><b>→</b></a>
+              <a class="btn btn-line" href="#operator"><span>查看特别干员</span><b>↘</b></a>
             </div>
-            <p class="dossier-caption"><span>FIG. 02 — PERSONALAKTE</span><span>移动指针，倾转案卷</span></p>
+            <div class="hero-meta" data-reveal style="--d:.3s"><span>LOC // ONLINE</span><span>ID // PASSLIFE02</span><span>ROLE // 独立开发者 · 创意工程师</span></div>
+          </div>
+
+          <div class="hero-stage" id="heroStage" data-reveal style="--d:.12s">
+            <span class="stage-block sb-a" aria-hidden="true"></span>
+            <span class="stage-block sb-b" aria-hidden="true"></span>
+            <span class="stage-ring" aria-hidden="true">PASSLIFE // 02 // OPERATOR LINK // TANYA // 6★ // </span>
+            <span class="stage-bigword" aria-hidden="true">TANYA</span>
+            <figure class="hero-operator" id="heroOperator">
+              <img class="hero-art" src="assets/img/tanya-main.webp" width="711" height="853" alt="特别干员谭雅·德古雷查夫：戴着帝国军帽、青蓝色双眼、墨绿色军装的官方角色肖像">
+              <span class="hero-scan" aria-hidden="true"></span>
+              <span class="hero-artshade" aria-hidden="true"></span>
+              <div class="hero-tag tag-tl"><span>GUEST OPERATOR</span><b>00</b></div>
+              <div class="hero-tag tag-tr"><b>★★★★★★</b><span>SIX STAR</span></div>
+              <div class="hero-identity"><span>TANYA DEGURECHAFF</span><strong>ターニャ・デグレチャフ</strong></div>
+              <div class="hero-stamp" aria-hidden="true"><b>203</b><small>RD</small><span>AERIAL<br>MAGE</span></div>
+            </figure>
+            <span class="stage-cross sc-a" aria-hidden="true">+</span><span class="stage-cross sc-b" aria-hidden="true">+</span>
+            <div class="hero-callout hc-a"><i></i><span>CLASS // 航空魔导士<small>SKY CASTER</small></span></div>
+            <div class="hero-callout hc-b"><i></i><span>CV // 悠木碧<small>VOICE LINK</small></span></div>
+            <div class="hero-cursorhint" aria-hidden="true"><i></i> MOVE TO PARALLAX</div>
           </div>
         </div>
 
-        <div class="frontline" data-reveal>
-          <div class="frontline-top"><span><i></i> FIVE FRONTS // 五条工程战线</span><span>19 BUILDS — ALLOCATED ACROSS THE ARCHIVE</span></div>
-          <div class="frontline-grid" id="frontlineGrid"></div>
+        <div class="hero-stats container" data-reveal style="--d:.36s">
+          <div class="hstat"><b>20</b><span>公开作品<small>PROJECT REPOS</small></span></div>
+          <div class="hstat"><b class="cyan">05</b><span>编程语言<small>LANGUAGES</small></span></div>
+          <div class="hstat"><b class="gold">19</b><span>年内提交<small>BUILDS IN 2026</small></span></div>
+          <div class="hstat"><b class="red">2024</b><span>开始构建<small>ON GITHUB</small></span></div>
         </div>
-      </div>
-    </section>
+        <div class="hero-foot container"><span><i></i> SCROLL TO DEPLOY</span><span>把想法，做成能跑的东西。</span><span>P.L // 02 — 2026</span></div>
+      </section>
 
-    <!-- war cry divider -->
-    <div class="warcry" aria-hidden="true">
-      <div class="warcry-track">
-        <span class="gothic">Feuerwerk</span><i>✦</i><span>KEIN RÜCKZUG VOR DEM PROBLEM</span><i>✦</i><span class="outline">CODE IS ARTILLERY</span><i>✦</i><span>以代码为炮火</span><i>✦</i><span class="gothic">Feuerwerk</span><i>✦</i><span>KEIN RÜCKZUG VOR DEM PROBLEM</span><i>✦</i><span class="outline">CODE IS ARTILLERY</span><i>✦</i><span>以代码为炮火</span><i>✦</i>
-      </div>
-    </div>
-
-    <!-- ============================================================ ARMORY -->
-    <section class="armory af-section" id="armory" data-section="armory" data-label="兵装库">
-      <div class="armory-watermark" aria-hidden="true">Arsenal</div>
-      <div class="armory-sun" aria-hidden="true"></div>
-      <div class="wrap">
-        <header class="sec-head on-dark" data-reveal>
-          <div class="sec-meta"><span class="sec-num stencil">02</span><i></i><span>HAUPTARSENAL <b>/</b> 主战兵装库</span><span class="sec-end">07 SELECTED BUILDS — ALL LIVE AMMUNITION</span></div>
-          <div class="sec-title-row">
-            <h2 class="sec-title">七件主战作品，<br><em>全部<u>实弹</u>上膛。</em></h2>
-        <p class="sec-side">从 20 个仓库中挑出的 7 件代表性作品。<br>每一件都可拆解、可检视、可运行——<br>点选编号或横滑名录，按方向键也能逐件过检。</p>
-          </div>
-        </header>
-
-        <div class="armory-stage" data-reveal>
-          <div class="armory-roster" id="armoryRoster" role="tablist" aria-label="主战作品列表"></div>
-          <div class="armory-display" id="armoryDisplay">
-            <div class="poster-area">
-              <div class="poster-shadow" aria-hidden="true"></div>
-              <article class="battle-poster" id="armoryPoster" aria-label="当前作品海报；移动指针可倾转">
-                <div class="bp-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                <div class="bp-top"><span id="apCat">ALGORITHM / DEVTOOL</span><span id="apLang">PYTHON</span></div>
-                <div class="bp-art" id="armoryArt"></div>
-                <div class="bp-badge" id="apBadge">● LIVE</div>
-                <div class="bp-ghost" id="apGhost" aria-hidden="true">01</div>
-                <div class="bp-sheen" aria-hidden="true"></div>
-                <div class="bp-foot">
-                  <div class="bp-title"><span class="stencil" id="apNo">W.01</span><h3 id="apTitle">automoth</h3></div>
-                  <span class="bp-code" id="apCode">FEUERWERK / 01—07</span>
-                </div>
-              </article>
-              <div class="poster-under"><span>MOUSE / MOVE TO TILT</span><span>原创矢量图 · 点击下方按钮调阅完整简报</span></div>
+      <!-- ══════════ 01 / OPERATOR ══════════ -->
+      <section class="operator" id="operator" data-section="operator" aria-label="特别干员档案">
+        <div class="op-bg" aria-hidden="true">
+          <span class="op-watermark">OPERATOR</span>
+          <span class="op-burst"></span><span class="op-grid"></span>
+          <span class="op-railtxt">PERSONNEL FILE 00 // TANYA DEGURECHAFF // 203RD AERIAL MAGE BATTALION // IMPERIAL ARMY //</span>
+        </div>
+        <div class="container">
+          <header class="sec-head light">
+            <div class="sec-top" data-reveal><span class="sec-code"><b>01</b> SPECIAL GUEST // 特别干员</span><span class="sec-meta">FILE 00 / 20 — TANYA DEGURECHAFF</span></div>
+            <div class="sec-title-row">
+              <h2 class="sec-title cn" data-reveal style="--d:.05s">把战场，<br>算成一道<span class="mark">生存题</span>。</h2>
+              <div class="sec-side" data-reveal style="--d:.1s"><b>// THE DEVIL OF THE RHINE</b><p>终端里接入的第一位特别干员。<br>不是官方联动，只是一次认真的同人致敬。</p></div>
             </div>
+          </header>
 
-            <div class="armory-info" id="armoryInfo" aria-live="polite">
-              <div class="ai-count"><span id="aiCount" class="stencil">01 / 07</span><i></i><span>SELECTED BUILD</span></div>
-              <h3 class="ai-cn" id="aiCn">正则夜航工作台</h3>
-              <p class="ai-tagline" id="aiTagline">把一条正则，养成一台会走的机器。</p>
-              <p class="ai-brief" id="aiBrief"></p>
-              <div class="ai-tags" id="aiTags"></div>
-              <div class="ai-actions">
-                <button class="btn btn-gold" id="armoryOpen" type="button"><span>调阅作战简报</span><i>↗</i></button>
-                <a class="btn btn-outline" id="armoryRepo" href="#" target="_blank" rel="noopener"><span>查看源码</span><i>↗</i></a>
+          <div class="op-gridwrap">
+            <div class="op-visual" data-reveal>
+              <div class="op-frame">
+                <div class="op-frametop"><span>IMPERIAL ARMY // 203RD</span><span>ELITE II // 6★</span></div>
+                <div class="op-artwrap">
+                  <span class="op-artgrid" aria-hidden="true"></span>
+                  <img class="op-art" src="assets/img/tanya-full.png" width="350" height="650" alt="谭雅·德古雷查夫全身立绘：金发碧眼、墨绿色帝国军装、长靴">
+                  <span class="op-artbig" aria-hidden="true">TANYA</span>
+                  <span class="op-artsheen" aria-hidden="true"></span>
+                </div>
+                <div class="op-rarity" aria-label="六星"><b>6</b><span>★★★★★★</span><small>TOP OPERATOR</small></div>
+                <div class="op-framebot"><span>ART // OFFICIAL CHARACTER VISUAL</span><span>CV // 悠木碧</span></div>
               </div>
-              <a class="ai-live" id="armoryLive" href="#" target="_blank" rel="noopener"><i></i> 在线实机体验 LIVE DEMO <span>↗</span></a>
-              <div class="armory-nav">
-                <button id="armoryPrev" type="button" aria-label="上一件作品"><i>←</i> PREV</button>
-                <span class="armory-dots" id="armoryDots" aria-hidden="true"></span>
-                <button id="armoryNext" type="button" aria-label="下一件作品">NEXT <i>→</i></button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ WAR ROOM -->
-    <section class="warroom af-section" id="warroom" data-section="warroom" data-label="作战图">
-      <div class="war-watermark" aria-hidden="true">Lagekarte</div>
-      <div class="wrap">
-        <header class="sec-head on-dark" data-reveal>
-          <div class="sec-meta"><span class="sec-num stencil">03</span><i></i><span>LAGEKARTE <b>/</b> 作战会议室</span><span class="sec-end">20 COORDINATES — ONE ADVANCING ROUTE</span></div>
-          <div class="sec-title-row">
-            <h2 class="sec-title">二十处坐标，<br><em>连成一条<u>进攻路线</u>。</em></h2>
-        <p class="sec-side">二十个坐标铺在同一张战区图上。拖动平移，<br>点击任意坐标，战报面板会立即调出对应仓库；<br>方向键可以按坐标顺序逐站推进。</p>
-          </div>
-        </header>
-
-        <div class="war-stage" data-reveal>
-          <div class="war-desk">
-            <div class="war-frame-corner wfc-a" aria-hidden="true"></div><div class="war-frame-corner wfc-b" aria-hidden="true"></div><div class="war-frame-corner wfc-c" aria-hidden="true"></div><div class="war-frame-corner wfc-d" aria-hidden="true"></div>
-            <div class="war-scene">
-              <div class="war-tilt" id="warTilt">
-                <div class="war-viewport" id="warViewport" tabindex="0" aria-label="可横向拖动的二十坐标战术地图">
-                  <div class="war-map" id="warMap">
-                    <svg class="war-lines" id="warLines" viewBox="0 0 1040 560" preserveAspectRatio="none" aria-hidden="true"></svg>
-                    <div class="war-nodes" id="warNodes"></div>
-                    <div class="war-compass" aria-hidden="true">
-                      <svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46"/><circle cx="55" cy="55" r="35" stroke-dasharray="2 4"/><path d="M55 13 V97 M13 55 H97"/><path d="M55 26 L64 55 L55 48 L46 55Z" fill="currentColor" stroke="none"/><text x="55" y="10" text-anchor="middle">N</text></svg>
-                    </div>
-                    <div class="war-mark war-mark-a" aria-hidden="true">SECTOR II // KARTE 02<br>PROJEKTION: FLACH · KURS: VORWÄRTS</div>
-                    <div class="war-mark war-mark-b" aria-hidden="true">N 31°14′ / E 121°28′<br>REV. 2026.12.26</div>
-                    <div class="war-scale" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><i></i></div>
-                    <div class="war-scan" aria-hidden="true"></div>
-                    <div class="war-vignette" aria-hidden="true"></div>
-                  </div>
+              <div class="op-faces">
+                <div class="op-faces-head"><span>EXPRESSION MATRIX</span><span>表情演算 // 04 FACES</span></div>
+                <div class="op-faces-grid">
+                  <figure><img src="assets/img/tanya-face-calm.png" width="161" height="195" alt="谭雅官方表情：冷静"><figcaption>冷静 <i>CALM</i></figcaption></figure>
+                  <figure><img src="assets/img/tanya-face-side.png" width="177" height="197" alt="谭雅官方表情：侧脸"><figcaption>侧脸 <i>SIDE</i></figcaption></figure>
+                  <figure><img src="assets/img/tanya-face-shock.png" width="161" height="197" alt="谭雅官方表情：惊怒"><figcaption>惊怒 <i>SHOCK</i></figcaption></figure>
+                  <figure><img src="assets/img/tanya-face-grin.png" width="158" height="194" alt="谭雅官方表情：邪笑"><figcaption>邪笑 <i>GRIN</i></figcaption></figure>
                 </div>
               </div>
             </div>
-            <div class="war-foot"><span><i></i> LIVE KARTE — 20 OBJEKTE</span><span>DRAG / SWIPE TO PAN · CLICK A PIN</span><span>FELD 04 × 05</span></div>
-          </div>
 
-          <aside class="war-panel" id="warPanel" aria-live="polite">
-            <div class="wp-ghost" id="wpGhost" aria-hidden="true">01</div>
-            <div class="wp-top"><span id="wpNo" class="stencil">W.01</span><span id="wpKind">SELECTED</span><span id="wpCoord">01 / 20</span></div>
-            <p class="wp-kicker" id="wpKicker">ALGORITHM / DEVTOOL</p>
-            <h3 id="wpTitle">automoth</h3>
-            <p class="wp-cn" id="wpCn">正则夜航工作台</p>
-            <p class="wp-line" id="wpLine"></p>
-            <div class="wp-tags" id="wpTags"></div>
-            <div class="wp-actions" id="wpActions"></div>
-            <div class="wp-nav"><button id="warPrev" type="button" aria-label="上一个坐标">← PREV</button><span id="warCounter">01 / 20</span><button id="warNext" type="button" aria-label="下一个坐标">NEXT →</button></div>
-          </aside>
-        </div>
-      </div>
-    </section>
+            <div class="op-data" data-reveal style="--d:.12s">
+              <div class="op-class"><span>CLASS</span><b>航空魔导士</b><em>SKY CASTER</em></div>
+              <h3 class="op-name">TANYA <span>DEGURECHAFF</span></h3>
+              <p class="op-jp">ターニャ・デグレチャフ <i>//</i> THE DEVIL OF THE RHINE</p>
+              <p class="op-lead">金发碧眼的帝国航空魔导士。外表是幼女，内里是精于算计的军人；把每一次出击，都当作通向安稳后方的筹码。</p>
+              <blockquote class="op-quote">“我不是在战斗，<br>我是在计算生存的最优解。”</blockquote>
+              <div class="op-tags"><span>帝国军</span><span>203 航空魔导士大队</span><span>Type 95 演算宝珠</span><span>魔导炮术</span></div>
 
-    <!-- ============================================================ LEDGER -->
-    <section class="ledger af-section" id="ledger" data-section="ledger" data-label="卷宗">
-      <div class="ledger-watermark" aria-hidden="true">Archiv</div>
-      <div class="wrap">
-        <header class="sec-head" data-reveal>
-          <div class="sec-meta"><span class="sec-num stencil">04</span><i></i><span>ARCHIVREGISTER <b>/</b> 实验卷宗</span><span class="sec-end">13 ADDITIONAL PUBLIC REPOSITORIES</span></div>
-          <div class="sec-title-row">
-            <h2 class="sec-title">还有十三个名字，<br><em>在<u>档案库</u>里继续发热。</em></h2>
-            <p class="sec-side">七件主战作品之外，<br>这里按编号收着其余 13 个公开仓库。<br>每一行都通向真实代码。</p>
-          </div>
-        </header>
+              <div class="op-bars">
+                <div class="op-barshead"><span>APTITUDE // 能力评估</span><small>FAN DATA · 非官方设定</small></div>
+                <div class="obar"><span>机动性</span><div><i style="--w:93%"></i></div><b>S</b></div>
+                <div class="obar"><span>火力</span><div><i style="--w:98%"></i></div><b>S</b></div>
+                <div class="obar"><span>战术</span><div><i style="--w:96%"></i></div><b>S</b></div>
+                <div class="obar"><span>生存</span><div><i style="--w:81%"></i></div><b>A</b></div>
+                <div class="obar"><span>协同</span><div><i style="--w:66%"></i></div><b>B</b></div>
+              </div>
 
-        <div class="ledger-sheet" data-reveal>
-          <div class="ledger-mast">
-            <div class="ledger-mast-title"><span class="gothic">Archivregister</span><span>FIELD GAZETTE <i>//</i> 公开仓库补遗</span></div>
-            <div class="ledger-mast-meta"><span>NO. 04</span><span>ZÜGE 13</span><span>2026.12.26</span></div>
-          </div>
-          <div class="ledger-head"><span>A / NO.</span><span>PROJEKT / 档案名与一句话</span><span>STACK</span><span>OPEN</span></div>
-          <div class="ledger-rows" id="ledgerRows"></div>
-          <div class="ledger-foot"><span>INVENTAR // 其余 13 个公开仓库 · 与兵装库 7 件合计 20 件</span><span>QUELLE: GITHUB @PASSLIFE02 — SNAPSHOT 2026.12.26</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ DISPATCH -->
-    <section class="dispatch af-section" id="dispatch" data-section="dispatch" data-label="联络">
-      <div class="dispatch-watermark" aria-hidden="true">Anfrage</div>
-      <div class="dispatch-flag" aria-hidden="true"></div>
-      <div class="wrap">
-        <header class="sec-head" data-reveal>
-          <div class="sec-meta"><span class="sec-num stencil">05</span><i></i><span>KONTAKT <b>/</b> 联络电文</span><span class="sec-end">FILE CLOSED? NEVER.</span></div>
-        </header>
-
-        <div class="dispatch-grid">
-          <article class="dispatch-letter" data-reveal>
-            <div class="letter-top"><span>FERNSCHEIBEN <i>//</i> 电文</span><span>NO. 02 / 2026</span></div>
-            <p class="letter-salute">致未来的同路人：</p>
-            <h2 class="letter-heading">有想法，<br><em>就把它<u>做出来</u>。</em></h2>
-            <p class="letter-body">我喜欢把问题拆开，把体验打磨到最后一像素，也欢迎新的问题来敲门。这个网站没有后台、没有追踪器，最好的联络方式就是 GitHub —— 来逛逛，或者打个招呼。</p>
-            <div class="letter-sign"><span class="gothic">Feuerwerk</span><span>PASSLIFE02<i> / </i>独立开发者 · 创意工程师</span></div>
-            <a class="dispatch-github" href="https://github.com/passlife02" target="_blank" rel="noopener" aria-label="在 GitHub 找到 passlife02">
-              <span class="dg-top"><i></i> FIND ME ON GITHUB <em>PUBLIC REPOS — 20</em></span>
-              <strong>@passlife02 <i>↗</i></strong>
-              <span class="dg-sub">代码 · 提交记录 · 正在长出来的新东西</span>
-            </a>
-            <div class="dispatch-copy">
-              <div><span>CALL SIGN / 代号</span><strong>passlife02</strong></div>
-              <button class="btn btn-ink" id="copyHandle" type="button"><span>复制代号</span><i>⧉</i></button>
+              <div class="op-cta"><a class="btn btn-gold" href="#records"><span>检阅作战记录</span><b>→</b></a><a class="btn btn-line" href="https://youjo-senki.jp/tv/character/" target="_blank" rel="noopener"><span>官方角色页</span><b>↗</b></a></div>
+              <p class="op-credit">谭雅·德古雷查夫角色素材 © カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会。仅作个人非商业同人展示，无官方关联。</p>
             </div>
-          </article>
+          </div>
 
-          <div class="seals" data-reveal>
-            <div class="seals-head"><span><i></i> KANÄLE <i>//</i> 联络频道</span><span><b id="channelCount">02</b> / <span id="channelTotal">06</span> LINKED</span></div>
-            <div class="seal-grid" id="sealGrid"></div>
-            <p class="seals-note"><span>HINWEIS</span> 仅登记号主公开可验证的主页。微信、QQ、抖音、哔哩哔哩未查到可核验账号，如实盖印「待绑定」，不编造链接。修改 <code>assets/js/content.js</code> 的 <code>channels</code> 并把 <code>state</code> 设为 <code>linked</code>、填入 <code>url</code> 即可点亮。</p>
+          <div class="curator" data-reveal>
+            <img class="curator-avatar" src="assets/img/avatar.png" width="420" height="420" alt="passlife02 的 GitHub 头像">
+            <div class="curator-copy"><span>CURATOR // TERMINAL OWNER</span><h4>PASSLIFE02 <i>//</i> <span>独立开发者</span> <i>·</i> <span>创意工程师</span></h4><p>设计并维护这座终端的人。写代码，也画界面；把日常的小问题，做成一件件能运行的兵器。</p></div>
+            <a class="btn btn-line" href="#modules"><span>查看能力模块</span><b>↗</b></a>
           </div>
         </div>
-        <p class="dispatch-quote">“没有比一个能跑的作品更好的自我介绍。”<span>— PASSLIFE02 / FIELD NOTE 2026</span></p>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">
-    <div class="footer-top">
-      <div class="footer-brand"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#af-crest"/></svg><div><strong>PASS LIFE <i>// 02</i></strong><span>FEUERWERK · 灰烬作战档案</span><p>把想法，做成能跑的东西。</p></div></div>
-      <div class="footer-nav"><a href="#dossier" data-code="01">01 密卷</a><a href="#armory" data-code="02">02 兵装库</a><a href="#warroom" data-code="03">03 作战图</a><a href="#ledger" data-code="04">04 卷宗</a><a href="#dispatch" data-code="05">05 联络</a><a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB ↗</a></div>
-      <div class="footer-meta"><span>HANDMADE WITH HTML / CSS / JS</span><span>NO FRAMEWORK — NO TRACKERS — NO EXTERNAL REQUESTS</span><p>独立视觉实验，非官方作品。与鹰角网络及其关联公司、以及《谭雅战记》相关权利方无关；未使用其美术、标志或文本。所有作品图形均为原创 SVG。</p></div>
-    </div>
-    <div class="footer-bottom"><span>© 2026 PASSLIFE02. ALL BUILDS BELONG TO THEIR MAKER.</span><span class="footer-motto"><i></i> STATUS: ALWAYS BUILDING</span><a href="#top" class="to-top">BACK TO TOP ↑</a></div>
-  </footer>
+      <!-- ══════════ 02 / RECORDS ══════════ -->
+      <section class="records" id="records" data-section="records" aria-label="作战记录与作品">
+        <div class="rec-bg" aria-hidden="true"><span class="rec-ghost">RECORDS</span><span class="rec-flare"></span><span class="rec-grid"></span></div>
+        <div class="container">
+          <header class="sec-head light">
+            <div class="sec-top" data-reveal><span class="sec-code"><b>02</b> DEPLOYED WORKS // 作战记录</span><span class="sec-meta">07 SELECTED BUILDS / 20 REPOSITORIES</span></div>
+            <div class="sec-title-row">
+              <h2 class="sec-title cn" data-reveal style="--d:.05s">七件主打作品，<br>全部<span class="mark">实弹上膛</span>。</h2>
+              <div class="sec-side" data-reveal style="--d:.1s"><b>// SELECTED COMBAT RECORDS</b><p>七件作品，七种武器。<br>拖动卡组，或用左右方向键逐件检阅。</p></div>
+            </div>
+          </header>
 
-  <!-- ============================================================ DOSSIER TOME (modal) -->
-  <div class="tome" id="tome" hidden>
-    <div class="tome-backdrop" data-tome-close></div>
-    <div class="tome-shell" id="tomeShell" role="dialog" aria-modal="true" aria-labelledby="tomeTitle" tabindex="-1">
-      <div class="tome-bar"><span class="tome-bar-title">FIELD DOSSIER <i>//</i> <b id="tomeNo">W.01</b></span><button class="tome-close" id="tomeClose" type="button" aria-label="关闭简报"><span>ESC</span><i>×</i></button></div>
-      <div class="tome-grid">
-        <div class="tome-art">
-          <div class="tome-art-ghost" id="tomeArtNo" aria-hidden="true">01</div>
-          <div class="tome-art-inner" id="tomeArt"></div>
-          <div class="tome-art-label"><span>ABBILDUNG <i>//</i> <b id="tomeArtTitle">AUTOMOTH</b></span><span>ORIGINAL VECTOR / 100%</span></div>
+          <div class="records-main">
+            <div class="rec-info" data-reveal>
+              <div class="rec-index"><b id="recNo">01</b><span>/ 07</span><em>COMBAT RECORD</em></div>
+              <div class="rec-kicker">FILE // <span id="recRepo">automoth</span> <i>·</i> <span id="recKind">ALGORITHM / DEVTOOL</span></div>
+              <h3 class="rec-title cn" id="recTitle">正则夜航工作台</h3>
+              <p class="rec-tag" id="recTag">把一条正则，养成一台会走的机器。</p>
+              <p class="rec-brief" id="recBrief"></p>
+              <div class="rec-tags" id="recTags"></div>
+              <div class="rec-actions"><button class="btn btn-gold" id="recOpen" type="button"><span>打开完整档案</span><b>↗</b></button><a class="btn btn-line" id="recLink" href="#" target="_blank" rel="noopener"><span>在线体验</span><b>↗</b></a></div>
+              <div class="rec-ctrl"><button id="recPrev" type="button" aria-label="上一个作品">← <span>PREV</span></button><div class="rec-dots" id="recDots" role="tablist" aria-label="切换作品"></div><button id="recNext" type="button" aria-label="下一个作品"><span>NEXT</span> →</button></div>
+            </div>
+
+            <div class="deck" id="deck" tabindex="0" role="group" aria-label="作品卡组：可拖动，或使用左右方向键切换；点击中心卡片打开完整档案">
+              <span class="deck-glow" aria-hidden="true"></span>
+              <div class="deck-cards" id="deckCards"></div>
+              <div class="deck-hud" aria-hidden="true"><span>DRAG / SWIPE</span><span>← → KEYS</span><span>CLICK CARD TO OPEN</span></div>
+            </div>
+          </div>
+
+          <div class="ledger" data-reveal>
+            <div class="ledger-head"><div><span>ARCHIVE REGISTER // 补充档案</span><h3>其余 13 个公开仓库</h3></div><p>按编号收录 · 每一行都通往真实代码</p></div>
+            <div class="ledger-list" id="ledgerList"></div>
+          </div>
         </div>
-        <div class="tome-body">
-          <p class="tome-kicker" id="tomeKicker"></p>
-          <h2 id="tomeTitle"></h2>
-          <p class="tome-cn" id="tomeCn"></p>
-          <p class="tome-tag" id="tomeTag"></p>
-          <div class="tome-rule" aria-hidden="true"></div>
-          <h3><span>01</span> 任务简报 <i>// BRIEF</i></h3>
-          <p class="tome-brief" id="tomeBrief"></p>
-          <h3><span>02</span> 实弹记录 <i>// NOTES</i></h3>
-          <ul class="tome-notes" id="tomeNotes"></ul>
-          <div class="tome-stack" id="tomeStack"></div>
-          <div class="tome-actions" id="tomeActions"></div>
-          <p class="tome-foot">FACTS CHECKED AGAINST GITHUB @PASSLIFE02 · 2026.12.26 · 页内图形均为原创 SVG</p>
+      </section>
+
+      <!-- ══════════ 03 / NEURAL LINK ══════════ -->
+      <section class="neural" id="neural" data-section="neural" aria-label="技术神经网络">
+        <div class="neural-bg" aria-hidden="true"><span class="neural-ghost">NEURAL</span><span class="neural-glow ng1"></span><span class="neural-glow ng2"></span></div>
+        <div class="container">
+          <header class="sec-head light">
+            <div class="sec-top" data-reveal><span class="sec-code"><b>03</b> NEURAL LINK // 技术图谱</span><span class="sec-meta">20 COORDINATES / ONE LIVING NETWORK</span></div>
+            <div class="sec-title-row">
+              <h2 class="sec-title cn" data-reveal style="--d:.05s">二十个坐标，<br>接入同一张<span class="mark cyan">神经网络</span>。</h2>
+              <div class="sec-side" data-reveal style="--d:.1s"><b>// ALL PROJECTS, ORBITAL VIEW</b><p>七件主打作品与十三份补充档案，<br>在这张轨道星图里连成一张网。</p></div>
+            </div>
+          </header>
+
+          <div class="neural-shell">
+            <div class="neural-stage" data-reveal>
+              <canvas id="neuralCanvas" tabindex="0" aria-label="二十个作品节点组成的交互轨道图，可用指针点击、方向键切换"></canvas>
+              <div class="neural-hudtop"><span><i></i> LIVE TOPOLOGY</span><span id="neuralHover">HOVER A NODE</span><span>ORBITAL VIEW // 20 NODES</span></div>
+              <div class="neural-hudbottom"><span><i class="dot-gold"></i> 精选作品 7</span><span><i class="dot-cyan"></i> 补充档案 13</span><span>CLICK A NODE TO LINK</span></div>
+            </div>
+            <aside class="neural-panel" data-reveal style="--d:.1s" aria-live="polite">
+              <span class="np-ghost" id="npGhost" aria-hidden="true">W01</span>
+              <div class="np-top"><span>LINKED RECORD</span><b id="npNo">W.01</b></div>
+              <p class="np-kicker" id="npKicker">ALGORITHM / DEVTOOL</p>
+              <h3 id="npTitle">automoth</h3>
+              <h4 class="cn" id="npCn">正则夜航工作台</h4>
+              <p class="np-lead" id="npLead">把一条正则，养成一台会走的机器。</p>
+              <p class="np-desc" id="npDesc"></p>
+              <div class="np-tags" id="npTags"></div>
+              <div class="np-meta"><div><span>LANG</span><b id="npLang">Python</b></div><div><span>TYPE</span><b id="npType">FEATURED BUILD</b></div><div><span>INDEX</span><b id="npIndex">01 / 20</b></div></div>
+              <div class="np-actions"><button class="btn btn-cyan" id="npOpen" type="button"><span>打开完整档案</span><b>↗</b></button><a class="btn btn-line" id="npRepo" href="#" target="_blank" rel="noopener"><span>源码仓库</span><b>↗</b></a></div>
+              <div class="np-ctrl"><button id="npPrev" type="button" aria-label="上一个节点">← PREV</button><span id="npPos">01 / 20</span><button id="npNext" type="button" aria-label="下一个节点">NEXT →</button></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ 04 / MODULES ══════════ -->
+      <section class="modules" id="modules" data-section="modules" aria-label="能力模块">
+        <div class="mod-bg" aria-hidden="true"><span class="mod-watermark">CAPABILITY</span><span class="mod-grid"></span><span class="mod-stripe"></span></div>
+        <div class="container">
+          <header class="sec-head dark">
+            <div class="sec-top" data-reveal><span class="sec-code"><b>04</b> CAPABILITY MATRIX // 能力模块</span><span class="sec-meta">FIVE MODULES / NINETEEN BUILDS</span></div>
+            <div class="sec-title-row">
+              <h2 class="sec-title cn" data-reveal style="--d:.05s">把问题拆开，<br>把体验<span class="mark">做完整</span>。</h2>
+              <div class="sec-side" data-reveal style="--d:.1s"><b>// FIVE FRONTS, ONE WORKBENCH</b><p>我不把作品锁进单一标签。<br>五种能力互相借工具，也借眼光。</p></div>
+            </div>
+          </header>
+          <div class="mod-gridwrap">
+            <div class="mod-intro" data-reveal>
+              <p>把做过的事情归成五个模块。写算法时惦记界面，搭系统时也想着人怎么用；它们不是彼此隔开的抽屉，而是同一张工作台。</p>
+              <p>每个模块里都列出真实公开的项目。没有虚构的熟练度百分比，只有已经交出去的代码与作品。</p>
+              <div class="mod-total"><b>19</b><div><span>件作品，分布在五个模块里。</span><small>另有一个 2024 年的起点，收在补充档案。</small></div></div>
+              <blockquote>“工具是兵器，审美是阵地。”</blockquote>
+            </div>
+            <div class="mod-list" id="modList" data-reveal style="--d:.1s"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ 05 / CONTACT ══════════ -->
+      <section class="contact" id="contact" data-section="contact" aria-label="联络终端">
+        <div class="contact-bg" aria-hidden="true"><span class="contact-watermark">SIGNAL</span><span class="contact-red"></span><span class="contact-grid"></span></div>
+        <div class="container">
+          <header class="sec-head dark">
+            <div class="sec-top" data-reveal><span class="sec-code"><b>05</b> SIGNAL OUT // 联络终端</span><span class="sec-meta">SAY HELLO / OR JUST SAY HI</span></div>
+            <div class="sec-title-row">
+              <h2 class="sec-title cn" data-reveal style="--d:.05s">有想法，<br>就把它<span class="mark">投递出去</span>。</h2>
+              <div class="sec-side" data-reveal style="--d:.1s"><b>// OPEN CHANNEL</b><p>这个网站没有后台、没有追踪器。<br>最好的联络方式，仍然是 GitHub。</p></div>
+            </div>
+          </header>
+
+          <div class="contact-gridwrap">
+            <div class="contact-main" data-reveal>
+              <span class="cm-label">DIRECT CHANNEL // GITHUB</span>
+              <a class="cm-big" href="https://github.com/passlife02" target="_blank" rel="noopener"><span>@passlife02</span><b>↗</b></a>
+              <p>代码、提交记录，以及正在长出来的新东西。</p>
+              <div class="cm-copyrow"><code>passlife02</code><button class="btn btn-gold" id="copyBtn" type="button"><span>复制代号</span><b>⧉</b></button></div>
+              <div class="cm-deco" aria-hidden="true"><i></i><i></i><i></i><span>TACTICAL CHANNEL // 20 PUBLIC REPOS</span></div>
+            </div>
+            <div class="channel-panel" data-reveal style="--d:.1s">
+              <div class="channel-head"><span>CHANNEL MATRIX // 频道矩阵</span><b id="channelCount">02 / 06 LINKED</b></div>
+              <div class="channel-grid" id="channelGrid"></div>
+              <p class="channel-note"><b>NOTE</b> 仅登记公开可核验的链接。微信、QQ、抖音、哔哩哔哩暂未找到确认属于号主的公开账号，因此如实保留为「待绑定」。修改 <code>assets/js/content.js</code> 的 <code>channels</code> 字段即可点亮。</p>
+            </div>
+          </div>
+
+          <div class="contact-end" data-reveal><span>THANKS FOR SCROLLING</span><span>NO TRACKERS // NO FRAMEWORKS // NO BORROWED CODE</span><span>P.L // 02 — 2026</span></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════ FOOTER ══════════ -->
+    <footer class="site-foot">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <span class="foot-logo">PASS LIFE <i>//</i> 02</span>
+          <p>把想法，做成能跑的东西。<br>独立开发者 · 创意工程师</p>
+        </div>
+        <div class="foot-nav"><a href="#home">00 中枢</a><a href="#operator">01 干员</a><a href="#records">02 记录</a><a href="#neural">03 智网</a><a href="#modules">04 模块</a><a href="#contact">05 联络</a><a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB ↗</a></div>
+        <div class="foot-credit">
+          <p><b>FAN-MADE // 非官方个人作品</b><br>视觉语法受《明日方舟》及同人实验网站启发；谭雅·德古雷查夫角色视觉素材 © カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会，仅作个人非商业同人展示。未使用任何游戏官方标识、角色立绘或音频素材。其余界面、图形与代码均为原创。</p>
         </div>
       </div>
+      <div class="container foot-bottom"><span>© 2026 PASSLIFE02. ALL BUILDS BELONG TO THEIR MAKER.</span><span><i class="led"></i> STATUS: ALWAYS BUILDING</span><a href="#home">BACK TO TOP ↑</a></div>
+    </footer>
+  </div>
+
+  <!-- ══════════ FOLIO MODAL ══════════ -->
+  <div class="folio" id="folio" aria-hidden="true">
+    <div class="folio-back" id="folioBack"></div>
+    <div class="folio-dialog" id="folioDialog" role="dialog" aria-modal="true" aria-labelledby="folioTitle" tabindex="-1">
+      <button class="folio-close" id="folioClose" type="button" aria-label="关闭档案"><span>ESC</span><b>×</b></button>
+      <div class="folio-content" id="folioContent"></div>
     </div>
   </div>
 
-  <div class="af-toast" id="afToast" role="status" aria-live="polite"></div>
+  <!-- ───────────── EXTERNAL LINK GATE / DEPLOYMENT VEIL ───────────── -->
+  <div class="linkveil" id="linkVeil" aria-hidden="true" role="dialog" aria-modal="true" aria-label="外部链接离场转场">
+    <div class="lv-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="lv-top"><span><i class="led"></i> PRTS // EXTERNAL LINK GATE</span><span>ACCESS CODE <b id="lvCode">LINK-01</b></span></div>
+    <div class="lv-mid">
+      <div class="lv-index" aria-hidden="true"><span>DEPLOY</span><b id="lvNo">01</b></div>
+      <div class="lv-copy">
+        <div class="lv-kicker">LEAVING THE TERMINAL // <span>外链离场</span></div>
+        <div class="lv-title" id="lvTitle">DEPLOYING LINK</div>
+        <div class="lv-dest"><span>DESTINATION</span><b id="lvDest">GITHUB</b></div>
+      </div>
+      <div class="lv-readout"><div><b id="lvPct">00</b><span>%</span></div><small>ROUTE VERIFIED</small></div>
+    </div>
+    <div class="lv-rule"><i id="lvBar"></i></div>
+    <div class="lv-foot">
+      <span id="lvLog">HANDSHAKE / OPENING SECURE CHANNEL</span>
+      <span class="lv-host">PRTS-LINK // <b id="lvHost">github.com</b></span>
+      <button id="lvCancel" type="button">取消 CANCEL <b>×</b></button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas class="sparkcanvas" id="sparkCanvas" aria-hidden="true"></canvas>
 
   <script src="assets/js/content.js" defer></script>
   <script src="assets/js/art.js" defer></script>
-  <script src="assets/js/ashfront.js" defer></script>
-  <script src="assets/js/warroom.js" defer></script>
+  <script src="assets/js/ark.js" defer></script>
 </body>
 </html>

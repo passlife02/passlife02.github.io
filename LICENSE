@@ -19,3 +19,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+THIRD-PARTY EXCLUSIONS
+
+This MIT License does not apply to the official "Youjo Senki / The Saga of
+Tanya the Evil" character artwork identified in NOTICE.md and shipped as
+assets/img/tanya-main.webp, assets/img/tanya-full.png, and
+assets/img/tanya-face-*.png. Those images remain the property of their
+rights holders: (c) Carlo Zen, KADOKAWA / Youjo Senki Production Committee.
+They are included solely for this personal, non-commercial fan exhibition
+and are not licensed for commercial reuse.
+
+The self-hosted fonts in assets/fonts/ are licensed under the SIL Open Font
+License 1.1 (see the license texts in that directory) and are not covered by
+the MIT License above.
