@@ -1,7 +1,7 @@
 /*
  * PASSLIFE//02 — 可编辑内容层
  * 修改这里即可更新首屏文案、作品、档案与能力模块；页面渲染和交互在 app.js。
- * 数据快照：GitHub @passlife02，2026-12-26（20 个公开仓库）。
+ * 数据快照：GitHub @passlife02，2026-12-26（20 个作品仓库，不含本站仓库）。
  */
 (function () {
   'use strict';
@@ -252,7 +252,7 @@
     github: 'https://github.com/passlife02',
     snapshot: '2026.12.26',
     stats: [
-      { value: '20', label: 'PUBLIC REPOS', cn: '公开仓库' },
+      { value: '20', label: 'PROJECT REPOS', cn: '作品仓库' },
       { value: '05', label: 'LANGUAGES', cn: '编程语言' },
       { value: '19', label: 'BUILDS IN 2026', cn: '年内提交' },
       { value: '2024', label: 'ON GITHUB', cn: '开始构建' }

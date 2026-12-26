@@ -27,7 +27,7 @@
 - **5 个能力模块**：工具与算法、视觉与生成、界面与产品、自动化与系统、游戏与实验——把分散的作品重新读成一套方法。
 - **一个明确的落点**：纸白色的联系区、GitHub 入口与可一键复制的代号，没有表单、没有追踪器、没有假邮箱。
 
-数据快照：**GitHub @passlife02，2026-12-26，20 个公开仓库**。  
+数据快照：**GitHub @passlife02，2026-12-26，20 个公开作品仓库**（不含本站自身的仓库）。  
 全部项目描述均对照仓库 README 校对；头像取自公开 GitHub 头像；不编造个人履历、公司、邮箱或地理位置。
 
 ## 界面
@@ -152,7 +152,7 @@ passlife02.github.io/
 | `repo / live` | 仓库地址与可选的线上 Demo（只有实际可访问才填） |
 | `bullets` | 弹层「实现要点」列表 |
 
-新增公开仓库后，同步 `ARCHIVE` 与 `SITE_DATA.stats` 中的数字，再运行 `node scripts/verify.mjs` 检查一致性。若修改导入到 Google Fonts 的展示文字（标题/作品名），需要重新生成 `noto-serif-sc-*.woff2` 子集并更新 `assets/fonts/fonts.css`。
+新增公开作品仓库后，同步 `ARCHIVE` 与 `SITE_DATA.stats` 中的数字，再运行 `node scripts/verify.mjs` 检查一致性。若修改导入到 Google Fonts 的展示文字（标题/作品名），需要重新生成 `noto-serif-sc-*.woff2` 子集并更新 `assets/fonts/fonts.css`。
 
 ## 设计参考与原创边界
 

@@ -51,7 +51,7 @@
     var host = $('#tickerTrack');
     if (!host) return;
     var phrases = [
-      'OPEN SOURCE', '20 PUBLIC REPOS', 'TOOLS / UI / 3D / PLAY', '把想法做成能跑的东西',
+      'OPEN SOURCE', '20 PUBLIC PROJECTS', 'TOOLS / UI / 3D / PLAY', '把想法做成能跑的东西',
       'EST. 2024', 'ALWAYS BUILDING', 'DESIGN + ENGINEERING', 'NO TRACKING / NO FRAMEWORKS'
     ];
     var half = phrases.concat(phrases);

@@ -41,4 +41,4 @@ Full copyright notices and license bodies for all three families are collected i
 
 ## Content snapshot
 
-Repository names, descriptions, languages, demo links and star counts were checked against the public GitHub account `passlife02` on **2026-12-26** (20 public repositories at that time). If the portfolio is updated later, edit `assets/js/content.js` and its snapshot note accordingly.
+Repository names, descriptions, languages, demo links and star counts were checked against the public GitHub account `passlife02` on **2026-12-26** (20 public project repositories at that time, excluding this portfolio's own `passlife02.github.io` repository). If the portfolio is updated later, edit `assets/js/content.js` and its snapshot note accordingly.
