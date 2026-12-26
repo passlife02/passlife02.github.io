@@ -1,414 +1,316 @@
-<!doctype html>
-<html lang="zh-CN" class="no-js">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#060709">
-  <title>PASSLIFE // 02 — FEUERWERK · 原创干员终端</title>
-<meta name="description" content="PASSLIFE // 02 是独立开发者 passlife02 的原创干员终端：七件主打作品、二十处技术坐标、原创 AI 同人视觉，配乐为 Scott Buckley 的 CC-BY 4.0 作品《Juggernaut》。非官方、纯前端、零框架。">
-  <meta property="og:title" content="PASSLIFE // 02 — FEUERWERK · 原创干员终端">
-<meta property="og:description" content="七件主打作品、二十处技术坐标、原创 AI 同人视觉，配乐为 Scott Buckley 的 CC-BY 4.0 作品《Juggernaut》。把想法，锻造成能运行的兵器。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PASS LIFE // 02 — 独立开发者 · 作品档案</title>
+  <meta name="description" content="passlife02 的作品档案：独立开发者、创意工程师。七个精选项目、二十个开源坐标、五组能力与六个联络频道。">
+  <meta name="theme-color" content="#07090d">
+  <link rel="canonical" href="https://passlife02.github.io/">
+  <meta property="og:title" content="PASS LIFE // 02 — 独立开发者 · 作品档案">
+  <meta property="og:description" content="把想法，做成能运行的东西。作品、实验与设计现场。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://passlife02.github.io/">
   <meta property="og:image" content="https://passlife02.github.io/assets/img/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/img/gen/keyvisual.webp">
+  <link rel="preload" href="assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-sc-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/js/content.js" as="script">
+  <link rel="preload" href="assets/js/art.js" as="script">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/ark.css">
-  <link rel="stylesheet" href="assets/css/requiem.css">
-  <link rel="stylesheet" href="assets/css/stage.css">
-  <link rel="stylesheet" href="assets/css/frame.css">
-  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/lab.css">
+  <link rel="stylesheet" href="assets/css/art-lab.css">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');if(/[?&]skipboot=1(&|$)/.test(location.search))document.documentElement.classList.add('skip-pre');</script>
+  <noscript><style>.page{opacity:1!important}.preload{display:none!important}body{overflow:auto!important}</style></noscript>
 </head>
-<body class="is-booting">
-  <a class="skip-link" href="#main">跳到主要内容</a>
-
-  <!-- ══════════ BOOT / 登录画面：Arknights-style Tanya ══════════ -->
-  <!-- ══════════ BOOT / 狂犬协议 MAD DOG PROTOCOL ══════════ -->
-  <div class="boot boot-md" id="boot" role="dialog" aria-modal="true" aria-label="终端启动检录：狂犬协议">
-    <figure class="md-art" aria-hidden="true">
-      <img class="md-key" src="assets/img/gen/mad-dog-boot.webp" width="1536" height="1152" alt="">
-      <span class="md-tint"></span><span class="md-vignette"></span>
-    </figure>
-    <span class="md-slashes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-    <span class="md-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <header class="md-top">
-      <div class="md-brand"><span class="md-sigil" aria-hidden="true">犬</span><b>PASS LIFE <em>//</em> 02</b><span>MAD DOG PROTOCOL</span></div>
-      <div class="md-warning"><i></i> WARNING // 狂犬已脱离缰绳</div>
+<body class="is-loading">
+  <!-- LOADING / interactive calibration gate -->
+  <div class="preload" id="preload" role="dialog" aria-modal="true" aria-label="进入作品档案" data-state="loading">
+    <canvas id="preCanvas" aria-hidden="true"></canvas>
+    <div class="pre-grain" aria-hidden="true"></div>
+    <header class="pre-top">
+      <span class="brand-mark">PL</span><b>PASS LIFE <i>//</i> 02</b>
+      <span class="pre-dim">PORTFOLIO / 2026</span>
+      <span class="pre-state" id="preState"><i></i> CALIBRATING</span>
     </header>
-    <div class="md-copy">
-      <div class="md-kicker"><span>SPECIAL GUEST // 特殊个体</span><span>FILE 00 / 203RD</span></div>
-      <div class="md-title" aria-label="狂犬">
-        <span class="md-title-cn">狂犬</span>
-        <span class="md-title-shadow" aria-hidden="true">狂犬</span>
-        <span class="md-title-en" aria-hidden="true">MAD DOG</span>
-      </div>
-      <p class="md-sub"><span>TANYA DEGURECHAFF</span><i>//</i> THE DEVIL OF THE RHINE</p>
-      <p class="md-line">“秩序是咬出来的。<br>平和，是疯到最后的奖赏。”</p>
+    <div class="pre-mid" aria-hidden="true">
+      <p class="pre-kicker">PASSLIFE02 — SELECTED WORKS &amp; EXPERIMENTS</p>
+      <div class="pre-word"><span>PASS</span><span>LIFE</span><em>//02</em></div>
+      <p class="pre-sub">独立开发者 · 创意工程师</p>
     </div>
-    <div class="md-stamp" aria-hidden="true"><b>203</b><span>AERIAL MAGE<br>BATTALION</span></div>
-    <div class="md-side" aria-hidden="true"><span>NO CHAIN // NO MERCY // NO GODS // ONLY VICTORY //</span></div>
-    <div class="md-tape" aria-hidden="true"><div><span>WAR DOG / 狂犬</span><b>SNARL</b><span>203RD</span><b>TEAR THEM APART</b><span>WAR DOG / 狂犬</span><b>BITE BACK</b><span>203RD</span><b>UNLEASH HELL</b><span>WAR DOG / 狂犬</span><b>NO GODS</b><span>203RD</span><b>RUN THEM DOWN</b></div></div>
-    <footer class="md-foot">
-      <div class="md-load">
-        <div class="md-pct"><b id="bootPct">00</b><em>%</em></div>
-        <div class="md-loadcopy">
-          <div class="md-loadtop"><span id="bootStatus">STALKING PREY // 锁定猎物</span><span id="bootStep">PHASE 01 / 05</span></div>
-          <div class="md-bar"><i id="bootBar"></i><u></u><u></u><u></u><u></u></div>
-          <div class="md-loadmeta"><span>狂犬协议 // TEAR THE LEASH</span><span>NO GODS. ONLY VICTORY.</span></div>
-        </div>
+    <footer class="pre-bottom">
+      <div class="pre-status">
+        <span class="pre-log" id="preLog">正在载入版式与项目数据</span>
+        <div class="pre-meter"><i id="preBar"></i><b id="prePct">00</b><small>%</small></div>
+        <div class="pre-ticks" id="preTicks" aria-hidden="true"></div>
       </div>
-      <button class="md-skip" id="bootEnter" type="button"><span>SKIP // 直接狩猎</span><b>→</b></button>
+      <button class="pre-enter" id="preEnter" type="button" disabled aria-label="进入作品档案">
+        <span>ENTER</span><b>点击进入</b><i>↗</i>
+      </button>
+      <p class="pre-hint" id="preHint">系统校准中 — 完成后点击进入</p>
     </footer>
-    <div class="md-flash" id="bootFlash" aria-hidden="true"><span>狂犬</span><b>UNLEASHED</b></div>
   </div>
 
-  <div id="page">
-    <!-- top progress -->
-    <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
-
-    <!-- ══════════ TOPBAR ══════════ -->
-    <header class="topbar" id="topbar">
-      <a class="brand" href="#home" aria-label="PASS LIFE 02 首页">
-        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2 40 12v20L22 42 4 32V12Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 16h9l4-5 4 5h3v4h-5l-3 7-3-7h-9Zm10 11v8m-6-22 6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/><path d="M22 28v10" stroke="#ffc83d" stroke-width="3"/></svg>
-        <span class="brand-word">PASS LIFE <i>//</i> 02</span>
-        <span class="brand-sub">OPERATOR TERMINAL</span>
-      </a>
-      <nav class="mainnav" id="mainnav" aria-label="主导航">
-        <a href="#home" data-nav="home"><small>00</small>中枢</a>
-        <a href="#records" data-nav="records"><small>01</small>记录</a>
-        <a href="#neural" data-nav="neural"><small>02</small>智网</a>
-        <a href="#modules" data-nav="modules"><small>03</small>模块</a>
-        <a href="#contact" data-nav="contact"><small>04</small>联络</a>
-      </nav>
-      <div class="top-actions">
-        <div class="clock" aria-label="上海时间"><i class="led"></i><span id="clock">--:--:--</span><small>UTC+8</small></div>
-        <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="播放或暂停背景音乐 Juggernaut — Scott Buckley">
-          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">配乐</span>
+  <div class="page" id="page">
+    <header class="masthead">
+      <a class="brand" href="#home" aria-label="PASS LIFE 02 首页"><span class="brand-mark">PL</span><span class="brand-word">PASS LIFE <i>//</i> <b>02</b></span></a>
+      <span class="brand-note">独立开发者 · 创意工程师 <i>/</i> SINCE 2024</span>
+      <div class="mast-right">
+        <span class="clock" id="clock" aria-hidden="true">--:--:-- CST</span>
+        <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="播放或暂停背景音乐">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="soundTxt">配乐</span>
         </button>
-        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span>MENU</span><i></i><i></i></button>
       </div>
     </header>
 
-    <!-- mobile menu -->
-    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-      <div class="mm-head"><span>NAVIGATION // 导航</span><button id="mmClose" type="button" aria-label="关闭菜单">CLOSE <b>×</b></button></div>
-      <nav class="mm-nav" aria-label="移动端导航">
-        <a href="#home" data-nav="home"><small>00</small><b>中枢</b><em>HOME</em></a>
-        <a href="#records" data-nav="records"><small>01</small><b>记录</b><em>RECORDS</em></a>
-        <a href="#neural" data-nav="neural"><small>02</small><b>智网</b><em>NEURAL LINK</em></a>
-        <a href="#modules" data-nav="modules"><small>03</small><b>模块</b><em>CAPABILITY</em></a>
-        <a href="#contact" data-nav="contact"><small>04</small><b>联络</b><em>CONTACT</em></a>
-      </nav>
-      <div class="mm-foot"><span>PASS LIFE // 02 — OPERATOR TERMINAL</span><span>2026.12</span></div>
-    </div>
-
-    <main id="main">
-      <!-- ══════════ 00 / HERO ══════════ -->
-      <!-- ══════════ HERO / FIELD FRAME v9 ══════════ -->
-      <section class="hero od-stage od-frame" id="home" data-section="home" data-plate="keyvisual" aria-label="首页：原创同人作战终端">
-        <span class="od-ghost v9-ghost" id="odGhost" aria-hidden="true">KEY VISUAL</span>
-        <canvas class="od-embers v9-embers" id="odEmbers" aria-hidden="true"></canvas>
-
-        <div class="od-viewport v9-hero" id="odViewport">
-          <div class="container v9-grid">
-            <div class="od-copy v9-copy">
-              <p class="od-kicker" data-reveal><i></i><span>TACTICAL PERSONAL TERMINAL</span><b>//</b><em>个人作战终端</em></p>
-              <h1 class="od-title" data-reveal aria-label="PASS LIFE 02">
-                <span class="od-t1">PASS</span>
-                <span class="od-t2">LIFE<sup>//</sup><b>02</b></span>
+    <main>
+      <!-- 00 / HOME -->
+      <section class="hero" id="home" data-section="home" aria-labelledby="heroTitle">
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-wrap">
+          <div class="hero-top">
+            <p class="eyebrow"><span>00</span> INDEX <i>/</i> 作品与实验档案</p>
+            <p class="hero-avail"><i></i> AVAILABLE FOR GOOD IDEAS</p>
+          </div>
+          <div class="hero-main">
+        <div class="hero-copy">
+              <h1 class="hero-title" id="heroTitle" aria-label="PASS LIFE 02">
+                <span class="t-chrome">PASS</span>
+                <span class="t-line"><span class="t-out">LIFE</span><em>//02</em></span>
               </h1>
-              <div class="od-tagline" data-reveal><span>FEUERWERK</span><b>灰烬作战档案</b><i>FAN ART / 2026</i></div>
-              <p class="od-claim" data-reveal>把想法，锻造成<br><mark>能运行的兵器。</mark></p>
-              <p class="od-lead" data-reveal>独立开发者 <b>passlife02</b> 的作战档案。七件主打作品、二十处技术坐标，以及一场以代码为炮火的长期远征。</p>
-              <div class="od-actions" data-reveal>
-                <a class="btn btn-gold" href="#records"><span>进入作战记录</span><b>→</b></a>
-                <a class="btn btn-line" href="#modules"><span>查看能力模块</span><b>↘</b></a>
+              <p class="hero-claim">把想法，做成<span class="hl-cyan">能运行</span>的东西。</p>
+              <p class="hero-lead">我是 passlife02，独立开发者与创意工程师。这里收录我的开源项目、交互实验与设计现场——从一条正则、一束点云，到一个完整可用的产品。</p>
+              <div class="hero-actions">
+                <a class="pill-btn is-lime" href="#work">浏览作品 <b>↓</b></a>
+                <button class="pill-btn is-ghost" id="openLatest" type="button">打开精选档案 <b>↗</b></button>
               </div>
-              <div class="od-meta" data-reveal><span>LOC // ONLINE</span><span>ID // PASSLIFE02</span><span>BGM // JUGGERNAUT — SCOTT BUCKLEY</span><span class="od-live"><i></i> SIGNAL // STABLE</span></div>
+              <p class="hero-meta"><span>BASED IN CHINA</span><span>CODE · DESIGN · PLAY</span><span>2026</span></p>
             </div>
 
-            <div class="v9-visual" aria-label="原创同人主视觉展台">
-              <span class="od-bigkanji v9-kanji" id="odKanji" aria-hidden="true">决战</span>
-              <div class="v9-frame" id="odFrame">
-                <div class="v9-frame-inner">
-                  <div class="od-bgwrap v9-art">
-                    <div class="od-plate is-active" data-plate="keyvisual"><img src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt="原创同人主视觉：决战前夜，银发军官立于燃烧的哥特式都城前"></div>
-                    <div class="od-plate" data-plate="maddog"><img src="assets/img/gen/mad-dog-boot.webp" width="1536" height="1152" alt="原创同人主视觉：狂犬检录，银发军官在火红的天空下放声狂笑"></div>
-                    <div class="od-plate" data-plate="krieg"><img src="assets/img/gen/field-desk.webp" width="1536" height="1152" alt="原创同人主视觉：兵棋推演，烛光下的星盘、军帽与作战地图"></div>
-                    <span class="od-wipe"></span>
-                  </div>
-                </div>
+            <div class="hero-stage" aria-label="精选作品旋转展台">
+              <div class="stage-orbit" id="heroOrbit" tabindex="0" role="group" aria-label="精选作品旋转展台：使用左右方向键旋转，点击卡片打开档案">
+                <div class="orbit-ring" id="orbitRing"></div>
+                <div class="orbit-core" aria-hidden="true"><span>07</span><small>SELECTED<br>WORKS</small></div>
+                <span class="orbit-glow o1" aria-hidden="true"></span><span class="orbit-glow o2" aria-hidden="true"></span>
               </div>
-              <div class="v9-frame-bar">
-                <div><span id="odActNo">ACT 01 / 03</span><b id="odBarTitle">决战前夜</b><em id="odBarSub">THE DEVIL OF THE RHINE</em></div>
-                <button class="v9-zoom" id="odZoom" type="button" aria-haspopup="dialog" aria-controls="odLightbox"><span>全幅查看</span><i aria-hidden="true">↗</i></button>
+              <div class="orbit-bar">
+                <div class="orbit-now"><span id="orbitNo">01</span><i>/ 07</i><b id="orbitName">automoth</b></div>
+                <span class="orbit-tip">拖动旋转 · 点击卡片查看档案</span>
+                <button class="orbit-open" id="orbitOpen" type="button" aria-label="打开当前作品档案">打开 ↗</button>
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="container v9-console">
-          <div class="od-controls v9-dir" aria-label="主舞台场景切换">
-            <div class="od-dir-head"><span>STAGE DIRECTOR // 场景切换</span><b id="odPlateNo">01 / 03</b></div>
-            <div class="od-dir-btns" role="tablist" aria-label="选择主视觉">
-              <button class="od-dir is-active" type="button" role="tab" aria-selected="true" data-plate="keyvisual" data-kanji="决战" data-ghost="KEY VISUAL" data-no="01 / 03" data-title="决战前夜" data-sub="THE DEVIL OF THE RHINE"><span>01</span><b>决战前夜</b><em>KEY VISUAL</em></button>
-              <button class="od-dir" type="button" role="tab" aria-selected="false" data-plate="maddog" data-kanji="狂犬" data-ghost="MAD DOG" data-no="02 / 03" data-title="狂犬检录" data-sub="MAD DOG PROTOCOL"><span>02</span><b>狂犬检录</b><em>MAD DOG</em></button>
-              <button class="od-dir" type="button" role="tab" aria-selected="false" data-plate="krieg" data-kanji="兵棋" data-ghost="KRIEGSSPIEL" data-no="03 / 03" data-title="兵棋推演" data-sub="KRIEGSSPIEL / FIELD NOTES"><span>03</span><b>兵棋推演</b><em>KRIEGSSPIEL</em></button>
-            </div>
-            <div class="od-dir-note"><span id="odCapTitle">决战前夜</span><em id="odCapSub">THE DEVIL OF THE RHINE</em><i>切换场景只替换画框内的原画，画布外不设覆盖层</i></div>
-          </div>
-
-          <aside class="od-hud v9-hud" aria-label="特别干员档案摘要">
-            <div class="od-hud-top"><span><i></i> FILE 00 // SPECIAL GUEST</span><b>★★★★★★</b></div>
-            <div class="od-hud-name"><span>TANYA</span><b>DEGURECHAFF</b></div>
-            <div class="od-hud-sub"><span>航空魔导士 / SKY CASTER</span><em>THE DEVIL OF THE RHINE</em></div>
-            <div class="od-hud-bars">
-              <div><span>机动</span><i><b style="width:94%"></b></i><em>S</em></div>
-              <div><span>火力</span><i><b style="width:97%"></b></i><em>S</em></div>
-              <div><span>战术</span><i><b style="width:95%"></b></i><em>S</em></div>
-              <div><span>生存</span><i><b style="width:82%"></b></i><em>A</em></div>
-              <div><span>协同</span><i><b style="width:74%"></b></i><em>B</em></div>
-            </div>
-            <p class="od-hud-quote">“我不是在战斗，我是在计算生存的最优解。”</p>
-            <div class="od-hud-foot"><span>原创生成视觉 / ORIGINAL AI ART</span><span>P.L-02 / 203RD</span></div>
-          </aside>
-        </div>
-
-        <div class="hero-stats container" data-reveal style="--d:.36s">
-          <div class="hstat"><b>20</b><span>公开作品<small>PROJECT REPOS</small></span></div>
-          <div class="hstat"><b class="cyan">05</b><span>编程语言<small>LANGUAGES</small></span></div>
-          <div class="hstat"><b class="gold">19</b><span>年内提交<small>BUILDS IN 2026</small></span></div>
-          <div class="hstat"><b class="red">2024</b><span>开始构建<small>ON GITHUB</small></span></div>
-        </div>
-        <div class="hero-foot container"><span><i></i> SCROLL TO DEPLOY</span><span>把想法，做成能跑的东西。</span><span>P.L // 02 — 2026</span></div>
-      </section>
-
-      <!-- v9 / full-bleed artwork viewer (opened only on demand) -->
-      <dialog class="v9-lightbox" id="odLightbox" aria-labelledby="odLightTitle">
-        <div class="v9-lb-head"><span>FIELD ARCHIVE // ORIGINAL AI ART // P.L-02</span><button class="v9-lb-close" id="odLbClose" type="button">关闭 ESC ×</button></div>
-        <figure class="v9-lb-fig">
-          <img id="odLightImg" src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt="原创同人主视觉：决战前夜">
-          <figcaption><b id="odLightTitle">决战前夜</b><span id="odLightSub">THE DEVIL OF THE RHINE</span><em>原创 AI 生成视觉 · 非官方同人展示 · 画面内无文字 / 无控件</em></figcaption>
-        </figure>
-      </dialog>
-
-<!-- ══════════ 02 / RECORDS ══════════ -->
-      <section class="records" id="records" data-section="records" aria-label="作战记录与作品">
-        <div class="rec-bg" aria-hidden="true"><span class="rec-ghost">RECORDS</span><span class="rec-flare"></span><span class="rec-grid"></span></div>
-        <div class="container">
-          <header class="sec-head light">
-            <div class="sec-top" data-reveal><span class="sec-code"><b>01</b> DEPLOYED WORKS // 作战记录</span><span class="sec-meta">07 SELECTED BUILDS / 20 REPOSITORIES</span></div>
-            <div class="sec-title-row">
-              <h2 class="sec-title cn" data-reveal style="--d:.05s">七件主打作品，<br>全部<span class="mark">实弹上膛</span>。</h2>
-              <div class="sec-side" data-reveal style="--d:.1s"><b>// SELECTED COMBAT RECORDS</b><p>七件作品，七种武器。<br>点按卡片切换，点当前主卡或箭头翻阅；也可拖拽、按方向键。</p></div>
-            </div>
-          </header>
-
-          <div class="records-main">
-            <div class="rec-info" data-reveal>
-              <div class="rec-index"><b id="recNo">01</b><span>/ 07</span><em>COMBAT RECORD</em></div>
-              <div class="rec-kicker">FILE // <span id="recRepo">automoth</span> <i>·</i> <span id="recKind">ALGORITHM / DEVTOOL</span></div>
-              <h3 class="rec-title cn" id="recTitle">正则夜航工作台</h3>
-              <p class="rec-tag" id="recTag">把一条正则，养成一台会走的机器。</p>
-              <p class="rec-brief" id="recBrief"></p>
-              <div class="rec-tags" id="recTags"></div>
-              <div class="rec-actions"><button class="btn btn-gold" id="recOpen" type="button"><span>打开完整档案</span><b>↗</b></button><a class="btn btn-line" id="recLink" href="#" target="_blank" rel="noopener"><span>在线体验</span><b>↗</b></a></div>
-              <div class="rec-ctrl"><button id="recPrev" type="button" aria-label="上一个作品">← <span>PREV</span></button><div class="rec-dots" id="recDots" role="tablist" aria-label="切换作品"></div><button id="recNext" type="button" aria-label="下一个作品"><span>NEXT</span> →</button></div>
-            </div>
-
-            <div class="deck" id="deck" tabindex="0" role="group" aria-label="作品卡组：点击两侧卡片切换，点击当前主卡打开完整档案；也可拖拽或使用左右方向键">
-              <span class="deck-glow" aria-hidden="true"></span>
-              <div class="deck-cards" id="deckCards"></div>
-              <button type="button" class="deck-hot deck-hot-prev" id="deckHotPrev" aria-label="上一张作品（左侧卡片）"><span>← PREV</span></button>
-              <button type="button" class="deck-hot deck-hot-next" id="deckHotNext" aria-label="下一张作品（右侧卡片）"><span>NEXT →</span></button>
-              <div class="deck-hud" aria-hidden="true"><span>CLICK CARD TO SWITCH</span><span>← → KEYS</span><span>CLICK ACTIVE CARD TO OPEN</span></div>
-            </div>
-          </div>
-
-          <div class="ledger" data-reveal>
-            <div class="ledger-head"><div><span>ARCHIVE REGISTER // 补充档案</span><h3>其余 13 个公开仓库</h3></div><p>按编号收录 · 每一行都通往真实代码</p></div>
-            <div class="ledger-list" id="ledgerList"></div>
-          </div>
+        <div class="hero-stats" id="heroStats"></div>
+          <footer class="hero-foot"><span>SCROLL TO EXPLORE</span><span>无框架 · 无追踪 · 全部自托管</span><span>P.L // 02 — 2026</span></footer>
         </div>
       </section>
 
-      <!-- ══════════ 03 / NEURAL LINK ══════════ -->
-      <section class="neural" id="neural" data-section="neural" aria-label="技术神经网络">
-        <div class="neural-bg" aria-hidden="true"><span class="neural-ghost">NEURAL</span><span class="neural-glow ng1"></span><span class="neural-glow ng2"></span></div>
+      <!-- 01 / WORK -->
+      <section class="work" id="work" data-section="work" aria-labelledby="workTitle">
+        <div class="container">
+          <header class="sec-head">
+            <div>
+              <p class="eyebrow dark"><span>01</span> SELECTED WORK <i>/</i> 精选作品</p>
+          <h2 id="workTitle">七个项目，<br class="m-br"><em>七种做法。</em></h2>
+            </div>
+            <p class="sec-side">从工具、三维、游戏到完整产品——<br>每一件都能运行、能点开，也都能查看背后的做法。</p>
+          </header>
+          <div class="work-bar">
+            <div class="work-filter" id="workFilter" role="group" aria-label="按方向筛选作品"></div>
+            <span class="work-count" id="workCount">显示 07 / 07</span>
+          </div>
+          <div class="work-grid" id="workGrid"></div>
+
+          <div class="archive-head">
+            <div><p class="eyebrow dark"><span>+</span> MORE EXPERIMENTS</p><h3>还有 13 个开源仓库</h3></div>
+            <p>小工具、视觉实验和系统脚本。按兴趣浏览，或直接去 GitHub 看源码。</p>
+            <a class="text-link" href="https://github.com/passlife02" target="_blank" rel="noopener">GitHub 全部仓库 ↗</a>
+          </div>
+          <div class="archive-grid" id="archiveList"></div>
+        </div>
+      </section>
+
+      <!-- INTERLUDE / ART ARCHIVE -->
+      <section class="artsec" id="art" aria-labelledby="artTitle">
+        <div class="container">
+          <header class="art-head">
+            <div>
+              <p class="eyebrow light"><span>+</span> INTERLUDE <i>/</i> 美术档案 <b>04 ORIGINAL STUDIES</b></p>
+              <h2 id="artTitle">四张原创画，<br><em>当作四页插图。</em></h2>
+            </div>
+            <p>不在画上压标题，也不把人物做成数据条。<br>先看画，再点开看整张。</p>
+          </header>
+          <div class="art-grid" id="artGrid">
+            <button class="art-card" type="button" data-art="0" aria-haspopup="dialog" aria-label="全幅查看：决战前夜，原创 AI 绘图">
+              <figure><img src="assets/img/gen/keyvisual.webp" width="1536" height="1152" loading="lazy" decoding="async" alt="银发军官回眸站在燃烧的哥特式都城前，天空有飞艇、青色魔法与金色光环"></figure>
+              <span class="art-caption"><span class="art-index">01 <i>— 04</i></span><span class="art-text"><strong>决战前夜</strong><em>THE EVE OF BATTLE</em><small>燃烧的都城，回眸的军官，一场还没落下的远征。</small></span><span class="art-open" aria-hidden="true">↗</span></span>
+            </button>
+            <button class="art-card" type="button" data-art="1" aria-haspopup="dialog" aria-label="全幅查看：狂犬检录，原创 AI 绘图">
+              <figure><img src="assets/img/gen/mad-dog-boot.webp" width="1536" height="1152" loading="lazy" decoding="async" alt="银发军官露出失控的狂笑，身后是红色天空、破碎的哥特教堂与青蓝电弧"></figure>
+              <span class="art-caption"><span class="art-index">02 <i>— 04</i></span><span class="art-text"><strong>狂犬检录</strong><em>MAD DOG PROTOCOL</em><small>失控的笑与青蓝电弧，一张把情绪推到边缘的战斗速写。</small></span><span class="art-open" aria-hidden="true">↗</span></span>
+            </button>
+            <button class="art-card" type="button" data-art="2" aria-haspopup="dialog" aria-label="全幅查看：王都上空，原创 AI 绘图">
+              <figure><img src="assets/img/gen/imperial-capital.webp" width="1536" height="1152" loading="lazy" decoding="async" alt="黄昏里的哥特式帝国都城，尖塔、飞艇、列车高架桥与天空中的金色光环"></figure>
+              <span class="art-caption"><span class="art-index">03 <i>— 04</i></span><span class="art-text"><strong>王都上空</strong><em>THE IMPERIAL CAPITAL</em><small>尖塔、飞艇与金色光环，为整套界面定下气压和颜色。</small></span><span class="art-open" aria-hidden="true">↗</span></span>
+            </button>
+            <button class="art-card" type="button" data-art="3" aria-haspopup="dialog" aria-label="全幅查看：兵棋推演，原创 AI 绘图">
+              <figure><img src="assets/img/gen/field-desk.webp" width="1536" height="1152" loading="lazy" decoding="async" alt="烛火下的作战书桌，摆着星盘、计算球、军帽、勋章、旧地图与钢笔"></figure>
+              <span class="art-caption"><span class="art-index">04 <i>— 04</i></span><span class="art-text"><strong>兵棋推演</strong><em>KRIEGSSPIEL</em><small>星盘、烛火、计算球和一张旧地图：每个坐标都对应着时间。</small></span><span class="art-open" aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+          <p class="art-note"><span>FIELD NOTES / 四张图均为本站专门创作的原创 AI 同人视觉，非官方素材。点击画幅看全尺寸。</span><a href="#atlas">接着看项目图谱 <b>↓</b></a></p>
+        </div>
+      </section>
+
+      <!-- 02 / ATLAS -->
+      <section class="atlas" id="atlas" data-section="atlas" aria-labelledby="atlasTitle">
+        <div class="atlas-bg" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="container">
           <header class="sec-head light">
-            <div class="sec-top" data-reveal><span class="sec-code"><b>02</b> NEURAL LINK // 技术图谱</span><span class="sec-meta">20 COORDINATES / ONE LIVING NETWORK</span></div>
-            <div class="sec-title-row">
-              <h2 class="sec-title cn" data-reveal style="--d:.05s">二十个坐标，<br>接入同一张<span class="mark cyan">神经网络</span>。</h2>
-              <div class="sec-side" data-reveal style="--d:.1s"><b>// ALL PROJECTS, ORBITAL VIEW</b><p>七件主打作品与十三份补充档案，<br>在这张轨道星图里连成一张网。</p></div>
+            <div>
+              <p class="eyebrow light"><span>02</span> PROJECT ATLAS <i>/</i> 项目图谱</p>
+          <h2 id="atlasTitle">二十个坐标，<br class="m-br"><em>一张活地图。</em></h2>
             </div>
+            <p class="sec-side light">项目之间并不孤立：它们共用手法、彼此借工具。<br>悬停查看关系，点击任意节点打开档案。</p>
           </header>
-
-          <div class="neural-shell">
-            <div class="neural-stage" data-reveal>
-              <canvas id="neuralCanvas" tabindex="0" aria-label="二十个作品节点组成的交互轨道图，可用指针点击、方向键切换"></canvas>
-              <div class="neural-hudtop"><span><i></i> LIVE TOPOLOGY</span><span id="neuralHover">HOVER A NODE</span><span>ORBITAL VIEW // 20 NODES</span></div>
-              <div class="neural-hudbottom"><span><i class="dot-gold"></i> 精选作品 7</span><span><i class="dot-cyan"></i> 补充档案 13</span><span>CLICK A NODE TO LINK</span></div>
+          <div class="atlas-bar">
+            <div class="atlas-filter" id="atlasFilter" role="group" aria-label="筛选图谱节点"></div>
+            <span class="atlas-hint"><i class="dot lime"></i>精选 7 <i class="dot cyan"></i>其他 13 <span>点击节点或使用方向键</span></span>
+          </div>
+          <div class="atlas-board">
+            <div class="atlas-canvas-wrap">
+              <canvas id="atlasCanvas" tabindex="0" aria-label="二十个作品节点构成的交互星图。点击节点或使用左右方向键切换。"></canvas>
+              <div class="atlas-tag" id="atlasHover" aria-hidden="true"></div>
+              <div class="atlas-corner a">LIVE · PROJECT CONSTELLATION</div>
+              <div class="atlas-corner b">20 NODES / 5 DOMAINS</div>
             </div>
-            <aside class="neural-panel" data-reveal style="--d:.1s" aria-live="polite">
-              <span class="np-ghost" id="npGhost" aria-hidden="true">W01</span>
-              <div class="np-top"><span>LINKED RECORD</span><b id="npNo">W.01</b></div>
-              <p class="np-kicker" id="npKicker">ALGORITHM / DEVTOOL</p>
-              <h3 id="npTitle">automoth</h3>
-              <h4 class="cn" id="npCn">正则夜航工作台</h4>
-              <p class="np-lead" id="npLead">把一条正则，养成一台会走的机器。</p>
-              <p class="np-desc" id="npDesc"></p>
-              <div class="np-tags" id="npTags"></div>
-              <div class="np-meta"><div><span>LANG</span><b id="npLang">Python</b></div><div><span>TYPE</span><b id="npType">FEATURED BUILD</b></div><div><span>INDEX</span><b id="npIndex">01 / 20</b></div></div>
-              <div class="np-actions"><button class="btn btn-cyan" id="npOpen" type="button"><span>打开完整档案</span><b>↗</b></button><a class="btn btn-line" id="npRepo" href="#" target="_blank" rel="noopener"><span>源码仓库</span><b>↗</b></a></div>
-              <div class="np-ctrl"><button id="npPrev" type="button" aria-label="上一个节点">← PREV</button><span id="npPos">01 / 20</span><button id="npNext" type="button" aria-label="下一个节点">NEXT →</button></div>
+            <aside class="atlas-panel" aria-live="polite">
+              <div class="ap-top"><span id="atlasNo">W.01</span><em id="atlasKind">精选作品</em></div>
+              <h3 id="atlasTitle2">automoth</h3>
+              <p class="ap-cn" id="atlasCn">正则夜航工作台</p>
+              <p class="ap-desc" id="atlasBrief"></p>
+              <div class="ap-tags" id="atlasTags"></div>
+              <div class="ap-related">
+                <span class="ap-rel-label">SHARES A THREAD // 关联坐标</span>
+                <div class="ap-rel-list" id="atlasRelated"></div>
+              </div>
+              <div class="ap-actions"><button class="pill-btn is-cyan" id="atlasOpen" type="button">打开档案 ↗</button><a class="text-link light" id="atlasRepo" href="#" target="_blank" rel="noopener">查看源码 ↗</a></div>
+              <div class="ap-nav"><button id="atlasPrev" type="button" aria-label="上一个项目">←</button><span id="atlasPos">01 / 20</span><button id="atlasNext" type="button" aria-label="下一个项目">→</button></div>
             </aside>
           </div>
         </div>
       </section>
 
-      <!-- ══════════ FIELD NOTES / 战时手记 · 原创生成静物插画 ══════════ -->
-      <section class="interlude" id="notes" aria-label="战时手记与原创静物插画">
-        <img class="inter-bg" src="assets/img/gen/field-desk.webp" width="1536" height="1152" alt="" fetchpriority="low">
-        <span class="inter-shade" aria-hidden="true"></span>
-        <span class="inter-rail" aria-hidden="true">OBSERVATION // ORIENTATION // DECISION // ACTION</span>
-        <div class="container inter-inner">
-          <div class="inter-copy" data-reveal>
-            <span class="inter-kicker"><i></i> FIELD NOTES // 战时手记 · NO. 03</span>
-            <p class="inter-script" aria-hidden="true">Kriegsspiel</p>
-            <h2 class="inter-quote">“地图上的每一个坐标，<br>都要对得起<span>真实的时间</span>。”</h2>
-            <p class="inter-sub">星盘、烛火、冷掉的咖啡，还有一张被红笔改过无数遍的作战图。屏幕背后也是一场推演：把模糊的念头拆成坐标，把坐标连成路线，再把路线做成真正可以运行的东西。</p>
-            <a class="btn btn-line inter-link" href="#neural"><span>回到技术星图</span><b>↗</b></a>
-          </div>
-          <div class="inter-seal" aria-hidden="true">
-            <span class="seal-cross">+</span>
-            <b>KRIEG</b><i>SPIEL</i>
-            <small>ANALYSE · ORIENTIERUNG<br>ENTSCHEIDUNG · HANDLUNG</small>
-            <em>203 // 2026</em>
-          </div>
-        </div>
-        <div class="inter-figcap"><span>FIG. 04 — FIELD DESK / ORIGINAL AI ILLUSTRATION</span><span>WARM CANDLE / COLD ORB / ONE HONEST MAP</span></div>
-      </section>
-
-      <!-- ══════════ 04 / MODULES ══════════ -->
-      <section class="modules" id="modules" data-section="modules" aria-label="能力模块">
-        <div class="mod-bg" aria-hidden="true"><span class="mod-watermark">CAPABILITY</span><span class="mod-grid"></span><span class="mod-stripe"></span></div>
+      <!-- 03 / CAPABILITIES -->
+      <section class="cap" id="capabilities" data-section="capabilities" aria-labelledby="capTitle">
         <div class="container">
-          <header class="sec-head dark">
-            <div class="sec-top" data-reveal><span class="sec-code"><b>03</b> CAPABILITY MATRIX // 能力模块</span><span class="sec-meta">FIVE MODULES / NINETEEN BUILDS</span></div>
-            <div class="sec-title-row">
-              <h2 class="sec-title cn" data-reveal style="--d:.05s">把问题拆开，<br>把体验<span class="mark">做完整</span>。</h2>
-              <div class="sec-side" data-reveal style="--d:.1s"><b>// FIVE FRONTS, ONE WORKBENCH</b><p>我不把作品锁进单一标签。<br>五种能力互相借工具，也借眼光。</p></div>
+          <header class="sec-head">
+            <div>
+              <p class="eyebrow dark"><span>03</span> CAPABILITIES <i>/</i> 能力拼图</p>
+          <h2 id="capTitle">五块积木，<br class="m-br"><em>搭出完整作品。</em></h2>
             </div>
+            <p class="sec-side">不写虚构的熟练度百分比，只列出真实做过的事。<br>点击任意项目，直接查阅它的档案。</p>
           </header>
-          <div class="mod-gridwrap">
-            <div class="mod-intro" data-reveal>
-              <p>把做过的事情归成五个模块。写算法时惦记界面，搭系统时也想着人怎么用；它们不是彼此隔开的抽屉，而是同一张工作台。</p>
-              <p>每个模块里都列出真实公开的项目。没有虚构的熟练度百分比，只有已经交出去的代码与作品。</p>
-              <div class="mod-total"><b>19</b><div><span>件作品，分布在五个模块里。</span><small>另有一个 2024 年的起点，收在补充档案。</small></div></div>
-              <blockquote>“工具是兵器，审美是阵地。”</blockquote>
-            </div>
-            <div class="mod-list" id="modList" data-reveal style="--d:.1s"></div>
+          <div class="cap-bento" id="capBento"></div>
+          <div class="cap-foot">
+            <div class="cap-total"><b>19</b><span>件公开作品<br>分布在五个方向</span></div>
+            <p>“工具是工具，审美是审美；把两者放在同一张工作台上，作品才会完整。”</p>
+            <span class="cap-sign">— PASSLIFE02 / WORKING NOTES</span>
           </div>
         </div>
       </section>
 
-      <!-- ══════════ 05 / CONTACT ══════════ -->
-      <section class="contact" id="contact" data-section="contact" aria-label="联络终端">
-        <div class="contact-bg" aria-hidden="true"><span class="contact-watermark">SIGNAL</span><span class="contact-red"></span><span class="contact-grid"></span></div>
+      <!-- 04 / CONTACT -->
+      <section class="contact" id="contact" data-section="contact" aria-labelledby="contactTitle">
+        <div class="contact-orb" aria-hidden="true"></div>
+        <div class="contact-lines" aria-hidden="true"></div>
         <div class="container">
-          <header class="sec-head dark">
-            <div class="sec-top" data-reveal><span class="sec-code"><b>04</b> SIGNAL OUT // 联络终端</span><span class="sec-meta">SAY HELLO / OR JUST SAY HI</span></div>
-            <div class="sec-title-row">
-              <h2 class="sec-title cn" data-reveal style="--d:.05s">有想法，<br>就把它<span class="mark">投递出去</span>。</h2>
-              <div class="sec-side" data-reveal style="--d:.1s"><b>// OPEN CHANNEL</b><p>这个网站没有后台、没有追踪器。<br>最好的联络方式，仍然是 GitHub。</p></div>
+          <header class="sec-head light">
+            <div>
+              <p class="eyebrow light"><span>04</span> CONTACT <i>/</i> 联系</p>
+              <h2 id="contactTitle">有想法？<em>来聊聊。</em></h2>
             </div>
+            <p class="sec-side light">不绕弯子，也不设门槛。<br>想聊项目、交换想法，或者只是打个招呼，都可以。</p>
           </header>
-
-          <div class="contact-gridwrap">
-            <div class="contact-main" data-reveal>
-              <span class="cm-label">DIRECT CHANNEL // GITHUB</span>
-              <a class="cm-big" href="https://github.com/passlife02" target="_blank" rel="noopener"><span>@passlife02</span><b>↗</b></a>
+          <div class="contact-grid">
+        <div class="contact-lead">
+              <span class="cl-label">FIND ME ON GITHUB</span>
+              <a class="cl-handle" href="https://github.com/passlife02" target="_blank" rel="noopener">@passlife02 <i>↗</i></a>
               <p>代码、提交记录，以及正在长出来的新东西。</p>
-              <div class="cm-copyrow"><code>passlife02</code><button class="btn btn-gold" id="copyBtn" type="button"><span>复制代号</span><b>⧉</b></button></div>
-              <div class="cm-deco" aria-hidden="true"><i></i><i></i><i></i><span>TACTICAL CHANNEL // 20 PUBLIC REPOS</span></div>
+              <button class="copy-btn" type="button" data-copy="passlife02"><span>复制代号</span><b>passlife02</b><i>⧉</i></button>
+              <div class="cl-mark" aria-hidden="true">@</div>
             </div>
-            <div class="channel-panel" data-reveal style="--d:.1s">
-              <div class="channel-head"><span>CHANNEL MATRIX // 频道矩阵</span><b id="channelCount">06 / 06 LINKED</b></div>
-              <div class="channel-grid" id="channelGrid"></div>
-        <p class="channel-note"><b>NOTE</b> 微信扫码添加（ID：YF13282189190）；QQ：3621375063；抖音号：37465852161（经抖音用户搜索入口进入）；哔哩哔哩 UID 411035677（昵称 89577142191_bili）。频道配置位于 <code>assets/js/content.js</code> 的 <code>channels</code> 字段。</p>
-            </div>
+            <div class="channel-tiles" id="channelTiles" aria-label="社交与联络频道"></div>
           </div>
-
-          <div class="contact-end" data-reveal><span>THANKS FOR SCROLLING</span><span>NO TRACKERS // NO FRAMEWORKS // NO BORROWED CODE</span><span>P.L // 02 — 2026</span></div>
+          <p class="contact-note">6 个频道全部在线 · 微信可扫码添加 · 其他频道点击直达 <span>无需登录本站</span></p>
         </div>
       </section>
     </main>
 
-    <!-- ══════════ FOOTER ══════════ -->
-    <footer class="site-foot">
+    <footer class="site-footer">
       <div class="container foot-grid">
-        <div class="foot-brand">
-          <span class="foot-logo">PASS LIFE <i>//</i> 02</span>
-          <p>把想法，做成能跑的东西。<br>独立开发者 · 创意工程师</p>
-        </div>
-        <div class="foot-nav"><a href="#home">00 中枢</a><a href="#records">01 记录</a><a href="#neural">02 智网</a><a href="#modules">03 模块</a><a href="#contact">04 联络</a><a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB ↗</a></div>
-        <div class="foot-credit">
-          <p><b>FAN-MADE // 原创同人视觉实验</b><br>设计语法受《明日方舟》及同人实验网站启发；谭雅·德古雷查夫原型来自《幼女战记》© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会。主视觉、场景与道具均为原创 AI 生成同人视觉，未复用官方立绘。背景音乐《Juggernaut》by Scott Buckley，依 CC-BY 4.0 授权使用（www.scottbuckley.com.au）。与版权方无关联，仅作个人非商业展示。</p>
-        </div>
+        <div><a class="brand foot-brand" href="#home"><span class="brand-mark">PL</span><span class="brand-word">PASS LIFE <i>//</i> <b>02</b></span></a><p>把想法，做成能运行的东西。<br>独立开发者 · 创意工程师</p></div>
+        <nav class="foot-nav" aria-label="页脚导航"><a href="#work">作品</a><a href="#atlas">图谱</a><a href="#capabilities">能力</a><a href="#contact">联系</a><a href="https://github.com/passlife02" target="_blank" rel="noopener">GitHub ↗</a></nav>
+        <div class="foot-note"><p>无框架 · 无追踪 · 无外部请求。所有界面与图形自绘，设计语言受战术终端与工业版式启发；与任何游戏公司无关联。</p><small>Music: “Juggernaut” by Scott Buckley — CC BY 4.0 · scottbuckley.com.au</small></div>
       </div>
-      <div class="container foot-bottom"><span>© 2026 PASSLIFE02. ALL BUILDS BELONG TO THEIR MAKER.</span><span><i class="led"></i> STATUS: ALWAYS BUILDING</span><a href="#home">BACK TO TOP ↑</a></div>
+      <div class="container foot-bottom"><span>© 2026 PASSLIFE02</span><span>BUILT WITH HTML / CSS / JS</span><a href="#home">回到顶部 ↑</a></div>
     </footer>
   </div>
 
-  <!-- ══════════ FOLIO MODAL ══════════ -->
-  <div class="folio" id="folio" aria-hidden="true">
-    <div class="folio-back" id="folioBack"></div>
-    <div class="folio-dialog" id="folioDialog" role="dialog" aria-modal="true" aria-labelledby="folioTitle" tabindex="-1">
-      <button class="folio-close" id="folioClose" type="button" aria-label="关闭档案"><span>ESC</span><b>×</b></button>
-      <div class="folio-content" id="folioContent"></div>
-    </div>
-  </div>
+  <nav class="dock" id="dock" aria-label="页面导航">
+    <a href="#home" class="is-active" data-nav="home"><i>00</i><span>首页</span></a>
+    <a href="#work" data-nav="work"><i>01</i><span>作品</span></a>
+    <a href="#atlas" data-nav="atlas"><i>02</i><span>图谱</span></a>
+    <a href="#capabilities" data-nav="capabilities"><i>03</i><span>能力</span></a>
+    <a href="#contact" data-nav="contact"><i>04</i><span>联系</span></a>
+  </nav>
 
-  <!-- ───────────── EXTERNAL LINK GATE / DEPLOYMENT VEIL ───────────── -->
-  <div class="linkveil" id="linkVeil" aria-hidden="true" role="dialog" aria-modal="true" aria-label="外部链接离场转场">
-    <img class="lv-bg" src="assets/img/gen/imperial-capital.webp" width="1536" height="1152" alt="" aria-hidden="true">
-    <span class="lv-shade" aria-hidden="true"></span>
-    <div class="lv-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="lv-top"><span><i class="led"></i> PRTS // EXTERNAL LINK GATE</span><span>ACCESS CODE <b id="lvCode">LINK-01</b></span></div>
-    <div class="lv-mid">
-      <div class="lv-index" aria-hidden="true"><span>DEPLOY</span><b id="lvNo">01</b></div>
-      <div class="lv-copy">
-        <div class="lv-kicker">LEAVING THE TERMINAL // <span>外链离场</span></div>
-        <div class="lv-title" id="lvTitle">DEPLOYING LINK</div>
-        <div class="lv-dest"><span>DESTINATION</span><b id="lvDest">GITHUB</b></div>
-      </div>
-      <div class="lv-readout"><div><b id="lvPct">00</b><span>%</span></div><small>ROUTE VERIFIED</small></div>
+  <dialog class="folio" id="folio" aria-labelledby="folioTitle">
+    <div class="folio-art" id="folioArt"></div>
+    <div class="folio-copy">
+      <button class="folio-close" id="folioClose" type="button" aria-label="关闭档案">关闭 <b>ESC</b></button>
+      <p class="folio-kicker" id="folioKicker"></p>
+      <h2 id="folioTitle"></h2>
+      <p class="folio-cn" id="folioCn"></p>
+      <p class="folio-brief" id="folioBrief"></p>
+      <div class="folio-notes" id="folioNotes"></div>
+      <div class="folio-tags" id="folioTags"></div>
+      <div class="folio-actions" id="folioActions"></div>
+      <p class="folio-foot" id="folioFoot"></p>
     </div>
-    <div class="lv-rule"><i id="lvBar"></i></div>
-    <div class="lv-foot">
-      <span id="lvLog">HANDSHAKE / OPENING SECURE CHANNEL</span>
-      <span class="lv-host">PRTS-LINK // <b id="lvHost">github.com</b></span>
-      <button id="lvCancel" type="button">取消 CANCEL <b>×</b></button>
-    </div>
-  </div>
-  <button class="bgm-dock" id="bgmDock" type="button" aria-pressed="false" aria-label="播放或暂停背景音乐 Juggernaut — Scott Buckley">
-    <span class="bgm-disc" aria-hidden="true"><i></i></span>
-<span class="bgm-copy"><b>JUGGERNAUT // SCOTT BUCKLEY</b><small id="bgmMeta">CC-BY 4.0 · 03:42 · WAR DRUMS · CLICK TO PLAY</small></span>
-  </button>
-  <audio id="requiemAudio" preload="auto" loop>
+      </dialog>
+
+      <!-- ART VIEWER -->
+      <dialog class="art-dialog" id="artDialog" aria-labelledby="artDialogTitle">
+        <div class="ad-bar"><span>FIELD ARCHIVE <i>/</i> 原创美术 <b>P.L—02</b></span><button type="button" id="artClose" class="ad-close">关闭 <kbd>ESC</kbd> ✕</button></div>
+        <div class="ad-stage"><img id="artImage" src="assets/img/gen/keyvisual.webp" alt="" decoding="async"></div>
+        <div class="ad-foot">
+          <button type="button" class="ad-nav" id="artPrev" aria-label="上一张画">←</button>
+          <div class="ad-caption"><p><span id="artCount">01 / 04</span><em id="artDialogEn">THE EVE OF BATTLE</em></p><h3 id="artDialogTitle">决战前夜</h3><p id="artDialogDesc">燃烧的都城，回眸的军官，一场还没落下的远征。</p></div>
+          <button type="button" class="ad-nav" id="artNext" aria-label="下一张画">→</button>
+        </div>
+      </dialog>
+
+      <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
+    <button class="qr-close" id="qrClose" type="button" aria-label="关闭二维码">×</button>
+    <p class="eyebrow dark"><span>WX</span> WECHAT</p>
+    <h2 id="qrTitle">微信扫码添加</h2>
+    <img src="assets/img/wechat-qr.png" width="700" height="698" alt="微信二维码，扫码添加 passlife02">
+    <p class="qr-id">微信号 <b>YF13282189190</b></p>
+    <p class="qr-tip">在微信中扫一扫，或长按识别二维码。</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="bgm" loop preload="metadata" aria-label="背景音乐：Juggernaut by Scott Buckley">
     <source src="assets/audio/juggernaut-scott-buckley.ogg" type="audio/ogg">
     <source src="assets/audio/juggernaut-scott-buckley.mp3" type="audio/mpeg">
   </audio>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <noscript><div class="noscript">这个作品档案使用 JavaScript 绘制交互图谱与项目列表，请启用后浏览；也可以直接访问 <a href="https://github.com/passlife02">GitHub</a> 查看全部仓库。</div></noscript>
   <script src="assets/js/content.js" defer></script>
   <script src="assets/js/art.js" defer></script>
-  <script src="assets/js/ark.js" defer></script>
-  <script src="assets/js/requiem.js" defer></script>
-  <script src="assets/js/stage.js" defer></script>
-  <script src="assets/js/frame.js" defer></script>
+  <script src="assets/js/lab.js" defer></script>
 </body>
 </html>
