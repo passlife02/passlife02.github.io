@@ -5,3 +5,5 @@ Thumbs.db
 *.tmp
 .cache/
 _site/
+__pycache__/
+*.pyc

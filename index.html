@@ -4,18 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060709">
-  <title>PASSLIFE // 02 — TANYA · 特别干员终端</title>
-  <meta name="description" content="PASSLIFE // 02 是独立开发者 passlife02 的个人作战终端：七件主打作品、二十处技术坐标，以及特别干员谭雅·德古雷查夫。非官方、纯前端、零框架。">
-  <meta property="og:title" content="PASSLIFE // 02 — TANYA · 特别干员终端">
-  <meta property="og:description" content="七件主打作品、二十处技术坐标。把想法，锻造成能运行的兵器。">
+  <title>PASSLIFE // 02 — FEUERWERK · 原创干员终端</title>
+  <meta name="description" content="PASSLIFE // 02 是独立开发者 passlife02 的原创干员终端：七件主打作品、二十处技术坐标、原创 AI 同人视觉与原创合成配乐。非官方、纯前端、零框架。">
+  <meta property="og:title" content="PASSLIFE // 02 — FEUERWERK · 原创干员终端">
+  <meta property="og:description" content="七件主打作品、二十处技术坐标、原创 AI 同人视觉与原创合成配乐。把想法，锻造成能运行的兵器。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://passlife02.github.io/">
   <meta property="og:image" content="https://passlife02.github.io/assets/img/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/img/tanya-main.webp">
+  <link rel="preload" as="image" href="assets/img/gen/keyvisual.webp">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/ark.css">
+  <link rel="stylesheet" href="assets/css/requiem.css">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body class="is-booting">
@@ -30,9 +31,7 @@
       <span class="boot-ghost">TANYA</span>
     </div>
     <figure class="boot-art" aria-hidden="true">
-      <img class="boot-img" src="assets/img/tanya-main.webp" width="711" height="853" alt="">
-      <img class="boot-img boot-img-r" src="assets/img/tanya-main.webp" alt="" aria-hidden="true">
-      <img class="boot-img boot-img-c" src="assets/img/tanya-main.webp" alt="" aria-hidden="true">
+      <img class="boot-key" src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt="">
       <span class="boot-scan"></span>
       <span class="boot-vignette"></span>
     </figure>
@@ -117,6 +116,8 @@
       <!-- ══════════ 00 / HERO ══════════ -->
       <section class="hero" id="home" data-section="home" aria-label="首页">
         <div class="hero-bg" aria-hidden="true">
+          <img class="hero-bgimg" src="assets/img/gen/imperial-capital.webp" width="1536" height="1152" alt="">
+          <span class="hero-bgshade"></span>
           <span class="hero-grid"></span>
           <span class="hero-glow g1"></span><span class="hero-glow g2"></span>
           <span class="hero-arc"></span>
@@ -138,7 +139,7 @@
               <a class="btn btn-gold" href="#records"><span>进入作战记录</span><b>→</b></a>
               <a class="btn btn-line" href="#operator"><span>查看特别干员</span><b>↘</b></a>
             </div>
-            <div class="hero-meta" data-reveal style="--d:.3s"><span>LOC // ONLINE</span><span>ID // PASSLIFE02</span><span>ROLE // 独立开发者 · 创意工程师</span></div>
+            <div class="hero-meta" data-reveal style="--d:.3s"><span>LOC // ONLINE</span><span>ID // PASSLIFE02</span><span>ROLE // 独立开发者 · 创意工程师</span><span class="hm-bgm"><i></i> BGM // FEUERWERK REQUIEM</span></div>
           </div>
 
           <div class="hero-stage" id="heroStage" data-reveal style="--d:.12s">
@@ -147,17 +148,22 @@
             <span class="stage-ring" aria-hidden="true">PASSLIFE // 02 // OPERATOR LINK // TANYA // 6★ // </span>
             <span class="stage-bigword" aria-hidden="true">TANYA</span>
             <figure class="hero-operator" id="heroOperator">
-              <img class="hero-art" src="assets/img/tanya-main.webp" width="711" height="853" alt="特别干员谭雅·德古雷查夫：戴着帝国军帽、青蓝色双眼、墨绿色军装的官方角色肖像">
+              <img class="hero-art" src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt="原创 AI 生成的特别干员同人主视觉：银金短发、冰蓝双眼、墨绿军装的航空魔导军官，背景是燃火的哥特都市、飞艇与金色魔法光环">
               <span class="hero-scan" aria-hidden="true"></span>
               <span class="hero-artshade" aria-hidden="true"></span>
               <div class="hero-tag tag-tl"><span>GUEST OPERATOR</span><b>00</b></div>
               <div class="hero-tag tag-tr"><b>★★★★★★</b><span>SIX STAR</span></div>
-              <div class="hero-identity"><span>TANYA DEGURECHAFF</span><strong>ターニャ・デグレチャフ</strong></div>
+              <div class="hero-identity"><span>TANYA DEGURECHAFF</span><strong>原创同人主视觉 // ORIGINAL FAN KEY VISUAL</strong></div>
               <div class="hero-stamp" aria-hidden="true"><b>203</b><small>RD</small><span>AERIAL<br>MAGE</span></div>
+            </figure>
+            <figure class="hero-postcard" aria-hidden="true">
+              <span class="hp-tape"></span>
+          <img src="assets/img/gen/field-desk.webp" width="1536" height="1152" alt="">
+              <figcaption><span>FIELD STUDY // 03</span><b>KRIEGSSPIEL</b></figcaption>
             </figure>
             <span class="stage-cross sc-a" aria-hidden="true">+</span><span class="stage-cross sc-b" aria-hidden="true">+</span>
             <div class="hero-callout hc-a"><i></i><span>CLASS // 航空魔导士<small>SKY CASTER</small></span></div>
-            <div class="hero-callout hc-b"><i></i><span>CV // 悠木碧<small>VOICE LINK</small></span></div>
+            <div class="hero-callout hc-b"><i></i><span>ART // 原创生成视觉<small>KEY VISUAL 00 / AI</small></span></div>
             <div class="hero-cursorhint" aria-hidden="true"><i></i> MOVE TO PARALLAX</div>
           </div>
         </div>
@@ -183,7 +189,7 @@
             <div class="sec-top" data-reveal><span class="sec-code"><b>01</b> SPECIAL GUEST // 特别干员</span><span class="sec-meta">FILE 00 / 20 — TANYA DEGURECHAFF</span></div>
             <div class="sec-title-row">
               <h2 class="sec-title cn" data-reveal style="--d:.05s">把战场，<br>算成一道<span class="mark">生存题</span>。</h2>
-              <div class="sec-side" data-reveal style="--d:.1s"><b>// THE DEVIL OF THE RHINE</b><p>终端里接入的第一位特别干员。<br>不是官方联动，只是一次认真的同人致敬。</p></div>
+              <div class="sec-side" data-reveal style="--d:.1s"><b>// THE DEVIL OF THE RHINE</b><p>终端里接入的第一位特别干员。<br>不是官方联动，只是一次原创同人生成视觉的致敬。</p></div>
             </div>
           </header>
 
@@ -193,20 +199,20 @@
                 <div class="op-frametop"><span>IMPERIAL ARMY // 203RD</span><span>ELITE II // 6★</span></div>
                 <div class="op-artwrap">
                   <span class="op-artgrid" aria-hidden="true"></span>
-                  <img class="op-art" src="assets/img/tanya-full.png" width="350" height="650" alt="谭雅·德古雷查夫全身立绘：金发碧眼、墨绿色帝国军装、长靴">
+          <img class="op-art" src="assets/img/gen/operator-full.webp" width="1152" height="1536" alt="原创 AI 生成的干员全身立绘：银金短发、冰蓝双眼、墨绿长军装红边、黑靴，一手托着悬浮的黄铜星轨计算球">
                   <span class="op-artbig" aria-hidden="true">TANYA</span>
                   <span class="op-artsheen" aria-hidden="true"></span>
                 </div>
                 <div class="op-rarity" aria-label="六星"><b>6</b><span>★★★★★★</span><small>TOP OPERATOR</small></div>
-                <div class="op-framebot"><span>ART // OFFICIAL CHARACTER VISUAL</span><span>CV // 悠木碧</span></div>
+                <div class="op-framebot"><span>ART // ORIGINAL AI KEY VISUAL</span><span>ART DIR // FEUERWERK · 2026</span></div>
               </div>
               <div class="op-faces">
                 <div class="op-faces-head"><span>EXPRESSION MATRIX</span><span>表情演算 // 04 FACES</span></div>
                 <div class="op-faces-grid">
-                  <figure><img src="assets/img/tanya-face-calm.png" width="161" height="195" alt="谭雅官方表情：冷静"><figcaption>冷静 <i>CALM</i></figcaption></figure>
-                  <figure><img src="assets/img/tanya-face-side.png" width="177" height="197" alt="谭雅官方表情：侧脸"><figcaption>侧脸 <i>SIDE</i></figcaption></figure>
-                  <figure><img src="assets/img/tanya-face-shock.png" width="161" height="197" alt="谭雅官方表情：惊怒"><figcaption>惊怒 <i>SHOCK</i></figcaption></figure>
-                  <figure><img src="assets/img/tanya-face-grin.png" width="158" height="194" alt="谭雅官方表情：邪笑"><figcaption>邪笑 <i>GRIN</i></figcaption></figure>
+                  <figure><span class="op-face f-calm" role="img" aria-label="原创生成表情：冷静"></span><figcaption>冷静 <i>CALM</i></figcaption></figure>
+                  <figure><span class="op-face f-side" role="img" aria-label="原创生成表情：侧目冷笑"></span><figcaption>侧脸 <i>SMIRK</i></figcaption></figure>
+                  <figure><span class="op-face f-shock" role="img" aria-label="原创生成表情：惊愕"></span><figcaption>惊愕 <i>SHOCK</i></figcaption></figure>
+                  <figure><span class="op-face f-grin" role="img" aria-label="原创生成表情：邪笑"></span><figcaption>邪笑 <i>GRIN</i></figcaption></figure>
                 </div>
               </div>
             </div>
@@ -228,8 +234,8 @@
                 <div class="obar"><span>协同</span><div><i style="--w:66%"></i></div><b>B</b></div>
               </div>
 
-              <div class="op-cta"><a class="btn btn-gold" href="#records"><span>检阅作战记录</span><b>→</b></a><a class="btn btn-line" href="https://youjo-senki.jp/tv/character/" target="_blank" rel="noopener"><span>官方角色页</span><b>↗</b></a></div>
-              <p class="op-credit">谭雅·德古雷查夫角色素材 © カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会。仅作个人非商业同人展示，无官方关联。</p>
+              <div class="op-cta"><a class="btn btn-gold" href="#records"><span>检阅作战记录</span><b>→</b></a><a class="btn btn-line" href="https://youjo-senki.jp/tv/character/" target="_blank" rel="noopener"><span>原型作品官网</span><b>↗</b></a></div>
+              <p class="op-credit">谭雅·德古雷查夫原型来自《幼女战记》© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会。本页人物、表情与场景均为原创 AI 生成同人视觉，仅作非商业展示，不代表官方，也未复用官方立绘。</p>
             </div>
           </div>
 
@@ -314,6 +320,29 @@
         </div>
       </section>
 
+      <!-- ══════════ FIELD NOTES / 战时手记 · 原创生成静物插画 ══════════ -->
+      <section class="interlude" id="notes" aria-label="战时手记与原创静物插画">
+        <img class="inter-bg" src="assets/img/gen/field-desk.webp" width="1536" height="1152" alt="" fetchpriority="low">
+        <span class="inter-shade" aria-hidden="true"></span>
+        <span class="inter-rail" aria-hidden="true">OBSERVATION // ORIENTATION // DECISION // ACTION</span>
+        <div class="container inter-inner">
+          <div class="inter-copy" data-reveal>
+            <span class="inter-kicker"><i></i> FIELD NOTES // 战时手记 · NO. 03</span>
+            <p class="inter-script" aria-hidden="true">Kriegsspiel</p>
+            <h2 class="inter-quote">“地图上的每一个坐标，<br>都要对得起<span>真实的时间</span>。”</h2>
+            <p class="inter-sub">星盘、烛火、冷掉的咖啡，还有一张被红笔改过无数遍的作战图。屏幕背后也是一场推演：把模糊的念头拆成坐标，把坐标连成路线，再把路线做成真正可以运行的东西。</p>
+            <a class="btn btn-line inter-link" href="#neural"><span>回到技术星图</span><b>↗</b></a>
+          </div>
+          <div class="inter-seal" aria-hidden="true">
+            <span class="seal-cross">+</span>
+            <b>KRIEG</b><i>SPIEL</i>
+            <small>ANALYSE · ORIENTIERUNG<br>ENTSCHEIDUNG · HANDLUNG</small>
+            <em>203 // 2026</em>
+          </div>
+        </div>
+        <div class="inter-figcap"><span>FIG. 04 — FIELD DESK / ORIGINAL AI ILLUSTRATION</span><span>WARM CANDLE / COLD ORB / ONE HONEST MAP</span></div>
+      </section>
+
       <!-- ══════════ 04 / MODULES ══════════ -->
       <section class="modules" id="modules" data-section="modules" aria-label="能力模块">
         <div class="mod-bg" aria-hidden="true"><span class="mod-watermark">CAPABILITY</span><span class="mod-grid"></span><span class="mod-stripe"></span></div>
@@ -378,7 +407,7 @@
         </div>
         <div class="foot-nav"><a href="#home">00 中枢</a><a href="#operator">01 干员</a><a href="#records">02 记录</a><a href="#neural">03 智网</a><a href="#modules">04 模块</a><a href="#contact">05 联络</a><a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB ↗</a></div>
         <div class="foot-credit">
-          <p><b>FAN-MADE // 非官方个人作品</b><br>视觉语法受《明日方舟》及同人实验网站启发；谭雅·德古雷查夫角色视觉素材 © カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会，仅作个人非商业同人展示。未使用任何游戏官方标识、角色立绘或音频素材。其余界面、图形与代码均为原创。</p>
+          <p><b>FAN-MADE // 原创同人视觉实验</b><br>设计语法受《明日方舟》及同人实验网站启发；谭雅·德古雷查夫原型来自《幼女战记》© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会。本页主视觉、全身立绘、表情与场景均为原创 AI 生成同人视觉，未复用官方立绘；背景音乐为本站原创合成，未使用动画或游戏音频。与版权方无关联，仅作个人非商业展示。</p>
         </div>
       </div>
       <div class="container foot-bottom"><span>© 2026 PASSLIFE02. ALL BUILDS BELONG TO THEIR MAKER.</span><span><i class="led"></i> STATUS: ALWAYS BUILDING</span><a href="#home">BACK TO TOP ↑</a></div>
@@ -396,6 +425,8 @@
 
   <!-- ───────────── EXTERNAL LINK GATE / DEPLOYMENT VEIL ───────────── -->
   <div class="linkveil" id="linkVeil" aria-hidden="true" role="dialog" aria-modal="true" aria-label="外部链接离场转场">
+    <img class="lv-bg" src="assets/img/gen/imperial-capital.webp" width="1536" height="1152" alt="" aria-hidden="true">
+    <span class="lv-shade" aria-hidden="true"></span>
     <div class="lv-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="lv-top"><span><i class="led"></i> PRTS // EXTERNAL LINK GATE</span><span>ACCESS CODE <b id="lvCode">LINK-01</b></span></div>
     <div class="lv-mid">
@@ -414,11 +445,20 @@
       <button id="lvCancel" type="button">取消 CANCEL <b>×</b></button>
     </div>
   </div>
+  <button class="bgm-dock" id="bgmDock" type="button" aria-pressed="false" aria-label="播放或暂停原创背景音乐 FEUERWERK REQUIEM">
+    <span class="bgm-disc" aria-hidden="true"><i></i></span>
+    <span class="bgm-copy"><b>FEUERWERK // REQUIEM FOR THE RHINE</b><small id="bgmMeta">ORIGINAL BGM · 01:20 LOOP · CLICK TO ARM</small></span>
+  </button>
+  <audio id="requiemAudio" preload="auto" loop>
+    <source src="assets/audio/feuerwerk-requiem.ogg" type="audio/ogg">
+    <source src="assets/audio/feuerwerk-requiem.mp3" type="audio/mpeg">
+  </audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <canvas class="sparkcanvas" id="sparkCanvas" aria-hidden="true"></canvas>
 
   <script src="assets/js/content.js" defer></script>
   <script src="assets/js/art.js" defer></script>
   <script src="assets/js/ark.js" defer></script>
+  <script src="assets/js/requiem.js" defer></script>
 </body>
 </html>

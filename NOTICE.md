@@ -1,95 +1,99 @@
-# NOTICE — third-party assets, inspiration & fan-project boundary
+# NOTICE — credits, sources & fan-project boundary
 
-`PASSLIFE // 02 — TANYA · 特别干员终端` is an independent, **non-commercial fan-made personal portfolio** for GitHub user **@passlife02**. It is not affiliated with, sponsored by, endorsed by, or officially connected to:
+`PASSLIFE // 02 — TANYA · 特别干员终端` is an independent, **non-commercial, unofficial fan-made personal portfolio** for GitHub user **@passlife02**. It is not affiliated with, sponsored, endorsed by, or officially connected to:
 
-- Shanghai Hypergryph Network Technology Co., Ltd. (上海鹰角网络科技有限公司), the rights holders of *Arknights / 明日方舟*, *Arknights: Endfield / 明日方舟：终末地* and related properties;
-- the rights holders of *Youjo Senki / 谭雅战记 / The Saga of Tanya the Evil* — **© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会**;
-- any referenced open-source project, website or video creator.
+- Shanghai Hypergryph Network Technology Co., Ltd. (上海鹰角网络科技有限公司), rights holder of *Arknights / 明日方舟*, *Arknights: Endfield / 明日方舟：终末地* and related properties;
+- the rights holders of *Youjo Senki / 幼女戦記 / The Saga of Tanya the Evil* — **© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会**;
+- Kuro Games, HoYoverse, Studio Bhasatan, or any other game / anime company whose public website is cited below as design research;
+- any referenced open-source project, website, video creator or font foundry beyond the explicit font licences listed here.
 
-## Third-party visual assets actually shipped (only one group)
+## Artwork actually shipped in this repository
 
-As of **v5**, the only third-party character artwork shipped in this repository consists of official promotional/character images downloaded on 2026-12-26 from the official TV anime site:
+### 1 · Original AI-generated fan visuals (five files)
 
-| Local file | Source page & URL | Original / treatment | Use in site |
-| --- | --- | --- | --- |
-| `assets/img/tanya-main.webp` | Homepage <https://youjo-senki.jp/tv/> → <https://youjo-senki.jp/tv/images/top3/main.png> | 711×853 `main.png` re-encoded to WebP (same image content) | Full-screen boot gate + hero character card |
-| `assets/img/tanya-full.png` | Character page <https://youjo-senki.jp/tv/character/> → <https://youjo-senki.jp/tv/assets/character/c1l.png> | 350×650 official transparent full-body illustration, unmodified | “特别干员” full-body portrait |
-| `assets/img/tanya-face-calm.png`, `tanya-face-side.png`, `tanya-face-shock.png`, `tanya-face-grin.png` | Same character page → <https://youjo-senki.jp/tv/assets/character/c1r.png> | Cropped from the four expression heads in the official 350×650 transparent sheet; transparent canvas kept | “表情演算 / 04 FACES” matrix |
+As of **v6** (2026-12-26), every character and scene illustration in the site was newly generated with an image-generation model for this portfolio, then converted to WebP and cropped in CSS. **No official *Tanya the Evil* character render or screenshot is included in the v6 tree.** Earlier v5 official files (`tanya-main.webp`, `tanya-full.png`, `tanya-face-*.png`, `tanya-faces.png`, `tanya-main-orig.png`) were removed from the working tree; they remain only in git history.
 
-**Copyright: © カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会.** These images remain the property of their respective rights holders. They are included only for this personal, non-commercial fan exhibition, are **not** covered by the MIT License of this repository, and should not be reused commercially or presented as licensed/official merchandise. No official affiliation, sponsorship or endorsement is claimed.
+| Shipped file | Generated source (outside repo) | Use |
+| --- | --- | --- |
+| `assets/img/gen/keyvisual.webp` (1536×1152) | `dsh-image-gen/image-d63ad6e1.png` (sha256 `d63ad6e1…`) | Boot gate and hero key visual: silver-blond officer in dark emerald uniform and peaked cap, burning gothic war cathedral, airships, cyan magic, golden halo |
+| `assets/img/gen/operator-full.webp` (1152×1536) | `dsh-image-gen/image-0f6cf8a9.png` (sha256 `0f6cf8a9…`) | Full-body operator portrait with hovering brass computation orb |
+| `assets/img/gen/expression-sheet.webp` (1024×1024) | `dsh-image-gen/image-4382bed9.png` (sha256 `4382bed9…`) | 2×2 fan expression sheet: calm / smirk / shock / manic grin (four CSS crops) |
+| `assets/img/gen/imperial-capital.webp` (1536×1152) | `dsh-image-gen/image-209354ae.png` (sha256 `209354ae…`) | Gothic imperial capital backdrop for hero / records / neural / PRTS link gate |
+| `assets/img/gen/field-desk.webp` (1536×1152) | `dsh-image-gen/image-07dd38b8.png` (sha256 `07dd38b8…`) | Hero postcard + `Kriegsspiel` interlude still-life |
 
-No other third-party anime, game, film or website artwork is deliberately shipped. In particular, **no official *Arknights* / *Endfield* characters, logos, UI screenshots, game icons, music, voice lines, models or textures are used**. The *Arknights*-like effect comes from re-authored layout, typography, color roles, original CSS/SVG/Canvas graphics and original code.
+The generation briefs were authored for this site, asking for an **original fan reimagining** rather than a copy of any existing official illustration. The images are presented as *原创 AI 生成同人视觉 / ORIGINAL FAN KEY VISUAL*, never as official game art, official collaboration, merchandise or licensed material. The name **Tanya Degurechaff / 谭雅·德古雷查夫** and *Youjo Senki* remain the property of their rights holders. The fan visuals and original score are distributed as part of this non-commercial project under the repository's MIT licence **only to the extent of the project author's own contribution**; no rights in the underlying character or franchise are granted or claimed.
 
-## Original work (MIT)
+### 2 · Original code-drawn visuals
 
-Unless noted above, the following are original work created for this repository under the MIT License in [LICENSE](LICENSE):
+All remaining visual material was hand-authored for this repository under the MIT License:
 
-- `index.html` — the v5 six-chapter structure (中枢 / 特别干员 / 作战记录 / 技术智网 / 能力模块 / 联络终端), boot gate markup, folio modal markup, mobile menu, and `#linkVeil` PRTS external-link deployment overlay.
-- `assets/css/ark.css` — complete v5 visual system: ink / gold / cyan / bone palette; Barlow Condensed + Saira + JetBrains Mono + Noto Sans SC typography; slanted colour fields, operator dossier, 3D cover-flow deck, canvas neural frame, light paper capability & contact sections, mobile drawer, full-screen folio, link veil, reduced-motion rules.
-- `assets/js/ark.js` — all v5 behaviour: Tanya boot progress, scroll tracker & active nav, mobile menu focus management, 3D records deck (buttons / keyboard / drag / swipe), neural topology canvas & node panel, folio modal, clipboard copy, WebAudio soundscape, spark cursor, external link gate with progress/states/cancel/cleanup.
-- `assets/js/content.js` — the owner's own portfolio dataset (7 featured projects, 13 archive repositories, five capability modules, channel states, profile/statistics), written for this site.
-- `assets/js/art.js` — original vector artworks for the seven featured projects plus the generic `archive` drawing (created for this project; carried forward as original project artwork and re-coloured for v5).
-- `assets/img/avatar.png` — the public GitHub identicon of account `passlife02` (fetched from `https://avatars.githubusercontent.com/u/180282619?v=4`); used for the owner's own identity card only.
-- `assets/img/favicon.svg`, `assets/img/og-cover.png` (crop of this project's `docs/screenshots/hero.png`), `scripts/verify.mjs`, `scripts/subset-fonts.mjs`, `scripts/noto-sans-sc-900.chars.txt`, all documentation and `docs/screenshots/*`.
-- Copy, chapter names, Chinese slogans such as “把想法，锻造成能运行的兵器。” / “我不是在战斗，我是在计算生存的最优解。”, fan dossier framing, “PRTS // EXTERNAL LINK GATE / DEPLOYING LINK” transition and all interface microcopy are original pastiche written for this personal fan project; they are not official game/anime lines.
+- `assets/js/art.js` — seven original vector data-art scenes (automaton graph, prism ring, arena, AdPilot curve, Kotoba lexicon, edge gateway, ADV timeline) and the generic archive drawing, re-coloured for the dark tactical palette.
+- `assets/img/avatar.png` — the public GitHub identicon of account `passlife02` (fetched from `https://avatars.githubusercontent.com/u/180282619?v=4`) used for the owner's own identity card.
+- `assets/img/favicon.svg` — original gold-crest hexagon.
+- `assets/img/og-cover.png`, `assets/img/og-boot.png` — crops of this project's own screenshots.
+- All CSS / SVG / Canvas artwork: cut corners, hazard stripes, calibration crosshairs, scanlines, star-dust cursor, orbit neural canvas, boot scanlines, vinyl dock, sector plates, dust and gradient lighting.
 
-Earlier v1–v4 implementations and assets (original observatory, topographic texture, citadel, `style.css`, `overdrive.css`, `field.css`, `ashfront.css`, `app.js`, `atlas.js`, `ashfront.js`, `warroom.js`, etc.) were made for this repository and have been removed from the current tree; they remain only in git history.
+### 3 · Open-source fonts (SIL OFL 1.1)
 
-## Research & inspiration (no files shipped)
+| Font | Files | Licence |
+| --- | --- | --- |
+| Barlow Condensed | `barlow-condensed-{500,600,700,800}.woff2` | `assets/fonts/OFL-barlow-condensed.txt` |
+| Saira | `saira-var.woff2` (variable `wght 400–800`, `wdth 100–125%`) | `assets/fonts/Saira-OFL.txt` |
+| JetBrains Mono | `jetbrains-mono-{400,500,700}.woff2` | `assets/fonts/OFL.txt` |
+| Noto Sans SC | `noto-sans-sc-900.woff2` (900-weight character subset generated by `scripts/subset-fonts.mjs`) | `assets/fonts/OFL.txt` |
 
-### v5 — Arknights-dominant operator terminal × Tanya the Evil as the guest operator
+The Saira variable file originally came from the public skill repository `hhikr/endfield-ui-skill`; it is used **only as an SIL OFL font**, with its licence kept alongside, not as copied skill code or templates.
 
-The owner explicitly rejected the previous “dark line-art gothic citadel” direction: the goal is not to draw Tanya's architecture with lines, but to use **Arknights-like experimental interface art as the dominant structure**, with **actual Tanya: The Saga of Tanya the Evil imagery as part of the assets**, an immersive loading screen, stronger layout and more tangible 3D/visual impact. v5 follows that direction.
+### 4 · Original soundtrack
 
-Seven Douyin links supplied by the owner during the redesign were investigated. Anonymous fetching hit login / verification shells or returned content unrelated to the saved IDs, so none of those videos could be viewed directly here; the site does not claim to reproduce any specific video or scene. The redesign distilled general mechanisms described for those references and checked them against the live site quality bar:
+`assets/audio/feuerwerk-requiem.mp3` and `assets/audio/feuerwerk-requiem.ogg` — **FEUERWERK REQUIEM**, 80.0-second seamless loop (D minor, 72 BPM, 24 bars). Composed and rendered locally by `scripts/make-bgm.py` (Python + NumPy synthesis, ffmpeg encoding) with pure algorithmic waveforms and circular convolution reverb, with no external recordings, samples, loops, MIDI files or commercial music. The intermediate WAV is written to the system temporary directory and removed after encoding. It is original project music under the repository MIT licence.
 
-- cinematic full-screen gate before entering the actual content;
-- chapter-to-chapter atmosphere shifts instead of one endless card grid;
-- cover-flow / rotating 3D decks for project archives;
-- constellation / orbit / node-link views for a body of work;
-- character-file (operator) presentation with rarity, role, stats and expressive portraits;
-- cursor star-dust, tilt-on-pointer, progress/scanning motifs, tailored mobile chapter menu.
+## Official pages studied as design / character reference (no files shipped)
 
-### Open-source / live references studied across passes
+These pages were opened during the v6 research pass on 2026-12-26. Only observations on composition, typography, motion roles and interaction pacing were used; none of their code, images, models, audio, logos or UI screenshots are included in the site.
 
-Only design principles and a quality bar were taken; no code, models, textures, screenshots or media from these projects were copied:
+- *Arknights* official site — <https://ak.hypergryph.com/>: grayscale preloader with sparse logo, thin horizontal calibration line, monochrome loading counter; full-screen key art with cut-in colour slabs; vertical right-edge platform rail; dynamic scroll transitions.
+- *Arknights: Endfield* official site — <https://endfield.hypergryph.com/>: dense illustrated key visual, vertical icon dock, deep multi-layer UI chrome and chapter navigation.
+- *Genshin Impact* official site — <https://ys.mihoyo.com/>: full-screen narrative scene, cinematic lighting / depth-of-field and a restrained single audio control.
+- *Neverness to Everness / 异环* official site — <https://nte.iwgame.com/>: character close-up video key art, strong magenta / cyan neon accents and multiple download-channel layers.
+- *Wuthering Waves* official site — <https://mc.kurogames.com/>: restrained full-bleed hero and minimal top-level nav used as a contrast case.
+- **ak-ui** design system showcase — <https://ak-ui.yyj.moe/>: Arknights-inspired CSS design tokens, dual-polarity surfaces, industrial corner cuts, loading / 3D depth demos; used as a public quality bar only.
 
-- [Yhmx6/YHMX](https://github.com/Yhmx6/YHMX) — light industrial landscape, bespoke project objects, choreographed chapters (live: <https://yhmx6.github.io/YHMX/>).
-- [Funkierry/the-masses-travels](https://github.com/Funkierry/the-masses-travels) — serif/technical editorial system, interactive narrative and node exploration.
-- [reverieach/rhine-lab-art](https://github.com/reverieach/rhine-lab-art) and [LBEILC/RhineLabUI](https://github.com/LBEILC/RhineLabUI) — permission gate, archive pacing, 3D/glass material and sound design studies.
-- [hhikr/endfield-ui-skill](https://github.com/hhikr/endfield-ui-skill) — industrial terminal typography/tokens research. Its single bundled `Saira-var.woff2` is distributed under SIL OFL 1.1 and is retained here only as a font under `Saira-OFL.txt`; no skill code, templates or non-font assets are included.
-- [YunYouJun/ak-ui](https://github.com/YunYouJun/ak-ui) / [ak-ui design language](https://ak-ui.yyj.moe/guide/design-language) — functional color roles, information hierarchy and restrained motion research.
-- [mooncellwiki/prts-design](https://github.com/mooncellwiki/prts-design) and [FlowerTerminal](https://flowersink.com/blog/blog-detail/82) — earlier background on industrial terminal / personal homepage structures.
-- Public Bilibili demo videos studied in earlier passes (no frames, UI screenshots, audio or code included): [BV1svUAzdEYC](https://www.bilibili.com/video/BV1svUAzdEYC), [BV1jwnM6iEsH](https://www.bilibili.com/video/BV1jwnM6iEsH), [BV1wZpZ6FEnQ](https://www.bilibili.com/video/BV1wZpZ6FEnQ), [BV1jHNGzsEA7](https://www.bilibili.com/video/BV1jHNGzsEA7), [BV1JUJk6uE8G](https://www.bilibili.com/video/BV1JUJk6uE8G), [BV1WFkwBJEhR](https://www.bilibili.com/video/BV1WFkwBJEhR), [BV1YF411F71B](https://www.bilibili.com/video/BV1YF411F71B), [BV1wvPdewEr7](https://www.bilibili.com/video/BV1wvPdewEr7).
+### Character reference pages (external link only)
 
-The boot scan, PRTS-style deployment gate, records deck, neural canvas, operator file layout, paper dossier content and all slogans are original implementations of general ideas; they are not traced from any referenced site.
+- *Youjo Senki* TV anime official site — <https://youjo-senki.jp/tv/> and character page <https://youjo-senki.jp/tv/character/>. In earlier v5 research, official images were inspected; v5 briefly shipped them. **v6 no longer ships them.** The character page is linked from the operator card as the prototype reference, with the copyright line **© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会** visible in the section and footer.
 
-## Names, properties and runtime hygiene
+## GitHub / portfolio design research
 
-- *Arknights*, *明日方舟*, *Arknights: Endfield*, *明日方舟：终末地* and associated logos/characters are trademarks / copyrighted works of their respective rights holders. This site uses none of their official visual assets.
-- *Youjo Senki / 谭雅战记* names, characters and official images belong to their respective rights holders; see the asset table above for the exact three official source images and the required copyright notice **© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会**.
-- Project names, descriptions and source links in `content.js` describe the owner's own public repositories at `github.com/passlife02`; snapshot date **2026-12-26** (20 project repositories, excluding the portfolio repo itself).
-- No analytics, trackers, ads, CDN scripts, remote fonts or remote images are loaded at runtime. All requests are same-origin static files. Ambient sound is synthesised locally by WebAudio; no audio file is shipped. Cursor sparks and scan noise are procedural.
+Earlier passes (v2–v6) studied the following public projects and personal sites as references for structure, craft and interaction ideas. No code, illustrations, screenshots, templates or media were copied from them.
 
-## Contact channels
+- [Yhmx6/YHMX](https://github.com/Yhmx6/YHMX) — <https://yhmx6.github.io/YHMX/>: bright industrial archive, 3D-rendered personal projects, map-like chapter navigation, object-led storytelling.
+- [Funkierry/the-masses-travels](https://github.com/Funkierry/the-masses-travels): editorial serif / technical diagram storytelling, interactive route nodes.
+- [reverieach/rhine-lab-art](https://github.com/reverieach/rhine-lab-art) and [LBEILC/RhineLabUI](https://github.com/LBEILC/RhineLabUI): permission-gate starts, archive pacing, 3D glass / array mechanics, original soundtrack sensitivity.
+- [hhikr/endfield-ui-skill](https://github.com/hhikr/endfield-ui-skill): industrial terminal typography, high-contrast polarity, chamfered corners, procedural terrain; its bundled Saira font is used under SIL OFL (see above).
+- `@YunYouJun/ak-ui` — <https://ak-ui.yyj.moe/> and its open-source Arknights-inspired token / component playground.
+- Also reviewed in earlier rounds: `LBEILC/RhineLabUI`, `ak-ui`, generic Endfield-inspired personal portfolios, and several additional GitHub portfolio repositories. Their implementation was not carried into this repository.
 
-Public searches did not confirm accounts named `passlife02` on WeChat, QQ, Douyin or Bilibili. Those four cards are truthfully rendered as non-clickable diagonally-hatched “待绑定” placeholders — no invented handles, IDs, QR codes or URLs. Only GitHub and this website are `linked`.
+### Video references reviewed in this session
 
-To add a verified account, edit `channels` in `assets/js/content.js`: fill the real `url` and set `state: 'linked'`. The card becomes an external link and automatically passes through the PRTS link gate. No HTML/CSS change is required.
+The owner supplied Douyin short links during earlier rounds; those specific videos could not be opened directly (login / verification wall). In the v5 research pass, public Bilibili reference videos were reviewed for the Arknights-dominant direction: an interactive fan site case study, Arknights / Rhine Lab / Endfield-inspired personal web experiments, an official event UI motion record, a personal-site update montage, the open-source Rhine Lab archive and personal-page reconstruction. They were used to calibrate ambition and interaction roles (cinematic entry, 3D content deck, archive transitions, per-chapter atmosphere). No frame, audio, character art, code or text from those videos is shipped in this repository, and the project does not claim to reproduce any specific video, scene or game UI.
 
-## Fonts
+## v6 research round — sources consulted
 
-All fonts are self-hosted under `assets/fonts/` and loaded only via `fonts.css` (**9 active faces**):
+- Official sites listed above were opened on 2026-12-26 and observed through full-page screenshots; the Arknights official preloader / loader states and the ak-ui loading screen (blue blurred 3D scene, large white wordmark, sliding white progress blob) were especially studied for the new boot gate. **No actual image from those captures is shipped.**
+- The owner's screenshot of a third-party API-key console was used only to confirm that image generation was available; no credential, key, account data or URL from that screenshot is reproduced anywhere in this repository, documentation or site.
 
-| Family | Bundled files / form | Source / copyright | License file |
-| --- | --- | --- | --- |
-| Barlow Condensed | 500 / 600 / 700 / 800 Latin WOFF2 | [Google Fonts / Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) — The Barlow Project Authors | [`assets/fonts/OFL-barlow-condensed.txt`](assets/fonts/OFL-barlow-condensed.txt) |
-| Saira | variable `wght 400–800`, `wdth 100–125%`, `saira-var.woff2` (32.6 KB) | `Saira-var.woff2` bundled in [hhikr/endfield-ui-skill](https://github.com/hhikr/endfield-ui-skill) — Copyright 2020 The Saira Project Authors | [`assets/fonts/Saira-OFL.txt`](assets/fonts/Saira-OFL.txt) |
-| JetBrains Mono | 400 / 500 / 700 Latin WOFF2 | [Google Fonts / JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) — The JetBrains Mono Project Authors | [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt) |
-| Noto Sans SC | 900, site-specific character subset `noto-sans-sc-900.woff2` | [Google Fonts / Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) — official variable font from [google/fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc), instanced at `wght=900` and subset with fontTools | [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt) |
+## Boundaries in plain language
 
-**Subsetting note.** `scripts/subset-fonts.mjs` collects characters from `index.html`, `assets/js/content.js`, `assets/js/art.js` and `assets/js/ark.js`, writes `scripts/noto-sans-sc-900.chars.txt`, downloads the official variable TTF to a temp directory when needed, pins `wght=900` and rebuilds `assets/fonts/noto-sans-sc-900.woff2` with `--flavor=woff2`. Python `fonttools` + `brotli` are build-time tools only, not runtime dependencies. Chinese body text falls back to the system CJK sans stack; display headings use the embedded 900 subset.
+- **No official *Arknights* / *Endfield* asset is shipped**: no operators, logos, UI captures, icons, images, music, voice lines, models or textures.
+- **No official *Youjo Senki* render is shipped in v6**: no official character art, screenshots, voice lines, anime footage, music or official logo files. Character name and archetype appear as an explicitly labelled non-commercial fan tribute; all character visuals are original AI-generated fan art.
+- **No third-party code / templates / illustrations** are shipped, except the SIL OFL font files listed above.
+- **Social channels**: GitHub and this website are the only verified official channels. WeChat / QQ / Douyin / Bilibili remain disabled with the honest label **「待绑定」**; no QR codes, IDs or links were invented.
+- **No tracking, no cookies, no external runtime requests.** Fonts, images, audio and scripts are served same-origin. The only outbound actions are user-clicked links, protected by the PRTS exit gate.
 
-## Content snapshot & contact
+## Licence summary
 
-Portfolio facts were checked against the public GitHub account **passlife02** on **2026-12-26** (20 project repositories excluding this site). To update: edit `assets/js/content.js`; if display copy changes, rebuild the Noto subset; then run `node scripts/verify.mjs` (and `--shots docs/screenshots` before release). The site itself is static and has no backend, cookies, analytics or tracking.
+- Original code, writing, layout, UI and original generated-for-this-project assets, and original music: **MIT License**, see [LICENSE](LICENSE).
+- Fonts: **SIL Open Font License 1.1**, texts kept in `assets/fonts/`.
+- *Arknights*, *Arknights: Endfield*, *Youjo Senki* and all related marks / characters: property of their respective rights holders. This project claims no ownership and grants no rights to those franchises.
+- Please do not reuse the fan-made AI character images commercially or present them as official art or merchandise.

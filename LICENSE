@@ -22,15 +22,18 @@ SOFTWARE.
 
 ---
 
-THIRD-PARTY EXCLUSIONS
+THIRD-PARTY EXCLUSIONS & FAN-PROJECT NOTICE
 
-This MIT License does not apply to the official "Youjo Senki / The Saga of
-Tanya the Evil" character artwork identified in NOTICE.md and shipped as
-assets/img/tanya-main.webp, assets/img/tanya-full.png, and
-assets/img/tanya-face-*.png. Those images remain the property of their
-rights holders: (c) Carlo Zen, KADOKAWA / Youjo Senki Production Committee.
-They are included solely for this personal, non-commercial fan exhibition
-and are not licensed for commercial reuse.
+As of v6, this repository ships no official "Youjo Senki / The Saga of Tanya
+the Evil" character render, nor any official Arknights / Endfield game asset.
+The five files under assets/img/gen/ are original AI-generated fan visuals
+commissioned for this project (provenance in NOTICE.md); the original music
+under assets/audio/ and all code and hand-authored graphics are project work.
+The MIT License above applies to the project author's contribution only. It
+does not grant any rights in the Youjo Senki character, names or franchise,
+which remain the property of their rights holders: (c) Carlo Zen, KADOKAWA /
+Youjo Senki Production Committee. This is an unofficial, non-commercial fan
+exhibition; do not present the fan visuals as official art or merchandise.
 
 The self-hosted fonts in assets/fonts/ are licensed under the SIL Open Font
 License 1.1 (see the license texts in that directory) and are not covered by

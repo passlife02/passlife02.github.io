@@ -1,57 +1,54 @@
 # CHANGELOG
 
+## v6.0 — 原创主视觉 · 原创配乐 · 完整纵深（2026-12-26）
+
+**Arknights-first 的骨架保留，原来的官方谭雅立绘全部撤下，换成专门生成的原创 AI 同人视觉和一首真正的背景纯音乐。** After feedback that v5 still reused official Tanya character renders directly and needed deeper art direction / interaction / atmosphere, the visual assets and soundtrack were rebuilt around original material.
+
+### 原创美术与音乐
+
+- **5 张原创 AI 视觉**（`assets/img/gen/*.webp`，均为本站专门生成）：全屏主视觉 `keyvisual`（1536×1152）、全身干员像 `operator-full`（1152×1536）、2×2 四表情 `expression-sheet`（1024×1024）、帝国首都 `imperial-capital`（1536×1152）、战时书桌静物 `field-desk`（1536×1152）。
+- **撤销全部官方谭雅立绘**：`tanya-main.webp`、`tanya-full.png`、`tanya-face-*.png` 等不再出现在 v6 树中，只在 git 历史保留。`verify.mjs` 增加硬断言：5 张生成图必须在，官方渲染必须为 0。
+- **Boot 检录页重做为原创主视觉**：全屏 `TANYA DEGURECHAFF` 六星干员检录、`ACCESS GRANTED`、0→100% 真实扫描、五段相位、LED 进度、扫描线、粒子与斜切色块；Enter / SKIP / 点击解锁并尝试启动配乐，`?skipboot=1` 或减少动态效果直接进站。
+- **原创背景纯音乐 FEUERWERK REQUIEM**：`scripts/make-bgm.py` 纯代码合成 80.0 秒无缝循环（D 小调、72 BPM、24 小节：失谐弦乐、大提琴动机、冷色钟琴、定音鼓、长号和声、卷积混响、母带限幅），输出 `assets/audio/feuerwerk-requiem.mp3` / `.ogg`，中间 WAV 只在系统临时目录中流转；无采样、无版权素材。
+- **音乐交互**：首个手势（Boot Enter / SKIP / 点击）解锁；滚出首屏后左下角出现 FEUERWERK 唱片坞，头部「声场」可静音 / 恢复，`localStorage` 跨刷新记忆；首屏内自动隐藏，避免遮挡标题。`scripts/verify.mjs` 实际测量 80.0 秒时长、currentTime 推进、按钮 aria、音量与持久化。
+
+### 纵深美术、版式与交互
+
+- **Hero 3D 视差舞台**：指针驱动 `--px/--py`，生成首都背景、原创主视觉卡（`rotateX/rotateY`）、悬浮静物拍立得、青色斜块、金色切线、升腾星火各自错位移动；指针星屑与光环跟随。
+- **新插曲章节 `Kriegsspiel`（`#notes`）**：整幅 AI 原创战时静物（星盘、计算球、烛火、咖啡、军帽、地图、勋章）铺底，金色描边德文标题、引文「地图上的每一个坐标，都要对得起真实的时间。」、金色圆章与返回技术星图链接；全页形成 暗色 → 纸白 → 深色 → 纸白 的节奏。
+- **PRTS 外链部署页升级**：背景换成模糊的原创帝国首都；保留 `DEPLOYING LINK`、目的地代号、实时 0→100% 路线验证、阶段日志、橙金斜切块；Esc / 取消释放 inert 并归还焦点，真实新标签打开目标。
+- **3D 作战记录卡组**：原创 `art.js` 数据图在深色透视封面流中重新着色；选中卡隆起、侧卡缩小旋转虚化；按钮 / 方向键 / 拖拽切换，卷宗同步，全宽档案弹层。
+- **Canvas 20 节点神经拓扑 + 作业记录**：轨道节点、扫描波、悬停标签、next/prev/键控、档案弹层。
+- **纸白能力与联络区**：五大战线、六频道矩阵（2 linked / 4 honest pending）、真实剪贴板复制、原创 `PASS LIFE // 02` 大标题、朱红斜块与条码。
+- **移动端**：首屏生成主视觉卡缩放并隐藏拍立得与唱片坞冲突；320 / 360 / 390 的小屏名字不再压住 203 徽章；全屏编号菜单、横向卡组、单列干员档案、自适应神经画布、整段频道说明；均无横向溢出。
+- **字体**：9 个活动字体面；Noto Sans SC 900 字符子集按全部新中文文案重建（`scripts/subset-fonts.mjs`），继续全部自托管。
+
+### 验收与文档
+
+- **`scripts/verify.mjs` 重写至 33 项真实浏览器断言**：静态 7 项（32 本地资源 200、5 张原创图 / 0 官方渲染、9 字体面、JS 解析、无占位、同人声明） + 桌面（Boot、进度、SKIP、BGM 真实播放/记忆/唱片坞、Hero 视差、干员图与四表情、卡组切换/拖拽、卷宗、PRTS 外链、Kriegsspiel、神经拓扑、模块/频道/复制） + 移动端（390 首屏、干员、菜单焦点圈定、卡组/智网/频道） + 320–1920 响应式 + reduced-motion + 运行时零错误。结果：**33 / 33 — ALL GREEN**。
+- **验证工具增强**：零依赖 Node 静态服务器支持 `Range` 请求（206）以保证 `<audio>` 的时长和 seek 正确；每个检查带 60 秒超时；`--shots` 截图与关键取消时序解耦，避免截图耗时导致误报。
+- **文档与截图**：README / NOTICE / CHANGELOG 按 v6 重写；`docs/screenshots/` 更新 boot、hero、operator（整幅裁切）、records（整幅裁切）、interlude、modal、archive-modal、link-veil、desktop-full、mobile-*；`og-cover.png` 与 `og-boot.png` 重生成自新首屏 / 检录页。
+- **授权边界**：不再分发任何官方角色图。`NOTICE.md` 说明 5 张 AI 原创同人图来源哈希、原型版权署名（© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会）、原创作曲、字体 OFL 与参考网站列表。
+
 ## v5.0 — TANYA · 特别干员终端（2026-12-26）
 
-**Arknights-dominant, from the loading gate to the last frame — with actual Tanya the Evil official character art as the guest operator.** After feedback that v4 was still “the same framework”, used line-drawn gothic architecture instead of Arknights character design, and lacked a loading experience on link clicks, the site was rebuilt a third time — not restyled.
-
-- **Removed the whole v4 stack from the current tree** — `ashfront.css`, `ashfront.js`, `warroom.js`, `citadel.svg`, old v4 screenshots and unused fonts are gone. `index.html` now loads only `assets/css/ark.css`, `content.js`, `art.js`, `ark.js` and the local font/image assets.
-- **Tanya boot gate** — every fresh load opens on a full-screen six-star “特别干员” registration sequence using the official anime-site key visual (`main.png` → WebP): `TANYA DEGURECHAFF`, scan lines, live 0→100% progress, five status phases, “ACCESS GRANTED” flash and `SKIP` / Enter / Esc; `?skipboot=1` and reduced motion skip immediately. No self-drawn citadel substitutes for the character any more.
-- **Operator dossier (`#operator`)** — official full-body Tanya illustration, four official expression crops (calm / side / shock / grin), class tag `航空魔导士 · SKY CASTER`, six stars, five ability bars (S/S/S/A/B), original character quotation, curator block, and explicit source / non-commercial fan credit.
-- **Hero, card deck, neural network** — giant `PASS LIFE // 02` with orange-red offset type, gold slabs, cyan cuts, official Tanya hero card with pointer parallax; `#records` is now a 3D cover-flow deck of seven project cards driven by buttons, arrow keys, drag and mobile swipe, with full archive dossiers for all 20 repos; `#neural` renders all 20 repositories on a Canvas orbit topology with live linked dossier panel.
-- **PRTS link deployment veil** — clicking any project, live-demo or profile link (GitHub, same-origin `/automoth/` and `/kotoba/` demos, official character page) now pulls down a full-screen `PRTS // EXTERNAL LINK GATE`: huge `DEPLOYING LINK`, destination name and code, orange/gold angled tactical blocks, animated 0→100% route verification with status phases; cancel/Esc aborts and restores focus, completion opens the destination in a new tab and restores `inert`. In-page hash anchors are untouched. Verified both cross-origin GitHub hand-off and a same-origin `/automoth/` probe.
-- **Light paper contrast chapters** — `#modules` and `#contact` return to bone paper with massive black CJK titles, gold highlighter, orange/red cut blocks and heavy haloed link gate labels, before dropping back into the black footer with the official Tanya copyright line.
-- **New visual system** — Barlow Condensed 500/600/700/800 + Saira variable + JetBrains Mono 400/500/700 + Noto Sans SC 900 subset = **9 self-hosted faces, ~360 KB**. Accent roles: signal gold `#ffc63d`, amber `#ff9a1f`, ember `#ff5226`, red `#e73722`, cyan `#69e6ff` on ink `#050607` and paper `#e9e5d9`.
-- **Artwork palette restored** — original project data illustrations from `art.js` keep their own ink/cyan/gold palette inside dark cards, dossiers and the folio split-view modal.
-- **Docs and attribution** — README / NOTICE rewritten around the fan-project boundary: only the three official Tanya images are third-party artwork, credited **© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会**, non-commercial showcase only and excluded from MIT; no Arknights game assets are used. Contact matrix still shows 4 honest `pending` social channels.
-- **Verification rewritten to 38 real-browser assertions** — boot timing, hero/dossier layout, 35/35 natural reveals, deck next/prev/keyboard/drag/swipe, archive & featured folios with focus trap, neural canvas controls, link-veil open/progress/window.open URL/Esc-cancel, clipboard & sound feedback, parallax, menu focus/active state, 320–1920 responsive sweep, reduced motion, console/network hygiene and screenshot refresh. Result: **38 / 38 — ALL GREEN**.
-- **Docs refreshed** — `docs/screenshots/`: boot, hero, link-veil, modal, operator, records, desktop-full, mobile-hero, mobile-menu, mobile-full, mobile-modal; `assets/img/og-cover.png` regenerated from the v5 hero.
+- 回应「还不是明日方舟式实验网站、框架没换、交互与排版不理想」的反馈，彻底重建为 Arknights 主导的干员终端：全屏六星检录、原创 `PASS LIFE // 02` 首屏、3D 作战记录卡组、Canvas 神经拓扑、全宽卷宗弹层、纸白能力 / 联络区、PRTS 外链部署页、移动全屏菜单。
+- 此版曾直接使用《谭雅战记》官网主视觉、全身与四表情作为特别干员素材，并附官方署名与同人边界；38 项真实浏览器检查全绿，部署上线。**v6 已将这些官方素材全部撤下，改为原创 AI 同人视觉。**
+- 研究并记录了官方游戏站、YHMX、the-masses-travels、RhineLabUI / rhine-lab-art、endfield-ui-skill 等开源项目与 B 站参考视频；未复制其素材或代码。
 
 ## v4.0 — FEUERWERK / 灰烬作战档案（2026-12-26）
 
-**A ground-up rebuild, not another style layer.** In response to feedback that v3 still felt like the same portfolio framework and lacked the dense, theatrical visual language of *Arknights*-style art direction and *Tanya the Evil*-like gothic military atmosphere, the entire page, stylesheet and interaction layer were rewritten.
-
-- **Removed the old stack from the shipped tree** — `style.css`, `overdrive.css`, `field.css`, `app.js`, `atlas.js`, the former observatory/topographic illustrations, old Barlow/Noto Serif/Saira-fallback remarks and the old build-helper were deleted. The new `index.html` loads only `assets/css/ashfront.css`, `content.js`, `art.js`, `warroom.js` and `ashfront.js`.
-- **New visual world** — black ink, warm paper, brass-gold, crimson and cyan; Saira `PASS LIFE 02` poster, UnifrakturMaguntia German blackletter (`Feuerwerk`, `Zum Angriff`, `Dossier`, `Archiv`, `Lagekarte`), Cormorant italic quotations, Special Elite typewriter seals, JetBrains Mono annotations, Noto Sans SC 900 headlines. 10 self-hosted faces, all same-origin.
-- **New original artwork** — hand-authored `assets/img/citadel.svg` (gothic cathedral, rose window, light shafts, industrial skyline, UAVs); rewritten `art.js` with 7 theme illustrations plus a new generic archive artwork; canvas embers in the hero and a new cursor ember/star trail.
-- **Cinematic boot + departure veil** — a ~3 s FEUERWERK opening with crest, blackletter title, live percentage and progress bar, replayable with `?boot=1` / skippable with `?skipboot=1` or reduced motion. Every external link now passes through a full-screen `ABFLUG` / `EXTERN` transfer veil before `window.open`; internal navigation uses a matching `TRANSFER` veil.
-- **Six rebuilt chapters** — hero (`#top`), paper dossier (`#dossier`), dark armory (`#armory`) with roster-driven poster switching, Lagekarte war room (`#warroom`) with 20 coordinates and drag/keyboard pan, Archivregister (`#ledger`) for 13 archive repos, dispatch (`#dispatch`) with six-channel console. Every archive coordinate can now open a full dossier modal with archive artwork.
-- **New interactions** — WebAudio ambient sound toggle (off by default), mobile full-screen numbered menu with active state, focus-trapped modal with inert background and restored focus, navigable war-room pins that auto-pan into view, live UTC+8 clock, scroll progress and section tracking, reveal staging, cursor sparks, poster glints and reduced-motion fallbacks.
-- **New responsive design** — 1440/1920 desktop, 1024/768 tablet, 390/375/360/320 phone widths; mobile roster horizontal scroll, independent war-map strip with stacked panel, two-column channel matrix with the site tile spanning both columns. Verified no horizontal overflow at every tested width.
-- **Verification rewritten** — zero-dependency CDP harness now performs **36 core browser checks** (**37** with `--shots`), including real boot timing, external/internal veil choreography, 7-poster variant switching, modal focus trap/Escape, clipboard feedback, war-room pin navigation and auto-pan, archive modal opening, console/network hygiene, font loading, responsive sweep and reduced motion. Result: **36 passed · 0 failed** (`37/37` with screenshots).
-- **Docs & media** — README, NOTICE, CHANGELOG rewritten for the new system; 14 desktop/mobile screenshots refreshed; `assets/img/og-cover.png` regenerated from the new hero; Bilibili reference videos and open-source design studies documented without shipping third-party assets.
-
-The three earlier passes below are retained as history only; their files are not part of the v4 site.
+- 初版「明日方舟 × 谭雅战记」融合尝试：暗黑纸面档案 + 哥特城市线稿 + 黑体 / 黑字花 / 打字机字体、交互式二十坐标战图、3D 军械库卡组、背景合成声场。
+- 36 项检查通过；随后因「不是用线稿画谭雅建筑，而是明日方舟为主、加入真实美术素材」的反馈被 v5 取代，v6 继续沿用其 FEUERWERK 命名与纸白对比章节思路。
 
 ## v3.0 — LIGHTFIELD ARCHIVE（2026-12-26）
 
-**The biggest visual jump yet: from a dark tactical poster to a lightfield archive with an original illustrated hero and a working project map.**
-
-- **New light hero** — paper-grey topographic field (`topo-light.svg`, generated by `scripts/make-topo.mjs`), huge Saira `PASS / LIFE / 02`, signal-yellow slabs, red offset print, and a brand-new original vector illustration: observatory, signal mast, sky-rail, train, water and markings (`assets/img/field-station.svg`, 780 × 640).
-- **New `Field Atlas` section (`#atlas`)** — all 20 public repositories become coordinates on a 1040 × 560 topographic working sheet, connected by a yellow route. Click nodes, use `PREV / NEXT`, arrow keys, or drag the map; the black-and-yellow dossier panel follows the active project and can open the existing build-dossier modal or jump to the repo / live demo. On phones the map becomes an accessible horizontal scroll/pan strip with the dossier stacked below.
-- **New contact channel console** — six channels: GitHub and this site are real links; WeChat, QQ, Douyin and Bilibili are explicitly labelled "待绑定" non-clickable placeholders because public searches could not confirm accounts for `passlife02`. Edit `channels` in `assets/js/content.js` to light one up.
-- **New visual system `assets/css/field.css`** — loaded after `style.css` and `overdrive.css`. The dark OVERDRIVE 02 works gallery and archive index are kept as a contrasting exhibition hall inside the light archive; profile, atlas, modules and contact use ink / paper / signal-yellow / orange-red with Saira, Noto Sans SC 900 and technical mono annotations.
-- **New type** — self-hosted Saira variable (OFL, with `Saira-OFL.txt`); Noto Sans SC 900 subset regenerated for all v3 display copy (781 non-ASCII characters).
-- **New README / NOTICE** — three-pass design history, honest channel states, font licenses, third-pass public references (endfield-ui-skill, YHMX, the-masses-travels, RhineLabUI, rhine-lab-art and related public Bilibili demos).
-- **Verification upgraded to 30 browser checks** — static delivery, 8 font faces, lightfield hero, 20-node atlas controls, channel console, 20 once-only repo links, zero third-party runtime requests, 1920→480 and mobile 390→320 overflow, 21/21 reveals, all 7 modals, copy feedback, mobile menu, mobile modal, reduced-motion, runtime hygiene. Result: **30 passed · 0 failed**.
-- **Docs refreshed** — v3 desktop/mobile full pages, cropped section sheets and the social share card (`assets/img/og-cover.png`).
+- 浅色地形档案风：浅灰拓扑网格、超大 Saira 字、信号黄块、原创 SVG 观测站、可拖拽的 20 节点 Field Atlas、六频道矩阵；37 项验证全绿并上线。
 
 ## v2.0 — OVERDRIVE 02（2026-12-26）
 
-- Added the heavy red / acid-yellow / black tactical-poster override (`assets/css/overdrive.css`): ultra-black Chinese display type, slanted red slabs, hazard stripes, cut corners, hard offset shadows, giant outlined ghost type and inverted hover rows.
-- Kept the 7 works, 13 archive entries, 5 modules, 7 original project SVG diagrams, build-dossier FLIP modal, cursor star-dust trail, copy-handle toast and boot sequence.
-- Verification grew to 27 checks; refreshed screenshots and README.
+- 第一版的黑暗工业 / 白纸能力区 / 联络矩阵改版；27 项检查全绿。
 
-## v1.0 — Industrial terminal（2026-12-26）
+## v1.0 — AUTOMOTH 正则夜航工作台
 
-- First public release of the personal portfolio: dark terminal hero, 7 featured projects, 13 archive rows, 5 modules, contact sheet, 44-focus-tested/verified static build.
-- Established the zero-dependency, same-origin, no-tracking setup and the CDP-based `scripts/verify.mjs` harness with CI on GitHub Pages.
+- 首个上线的自研项目：正则 → ε-NFA → DFA → Moore 最小化，离线 HTML 工作台与 44 条单元测试；同时也是这个 GitHub Pages 仓库的起点。

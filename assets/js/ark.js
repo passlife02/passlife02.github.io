@@ -816,7 +816,7 @@
   safe('neural', initNeural);
   safe('folio', initFolio);
   safe('copy', initCopy);
-  safe('sound', initSound);
+  /* v6: the three-oscillator placeholder is replaced by the real original score in requiem.js. */
   safe('sparks', initSparks);
   html.dataset.ark = 'ready';
 })();
