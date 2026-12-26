@@ -492,7 +492,10 @@ try {
     const before = await browser.evaluate(`({ t: document.getElementById('recTitle').textContent.trim(), active: Number(document.querySelector('.dcard.is-active').dataset.i), n: document.querySelectorAll('.dcard').length })`);
     assert(before.n === 7 && before.active === 0 && before.t === '正则夜航工作台', 'initial deck state wrong: ' + JSON.stringify(before));
     await browser.click('#deckHotNext');
-    await sleep(420);
+    // The deck transform transition is .65s. Wait for the active card to finish
+    // travelling to centre before measuring its box for the follow-up click,
+    // otherwise slower CI runners hit the still-moving card (or the old hot zone).
+    await sleep(820);
     const after = await browser.evaluate(`({ t: document.getElementById('recTitle').textContent.trim(), active: Number(document.querySelector('.dcard.is-active').dataset.i), repo: document.getElementById('recRepo').textContent.trim(), tag: document.getElementById('recTag').textContent.trim() })`);
     assert(after.active === 1 && after.t === '掌心三维小精灵' && after.t !== before.t, 'side-card click did not switch record: ' + JSON.stringify({ before, after }));
     await browser.click('.dcard.is-active');
