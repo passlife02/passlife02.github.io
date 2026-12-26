@@ -221,7 +221,7 @@
       const site = c.id === 'site';
       const isLinked = c.state === 'linked' && !!c.url;
       const cls = 'channel' + (isLinked ? '' : ' is-pending') + (site ? ' is-site' : '') + (c.tone ? ' tone-' + c.tone : '');
-      const handle = isLinked ? (c.handle || String(c.url).replace(/^https?:\/\//, '')) : '待号主绑定';
+    const handle = isLinked ? (c.handle || String(c.url).replace(/^https?:\/\//, '')) : (c.handle || '待号主绑定');
       const inner = `<span class="ch-code">${esc(c.code || '')}</span><span class="ch-body"><span class="ch-top"><b class="ch-label">${esc(c.label || '')}</b><span class="ch-cn">${esc(c.cn || '')}</span></span><span class="ch-handle">${esc(handle)}</span></span><span class="ch-mark">${isLinked ? 'LINKED' : '待绑定'}</span>`;
       if (isLinked) return `<a class="${cls}" href="${esc(site ? (location.origin + '/') : c.url)}"${site ? '' : ' target="_blank" rel="noopener"'}>${inner}</a>`;
       return `<div class="${cls}" role="group" aria-label="${esc(c.label || '')} 待绑定">${inner}</div>`;

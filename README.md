@@ -62,7 +62,7 @@ index.html → assets/css/ark.css → assets/css/requiem.css
 - **3D 作战记录卡组**：七件主打作品组成可拖拽 / 键盘 ←→ / 按钮 / 分页点切换的 3D 封面流。侧卡上覆盖真实可点的左右热区（避开 Chrome `preserve-3d` 命中错位），点侧卡切换、点当前主卡打开档案；左右键、Home / End 与触屏拖动均可用。
 - **Canvas 神经拓扑**：20 个仓库分布在双轨道上，青色 / 金色节点、扫描波、悬停标签、点击选中；`上一项 / 下一项` / 方向键与右侧仓库报告面板同步，面板内可打开档案或源码。
 - **卷宗弹层**：深色原创数据图版 + 米白档案纸；焦点圈定、Esc / 遮罩 / 按钮关闭、背景 `inert`、焦点归还；主打作品与 13 个档案仓库共用同一套弹层模板。手机端单列滚动。
-- **能力与联络**：纸白能力矩阵（五大战线，19 个作品）；朱红斜块联络区、GitHub 大入口、真实剪贴板「复制代号」、六格频道矩阵（GitHub + 本站在线；微信 / QQ / 抖音 / 哔哩哔哩如实标注「待绑定」）。
+- **能力与联络**：纸白能力矩阵（五大战线，19 个作品）；朱红斜块联络区、GitHub 大入口、真实剪贴板「复制代号」、六格频道矩阵（GitHub / 微信 / QQ / 抖音 / 本站已点亮；哔哩哔哩保留昵称「待绑定」，等待 UID 或空间链接）。
 - **移动端**：全屏编号导航与焦点管理、MAD DOG 专版检录、390 宽度满幅主视觉、横向记录卡组、Canvas 星图缩放、频道整行、无横向溢出；已验证 320 / 360 / 390 / 768 / 1024 / 1920。
 
 ## 五个章节与一个插曲
@@ -74,7 +74,7 @@ index.html → assets/css/ark.css → assets/css/requiem.css
 | 02 | `#neural` | 20 节点 Canvas 神经拓扑与联动仓库报告 |
 | — | `#notes` | **Kriegsspiel** 战时手记：整幅原创书桌静物、德文描边标题、引文「地图上的每一个坐标，都要对得起真实的时间。」 |
 | 03 | `#modules` | 纸白能力矩阵：工具与算法 05 / 视觉与生成 04 / 界面与产品 03 / 自动化与系统 05 / 游戏与实验 02，合计 19 |
-| 04 | `#contact` | GitHub 直达、剪贴板「复制代号」、6 格频道矩阵（02 linked / 04 待绑定） |
+| 04 | `#contact` | GitHub 直达、剪贴板「复制代号」、6 格频道矩阵（05 linked / 01 待绑定） |
 
 ## 界面
 
@@ -148,7 +148,7 @@ python -m http.server 8765
 - 重看检录：`/?boot=1`；跳过：`/?skipboot=1`；系统开启 `prefers-reduced-motion` 自动跳过。
 - 外链部署页：点击任何项目外链；Esc / `取消 CANCEL` 中止；完成后新标签打开目标。
 - 背景音乐：检录完成后在无手势限制下自动尝试；若浏览器拦截，点击页面任意位置解锁。右上「配乐 ON / OFF」或滚出首屏后的唱片坞可暂停 / 恢复。
-- 联系频道：微信 / QQ / 抖音 / 哔哩哔哩如实标为「待绑定」——没有检索到可核验的本人公开账号；编辑 `assets/js/content.js` 的 `channels` 填写真实 `url` 并把 `state` 改为 `'linked'` 即可点亮。
+- 联系频道：**微信** `YF13282189190`（点击打开 `assets/img/wechat-qr.png` 扫码添加，昵称：基地哦今晚）、**QQ** `3621375063`（`wpa.qq.com` 临时会话入口）、**抖音** `37465852161`（当前经抖音用户搜索入口进入，公开主页分享链接待补）已点亮；**哔哩哔哩**仅提供昵称 `89577142191_bili`，尚未取得公开 UID / 空间链接，因此保留「待绑定」。编辑 `assets/js/content.js` 的 `channels` 填入真实 `url` 并把 `state` 改为 `'linked'` 即可点亮。
 
 ## 自动验收
 
@@ -168,7 +168,7 @@ node scripts/verify.mjs --only "mobile records"  # 只跑名称匹配的检查�
 | 3D 记录卡组 | 真实鼠标点击侧卡热区切到下一件并更新卷宗；再点主卡；PREV/NEXT/拖拽/键盘；点当前主卡打开全屏档案，焦点圈定、Esc 关闭、背景 inert 释放与焦点归还 |
 | PRTS 外链部署页 | 真实点击 → 全屏 `DEPLOYING LINK`、目的地 `AUTOMOTH`、进度递增、虚化都城图已加载、焦点在取消按钮、背景 inert；Esc 取消不打开；第二次点击自动完成并打开 `https://passlife02.github.io/automoth/` |
 | 神经拓扑与插曲 | Canvas 非空像素、20 节点、W.01 → W.02 同步、live 与 archive 仓库均可开卷宗；Kriegsspiel 静物图加载与回链 `#neural` |
-| 模块、频道、复制 | 5 个模块与计数、13 条 archive 链接、6 个频道（2 linked / 4 pending）、说明文本为正常 `block` 流；真实点击「复制代号」出现 ✓ 与 toast 反馈 |
+| 模块、频道、复制 | 5 个模块与计数、13 条 archive 链接、6 个频道（5 linked / 1 pending）、说明文本为正常 `block` 流；校验微信二维码 / QQ 会话 / 抖音搜索入口 / B 站昵称展示；真实点击「复制代号」出现 ✓ 与 toast 反馈 |
 | 移动端与响应式 | 390×844 MAD DOG 检录自动完成且无溢出；全屏菜单焦点 / Esc；真实热区切到 next、分页点回 0、**等卡片滑入停下后点主卡打开可滚动卷宗**、Esc 关闭；神经画布与 6 个频道卡（本站整行）；320 / 360 / 768 / 1024 / 1920 全宽度 9 个块 + 主视觉完整、无横向溢出 |
 | 无障碍与卫生 | `prefers-reduced-motion` 跳过检录、30/30 内容呈现、动画 1e-06s 仍可点卡；0 未捕获异常 / console error / 失败请求 |
 | 截图模式 | `--shots` 生成 boot / hero / link-veil / modal / desktop-full / mobile-boot / mobile-hero / mobile-menu / mobile-full / mobile-modal；`records.png`、`interlude.png` 为 `desktop-full.png` 的整幅切图 |

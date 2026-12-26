@@ -295,8 +295,8 @@ try {
       'assets/fonts/jetbrains-mono-700.woff2', 'assets/fonts/noto-sans-sc-900.woff2',
       'assets/fonts/OFL.txt', 'assets/fonts/Saira-OFL.txt', 'assets/fonts/OFL-barlow-condensed.txt',
       'assets/img/gen/keyvisual.webp', 'assets/img/gen/imperial-capital.webp',
-      'assets/img/gen/field-desk.webp', 'assets/img/gen/mad-dog-boot.webp',
-      'assets/img/avatar.png', 'assets/img/favicon.svg', 'assets/img/og-cover.png',
+    'assets/img/gen/field-desk.webp', 'assets/img/gen/mad-dog-boot.webp',
+    'assets/img/avatar.png', 'assets/img/favicon.svg', 'assets/img/og-cover.png', 'assets/img/wechat-qr.png',
       'assets/audio/juggernaut-scott-buckley.ogg', 'assets/audio/juggernaut-scott-buckley.mp3',
       'scripts/subset-fonts.mjs', 'scripts/noto-sans-sc-900.chars.txt',
     ];
@@ -616,21 +616,27 @@ try {
     assert(/地图上的每一个坐标/.test(s.quote), 'interlude quote missing');
     return 'field-desk.webp loaded · back to #neural';
   });
-  await check('modules + channels: 5 rows, 13 ledger links, 6 channels (2 linked, 4 honest pending), copy feedback', async () => {
+  await check('modules + channels: 5 rows, 13 ledger links, 6 channels (5 linked, 1 honest pending), copy feedback', async () => {
     const s = await browser.evaluate(`(() => {
       const rows = Array.from(document.querySelectorAll('#modList .mod-row')), counts = rows.map((r) => (r.querySelector('.mod-n') || r).textContent.trim());
       const ch = Array.from(document.querySelectorAll('#channelGrid .channel')), linked = ch.filter((c) => c.tagName === 'A' && c.classList.contains('linked') || c.tagName === 'A'), pending = ch.filter((c) => c.classList.contains('is-pending'));
+      const items = ch.map((c) => ({ id: (c.querySelector('.ch-code') || {}).textContent || '', tag: c.tagName, href: c.getAttribute('href') || '', text: c.innerText.replace(/\\s+/g, ' ').trim(), pending: c.classList.contains('is-pending') }));
       const note = document.querySelector('.channel-note'), ncs = getComputedStyle(note), nr = note.getBoundingClientRect();
-      return { rows: rows.length, counts, ledger: document.querySelectorAll('#ledgerList .ledger-row').length, channels: ch.length, linked: linked.length, pending: pending.length, site: !!document.querySelector('#channelGrid .is-site'), countLabel: document.getElementById('channelCount').textContent.trim(), noteDisplay: ncs.display, noteH: Math.round(nr.height), noteText: note.innerText.slice(0, 34) };
+      return { rows: rows.length, counts, ledger: document.querySelectorAll('#ledgerList .ledger-row').length, channels: ch.length, linked: linked.length, pending: pending.length, site: !!document.querySelector('#channelGrid .is-site'), countLabel: document.getElementById('channelCount').textContent.trim(), noteDisplay: ncs.display, noteH: Math.round(nr.height), noteText: note.innerText.slice(0, 34), items };
     })()`);
     assert(s.rows === 5 && s.ledger === 13, `modules/ledger counts wrong: ${JSON.stringify(s)}`);
-    assert(s.channels === 6 && s.linked === 2 && s.pending === 4 && s.site && /02 \/ 06 LINKED/.test(s.countLabel), 'channels wrong: ' + JSON.stringify(s));
+    assert(s.channels === 6 && s.linked === 5 && s.pending === 1 && s.site && /05 \/ 06 LINKED/.test(s.countLabel), 'channels wrong: ' + JSON.stringify(s));
     assert(s.noteDisplay === 'block' && s.noteH > 20 && s.noteText.includes('NOTE'), 'channel note is not a normal flowing block: ' + JSON.stringify(s));
+    const ch = Object.fromEntries(s.items.map((c) => [c.id, c]));
+    assert(ch.WX && ch.WX.tag === 'A' && /assets\/img\/wechat-qr\.png$/.test(ch.WX.href || '') && /YF13282189190/.test(ch.WX.text) && !ch.WX.pending, 'WeChat binding wrong: ' + JSON.stringify(ch.WX));
+    assert(ch.QQ && ch.QQ.tag === 'A' && /^https:\/\/wpa\.qq\.com\//.test(ch.QQ.href || '') && /3621375063/.test(ch.QQ.text), 'QQ binding wrong: ' + JSON.stringify(ch.QQ));
+    assert(ch.DY && ch.DY.tag === 'A' && /douyin\.com\/search\/37465852161/.test(ch.DY.href || '') && /37465852161/.test(ch.DY.text), 'Douyin binding wrong: ' + JSON.stringify(ch.DY));
+    assert(ch.BL && ch.BL.pending && ch.BL.tag === 'DIV' && /89577142191_bili/.test(ch.BL.text) && !ch.BL.href, 'Bilibili should stay honest pending with username: ' + JSON.stringify(ch.BL));
     await browser.click('#copyBtn');
     await sleep(450);
     const c = await browser.evaluate(`({ toast: document.getElementById('toast').textContent, shown: document.getElementById('toast').classList.contains('is-show'), label: document.querySelector('#copyBtn span').textContent, clip: '' })`);
     assert(c.shown && /passlife02/.test(c.toast) && /已复制|失败/.test(c.toast), 'copy feedback missing: ' + JSON.stringify(c));
-    return `5 modules · 13 ledger · 6 channels (02 linked / 04 pending) · ${c.label} · ${c.toast}`;
+    return `5 modules · 13 ledger · 6 channels (05 linked / 01 pending) · ${c.label} · ${c.toast}`;
   });
 
   section('Mobile — MAD DOG boot, layout, menu, deck & channels (390 × 844)');
@@ -708,7 +714,7 @@ try {
     const n = await browser.evaluate(`(() => { const c = document.getElementById('neuralCanvas'), r = c.getBoundingClientRect(), v = document.getElementById('npPrev'), w = document.getElementById('npNext'); return { cw: Math.round(r.width), cwRight: Math.round(r.right), prevL: Math.round(v.getBoundingClientRect().left), nextR: Math.round(w.getBoundingClientRect().right), iw: innerWidth, pos: document.getElementById('npPos').textContent.trim(), count: document.getElementById('npPos').textContent.split('/')[1].trim() }; })()`);
     assert(n.count === '20' && n.cwRight <= n.iw + 1 && n.prevL >= 0 && n.nextR <= n.iw + 1, 'mobile neural overflow: ' + JSON.stringify(n));
     const s = await browser.evaluate(`(() => { const ch = Array.from(document.querySelectorAll('#channelGrid .channel')), site = document.querySelector('#channelGrid .is-site').getBoundingClientRect(), note = document.querySelector('.channel-note'), nr = note.getBoundingClientRect(), cs = getComputedStyle(note); return { channels: ch.length, linked: ch.filter((c) => c.tagName === 'A').length, pending: ch.filter((c) => c.classList.contains('is-pending')).length, siteW: Math.round(site.width), gridW: Math.round(document.getElementById('channelGrid').getBoundingClientRect().width), noteDisplay: cs.display, noteH: Math.round(nr.height), noteR: Math.round(nr.right), sw: document.documentElement.scrollWidth, iw: innerWidth }; })()`);
-    assert(s.channels === 6 && s.linked === 2 && s.pending === 4 && s.siteW > s.gridW * .86 && s.noteDisplay === 'block' && s.noteR <= s.iw + 1 && s.sw <= s.iw, 'mobile channels wrong: ' + JSON.stringify(s));
+    assert(s.channels === 6 && s.linked === 5 && s.pending === 1 && s.siteW > s.gridW * .86 && s.noteDisplay === 'block' && s.noteR <= s.iw + 1 && s.sw <= s.iw, 'mobile channels wrong: ' + JSON.stringify(s));
     await browser.click('#copyBtn');
     await sleep(450);
     const c = await browser.evaluate(`({ shown: document.getElementById('toast').classList.contains('is-show'), toast: document.getElementById('toast').textContent, label: document.querySelector('#copyBtn span').textContent })`);

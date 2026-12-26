@@ -1,4 +1,4 @@
-﻿/*
+/*
  * PASSLIFE//02 — 可编辑内容层
  * 修改这里即可更新首屏文案、作品、档案与能力模块；页面渲染和交互在 app.js。
  * 数据快照：GitHub @passlife02，2026-12-26（20 个作品仓库，不含本站仓库）。
@@ -289,44 +289,44 @@
         label: '微信',
         cn: 'WECHAT',
         code: 'WX',
-        handle: '待号主绑定',
-        url: '',
-        state: 'pending',
+        handle: 'YF13282189190',
+        url: 'assets/img/wechat-qr.png',
+        state: 'linked',
         tone: 'green',
-        note: '频道预留：填入真实微信号或二维码图片地址后点亮。'
+        note: '微信扫码添加；微信昵称：基地哦今晚。'
       },
       {
         id: 'qq',
         label: 'QQ',
         cn: 'TENCENT QQ',
         code: 'QQ',
-        handle: '待号主绑定',
-        url: '',
-        state: 'pending',
+        handle: '3621375063',
+        url: 'https://wpa.qq.com/msgrd?v=3&uin=3621375063&site=qq&menu=yes',
+        state: 'linked',
         tone: 'blue',
-        note: '频道预留：填入真实 QQ 号或联系链接后点亮。'
+        note: 'QQ 号 3621375063；点击后按 QQ 页面提示发起临时会话或添加好友。'
       },
       {
         id: 'douyin',
         label: '抖音',
         cn: 'DOUYIN',
         code: 'DY',
-        handle: '待号主绑定',
-        url: '',
-        state: 'pending',
+        handle: '抖音号 37465852161',
+        url: 'https://www.douyin.com/search/37465852161?type=user',
+        state: 'linked',
         tone: 'cyan',
-        note: '频道预留：填入真实主页地址后点亮。'
+        note: '抖音号 37465852161；当前链接为抖音用户搜索入口，公开主页分享链接待补。'
       },
       {
         id: 'bilibili',
         label: '哔哩哔哩',
         cn: 'BILIBILI',
         code: 'BL',
-        handle: '待号主绑定',
+        handle: '89577142191_bili',
         url: '',
         state: 'pending',
         tone: 'pink',
-        note: '频道预留：填入真实空间地址后点亮。'
+        note: 'B 站昵称 89577142191_bili；等待 UID 或完整空间链接后点亮。'
       },
       {
         id: 'site',
