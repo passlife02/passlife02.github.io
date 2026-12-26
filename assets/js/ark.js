@@ -772,7 +772,8 @@
       counter += 1;
       const code = host === 'github.com' ? 'GH-' + String(counter).padStart(2, '0') : 'LINK-' + String(counter).padStart(2, '0');
       current = { url: u.href, origin };
-      destEl.textContent = (host === 'github.com' ? (seg === 'passlife02' ? 'GITHUB / PASS02' : seg) : (host.endsWith('github.io') ? (seg || 'LIVE DEMO') : host)).toUpperCase().slice(0, 28);
+      const sameOriginPath = u.origin === location.origin && u.pathname !== '/' && seg;
+      destEl.textContent = (host === 'github.com' ? (seg === 'passlife02' ? 'GITHUB / PASS02' : seg) : ((host.endsWith('github.io') || sameOriginPath) ? (seg || 'LIVE DEMO') : host)).toUpperCase().slice(0, 28);
       hostEl.textContent = host; codeEl.textContent = code; titleEl.textContent = 'DEPLOYING LINK';
       pctEl.textContent = '00'; barEl.style.width = '0%'; logEl.textContent = 'HANDSHAKE / OPENING SECURE CHANNEL';
       if (page) page.inert = true;
@@ -798,7 +799,6 @@
       const a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a || a.closest('#linkVeil')) return;
       const raw = a.getAttribute('href') || ''; if (!/^https?:\/\//i.test(raw)) return;
       let u; try { u = new URL(raw, location.href); } catch (err) { return; }
-      if (u.origin === location.origin) return;
       e.preventDefault();
       begin(u.href, a);
     }, true);

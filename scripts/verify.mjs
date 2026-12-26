@@ -483,7 +483,18 @@ try {
     await sleep(560);
     const c = await browser.evaluate(`({ open: document.getElementById('linkVeil').classList.contains('is-open'), count: window.__veilCount, inert: document.getElementById('page').inert, focusOnLink: document.activeElement === document.getElementById('recLink') })`);
     assert(!c.open && c.count === 1 && !c.inert && c.focusOnLink, 'Escape cancel failed: ' + JSON.stringify(c));
-    return `veil ${mid.pct}% → ${done.url.replace('https://', '')}, Escape cancels`;
+    // Deployed live demos (e.g. /automoth/) are same-origin with the portfolio; they must pass the gate too.
+    await browser.evaluate(`(() => { const a = document.createElement('a'); a.id = 'sameOriginProbe'; a.href = location.origin + '/automoth/'; a.target = '_blank'; a.textContent = 'same-origin probe'; a.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:4000;padding:4px;background:#000;color:#fff'; document.body.appendChild(a); window.__veilOpened = null; return true; })()`);
+    await browser.evaluate(`document.getElementById('sameOriginProbe').click(); true`);
+    await sleep(180);
+    const same = await browser.evaluate(`({ open: document.getElementById('linkVeil').classList.contains('is-open'), dest: document.getElementById('lvDest').textContent, code: document.getElementById('lvCode').textContent })`);
+    assert(same.open && same.dest === 'AUTOMOTH' && /^LINK-\d\d$/.test(same.code), 'same-origin live link bypassed the gate: ' + JSON.stringify(same));
+    await browser.key('Escape', 'Escape', 27);
+    await sleep(560);
+    const sameClosed = await browser.evaluate(`({ open: document.getElementById('linkVeil').classList.contains('is-open'), opened: window.__veilOpened })`);
+    assert(!sameClosed.open && sameClosed.opened === null, 'same-origin gate cancel failed: ' + JSON.stringify(sameClosed));
+    await browser.evaluate(`document.getElementById('sameOriginProbe').remove(); true`);
+    return `veil ${mid.pct}% → ${done.url.replace('https://', '')}, Escape cancels, same-origin live demo gated`;
   });
   await check('complete dossier: opens from record briefing with art, tags, links, focus trap', async () => {
     if ((await browser.evaluate('__arkDeck.active')) !== 0) await browser.click('#recPrev');

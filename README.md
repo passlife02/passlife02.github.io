@@ -30,7 +30,7 @@ index.html → assets/css/ark.css
 ```
 
 - **加载页就是谭雅，不再是一张自绘剪影。** 首次载入先看到《谭雅战记》官方主视觉近景（军帽、金发、冰蓝瞳孔、红宝石吊坠）：全屏 `TANYA DEGURECHAFF` 六星干员检录页，0 → 100% 的真实扫描、五段状态文案、进度条、扫描线和 “ACCESS GRANTED” 闪光，再切入终端。可以 Enter / 点击 `SKIP` / Esc 跳过，`?skipboot=1` 或减少动态效果会直接进站。
-- **点击外链也有独立的 Arknights 式加载页。** 点任何外部链接（项目源码、在线 Demo、官方角色页、GitHub）不会直接跳走：先拉下全屏 **PRTS // EXTERNAL LINK GATE** —— `DEPLOYING LINK` 巨型字、目标代号、斜切橙金战术色块、0 → 100% 路线验证进度、`VERIFYING DESTINATION / ENCRYPTING ROUTE TOKEN / ACCESS GRANTED` 状态轮转；完成后才 `window.open`，可 `取消 CANCEL` 或 Esc 中止。验证脚本会真实点击并断言 `window.open` 的 URL 与焦点归还。
+- **点击外链或在线 Demo 都有独立的 Arknights 式加载页。** 点任何项目链接（源码、在线 Demo、官方角色页、GitHub）不会直接跳走，**包括部署后与主页同域的 `/automoth/`、`/kotoba/` 在线体验**：先拉下全屏 **PRTS // EXTERNAL LINK GATE** —— `DEPLOYING LINK` 巨型字、目标代号（如 `AUTOMOTH` / `KOTOBA`）、斜切橙金战术色块、0 → 100% 路线验证进度、`VERIFYING DESTINATION / ENCRYPTING ROUTE TOKEN / ACCESS GRANTED` 状态轮转；完成后才在新标签打开，可 `取消 CANCEL` 或 Esc 中止。页内章节锚点不受影响。验证脚本会真实点击并断言 `window.open` 的 URL、焦点归还，以及同源在线 Demo 也会过闸门。
 - **《明日方舟》是主视觉语法；《谭雅战记》是实际角色素材。** 方舟侧的干员六星条、职业标签、数值条、档案页、3D 封面流、神经拓扑、工业切角与巨型编号全部是主结构；谭雅侧的官方角色全身、四个官方表情、主视觉立绘与署名直接进入「特别干员」章节，而不是画一座哥特教堂去猜氛围。
 
 ## 六个章节
@@ -150,7 +150,7 @@ node scripts/verify.mjs --shots docs/screenshots # 同时刷新全部文档截�
 | 首屏与干员 | 桌面 1440×1000 两栏、标题 / 官方图 / 金块 / 统计；`#operator` 两栏、全身立绘、四表情、五条能力条；手机单列、姓名不被 203 徽章遮挡 |
 | 滚动揭示 | 真实滚动全页，35/35 `[data-reveal]` 全部激活；无横向溢出 |
 | 3D 卡组 | 7 张卡均存在；`next/prev`、←/→、拖拽、手机滑动都切换活动卡；档案标题与序号同步；封面流卡片可打开档案 |
-| 外链部署页 | 点击 `在线体验` 出现 `#linkVeil`、进度递增、目标 `AUTOMOTH`、背景 `inert`、焦点进入；完成后 stub 的 `window.open` 收到正确 URL 并解锁页面；Esc 取消不触发 `window.open` 且焦点归还 |
+| 外链部署页 | 点击 `在线体验` 出现 `#linkVeil`、进度递增、目标 `AUTOMOTH`、背景 `inert`、焦点进入；完成后 stub 的 `window.open` 收到正确 URL 并解锁页面；Esc 取消不触发 `window.open` 且焦点归还；再注入同源 `/automoth/` 探针，确认同样过闸门、取消不打开 |
 | 卷宗弹层 | 打开后 `role=dialog`、`aria-modal`、`aria-labelledby`、背景 `inert`、焦点圈定、Tab 循环、Esc / 遮罩 / 按钮关闭、源码/体验链接正确；档案仓库 `clipchef` 走通用档案图与源码；焦点归还 |
 | 神经拓扑 | 20 节点完整、画布存在、点击 / 上一项 / 下一项 / End 切换活动节点并更新面板、打开档案弹层；`#neural` 面板为当前节点 |
 | 模块与联络 | 五个模块计数 5+4+3+5+2=19；6 个频道 2 个已连接 + 4 个待绑定不可点；复制按钮有成功或说明 Toast；WebAudio 声场按钮 `aria-pressed` 切换；桌面视差响应并离开复位 |
