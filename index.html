@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PASSLIFE02 — 独立开发者 · 创意工程师</title>
+  <meta name="description" content="PASSLIFE02 的个人作品档案：独立开发者与创意工程师，把想法做成能跑的东西。收录 automoth、holomend、kotoba、AdPilot、智慧工地网关等 20 个公开项目。">
+  <meta name="author" content="PASSLIFE02">
+  <meta name="theme-color" content="#080b0b">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://passlife02.github.io/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="PASSLIFE02">
+  <meta property="og:title" content="PASSLIFE02 — 把想法，做成能跑的东西。">
+  <meta property="og:description" content="独立开发者 · 创意工程师的个人作品档案。工具、界面、三维、系统与游戏，20 个公开项目，一次完整陈列。">
+  <meta property="og:url" content="https://passlife02.github.io/">
+  <meta property="og:image" content="https://passlife02.github.io/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PASSLIFE02 — 把想法，做成能跑的东西。">
+  <meta name="twitter:description" content="独立开发者 · 创意工程师的个人作品档案：工具、界面、三维、系统与游戏。">
+  <meta name="twitter:image" content="https://passlife02.github.io/assets/img/og-cover.png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-serif-sc-900-0.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/art.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- Boot screen: 首次访问的短促开机仪式；可在 app.js 中跳过 -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-grid"></div>
+    <div class="boot-top">
+      <span>PASSLIFE//02</span>
+      <span>PERSONAL PORTFOLIO / BUILD 2026.12</span>
+      <span>UTC+8</span>
+    </div>
+    <div class="boot-center">
+      <div class="boot-mark" aria-hidden="true"><span>P</span><i></i><span>L</span></div>
+      <p class="boot-kicker">INITIALIZING FIELD PROFILE</p>
+      <p class="boot-name">PASSLIFE<span>//</span>02</p>
+      <div class="boot-bar"><span id="bootBar"></span></div>
+      <div class="boot-row"><span id="bootLog">LOADING MODULES</span><strong id="bootPct">000</strong></div>
+    </div>
+    <div class="boot-bottom">
+      <span>TOOLS / UI / 3D / PLAY</span>
+      <span>NO COOKIES · NO TRACKERS · NO EXTERNAL REQUESTS</span>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  <canvas class="trail-canvas" id="trailCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#index" aria-label="PASSLIFE02 — 回到首页">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span class="brand-name">PASSLIFE<span>//</span>02</span>
+        <span class="brand-sub">个人作品档案</span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="#index" data-nav="index"><span>00</span>首页</a>
+        <a href="#profile" data-nav="profile"><span>01</span>档案</a>
+        <a href="#works" data-nav="works"><span>02</span>作品</a>
+        <a href="#modules" data-nav="modules"><span>03</span>模块</a>
+        <a href="#contact" data-nav="contact"><span>04</span>联系</a>
+      </nav>
+      <div class="header-tools">
+        <span class="clock" title="北京时间 UTC+8"><i></i><span id="clock">--:--:--</span></span>
+        <a class="header-gh" href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB <span>↗</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-text">MENU</span>
+          <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-head">
+      <span>NAVIGATION / 00—04</span>
+      <span>PASSLIFE//02</span>
+    </div>
+    <nav aria-label="移动端导航">
+      <a href="#index" data-menu-link><span>00</span>首页<em>INDEX</em></a>
+      <a href="#profile" data-menu-link><span>01</span>档案<em>PROFILE</em></a>
+      <a href="#works" data-menu-link><span>02</span>作品<em>WORKS</em></a>
+      <a href="#modules" data-menu-link><span>03</span>模块<em>MODULES</em></a>
+      <a href="#contact" data-menu-link><span>04</span>联系<em>CONTACT</em></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB / @passlife02 <span>↗</span></a>
+      <p>把想法，做成能跑的东西。</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 00 · HERO -->
+    <section class="hero" id="index" data-section="index" aria-labelledby="heroHeading">
+      <div class="hero-atmos" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-noise"></div>
+      </div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow hero-enter"><span class="eyebrow-tick"></span> INDEPENDENT DEVELOPER <i>/</i> CREATIVE ENGINEER <span class="eyebrow-cn">独立开发者 · 创意工程师</span></p>
+          <h1 class="hero-title hero-enter" id="heroHeading" aria-label="PASSLIFE02">
+            <span class="hero-line"><span class="hero-word">PASS</span><sup class="hero-sup">/ PERSONAL FILE</sup></span>
+            <span class="hero-line hero-line-two"><span class="hero-word">LIFE</span><span class="hero-badge" aria-hidden="true"><small>NO.</small><strong>02</strong></span></span>
+          </h1>
+          <p class="hero-statement serif hero-enter">把想法，<em>做成能跑的东西。</em></p>
+          <p class="hero-lead hero-enter">从一条正则、一束点云，到一套完整的界面与系统——我在代码与视觉之间来回，把日常的小问题做成可以点开、可以运行、也可以把玩的数字作品。</p>
+          <div class="hero-actions hero-enter">
+            <a class="btn btn-solid" href="#works"><span>查看作品</span><span class="btn-icon">↓</span></a>
+            <a class="btn btn-line" href="https://github.com/passlife02" target="_blank" rel="noopener"><span class="btn-github-mark">GH</span><span>在 GitHub 找到我</span><span class="btn-icon">↗</span></a>
+          </div>
+          <div class="hero-micro hero-enter" aria-label="快速信息">
+            <span><i>LOC</i> ONLINE</span>
+            <span><i>SINCE</i> 2024.09</span>
+            <span><i>MODE</i> ALWAYS BUILDING</span>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-enter" id="heroVisual">
+          <div class="emblem-wrap" id="emblemWrap">
+            <div class="emblem-card" id="emblemCard">
+              <div class="emblem-hud emblem-hud-top">
+                <span>FILE // P.L-02</span>
+                <span><i></i> ACTIVE BUILD</span>
+              </div>
+              <div class="emblem-hud emblem-hud-left" aria-hidden="true">SYS/02<br>EST.2024</div>
+              <div class="emblem-hud emblem-hud-right" aria-hidden="true">RAW<br>V.2026</div>
+              <svg class="emblem-svg" viewBox="0 0 480 480" role="img" aria-label="PASSLIFE02 原创战术档案徽章：旋转刻度、准星与中央的 02">
+                <defs>
+                  <linearGradient id="emblemPlate" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#17211e"></stop>
+                    <stop offset="1" stop-color="#0c1211"></stop>
+                  </linearGradient>
+                  <linearGradient id="emblemAcid" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fbef70"></stop>
+                    <stop offset="1" stop-color="#e9d92f"></stop>
+                  </linearGradient>
+                  <radialGradient id="emblemGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#f5e94e" stop-opacity=".22"></stop>
+                    <stop offset="1" stop-color="#f5e94e" stop-opacity="0"></stop>
+                  </radialGradient>
+                  <clipPath id="emblemCut">
+                    <path d="M240 122 L332 169 L332 311 L240 358 L148 311 L148 169 Z"></path>
+                  </clipPath>
+                </defs>
+                <circle cx="240" cy="240" r="218" fill="url(#emblemGlow)"></circle>
+                <circle cx="240" cy="240" r="212" fill="none" stroke="#edebe3" stroke-opacity=".16"></circle>
+                <g id="emblemTicks"></g>
+                <g class="emblem-rotor">
+                  <circle cx="240" cy="240" r="183" fill="none" stroke="#8bf6ea" stroke-opacity=".38" stroke-width="1" stroke-dasharray="2 12"></circle>
+                  <circle cx="240" cy="57" r="4.5" fill="#f5e94e"></circle>
+                  <path d="M44 240 l9 -6 v12 z" fill="#8bf6ea"></path>
+                </g>
+                <g class="emblem-rotor-rev">
+                  <circle cx="240" cy="240" r="156" fill="none" stroke="#edebe3" stroke-opacity=".2" stroke-width="1"></circle>
+                  <path d="M240 78 A162 162 0 0 1 402 240" fill="none" stroke="#f5e94e" stroke-opacity=".8" stroke-width="2" stroke-linecap="square"></path>
+                  <rect x="396" y="230" width="12" height="12" fill="#f5e94e" transform="rotate(45 402 236)"></rect>
+                  <circle cx="240" cy="84" r="5.5" fill="#0b1111" stroke="#8bf6ea" stroke-width="1.5"></circle>
+                </g>
+                <!-- crosshair -->
+                <g stroke="#edebe3" stroke-opacity=".28" stroke-width="1">
+                  <path d="M240 28 V94 M240 386 V452 M28 240 H94 M386 240 H452"></path>
+                  <path d="M240 0 V18 M240 462 V480 M0 240 H18 M462 240 H480" stroke-opacity=".16"></path>
+                </g>
+                <g stroke="#f5e94e" stroke-width="1.4" fill="none">
+                  <path d="M70 280 v-40 h40 M410 280 v-40 h-40 M70 200 v40 h40 M410 200 v40 h-40"></path>
+                </g>
+                <!-- satellites -->
+                <g fill="#f5e94e">
+                  <rect x="96" y="132" width="5" height="5"></rect>
+                  <rect x="381" y="102" width="4" height="4"></rect>
+                  <rect x="377" y="366" width="6" height="6"></rect>
+                  <rect x="86" y="344" width="4" height="4"></rect>
+                </g>
+                <g class="emblem-chip">
+                  <path d="M240 104 L322 148 L352 240 L322 332 L240 376 L158 332 L128 240 L158 148 Z" fill="url(#emblemPlate)" stroke="#edebe3" stroke-opacity=".4" stroke-width="1.2"></path>
+                  <path d="M166 240 H196 M284 240 H314 M240 148 V170 M240 310 V332" stroke="#edebe3" stroke-opacity=".35"></path>
+                </g>
+                <g clip-path="url(#emblemCut)">
+                  <rect x="128" y="104" width="224" height="280" fill="url(#emblemAcid)"></rect>
+                  <path d="M128 104 L352 104 L352 156 L128 356 Z" fill="#ffffff" fill-opacity=".13"></path>
+                  <g stroke="#0b0e0e" stroke-opacity=".16" stroke-width="1">
+                    <path d="M128 156 H352 M128 206 H352 M128 256 H352 M128 306 H352"></path>
+                    <path d="M173 104 V384 M218 104 V384 M263 104 V384 M308 104 V384"></path>
+                  </g>
+                  <path d="M128 336 L240 372 L352 336" fill="none" stroke="#0b0e0e" stroke-opacity=".4" stroke-width="2"></path>
+                  <text x="240" y="300" text-anchor="middle" class="emblem-02">02</text>
+                  <text x="240" y="160" text-anchor="middle" class="emblem-micro">PASSLIFE / SERIES</text>
+                  <text x="240" y="342" text-anchor="middle" class="emblem-micro">FIELD EMBLEM — ORIGINAL</text>
+                  <g fill="#0b0e0e">
+                    <rect x="132" y="118" width="15" height="5"></rect><rect x="151" y="118" width="4" height="5"></rect><rect x="159" y="118" width="9" height="5"></rect>
+                    <rect x="319" y="118" width="21" height="5"></rect>
+                  </g>
+                </g>
+                <!-- corner labels -->
+                <text x="240" y="52" text-anchor="middle" class="emblem-hudtext">TOOLS / UI / 3D / PLAY</text>
+                <text x="240" y="408" text-anchor="middle" class="emblem-hudtext">INDEPENDENT DEVELOPER · EST. 2024</text>
+                <text x="68" y="414" class="emblem-hudtext">32°N / 118°E</text>
+                <text x="412" y="414" text-anchor="end" class="emblem-hudtext">V.02 / 2026</text>
+              </svg>
+              <div class="emblem-scan" aria-hidden="true"></div>
+              <div class="emblem-spot" id="emblemSpot" aria-hidden="true"></div>
+              <div class="emblem-hud emblem-hud-bottom">
+                <span class="barcode barcode-hero" aria-hidden="true"></span>
+                <span>HUMAN / CURIOUS</span>
+                <span>STATUS: <i></i> ONLINE</span>
+              </div>
+            </div>
+            <div class="emblem-shadow-tag" aria-hidden="true">
+              <span>FIG. 01</span>
+              <span>FIELD EMBLEM / MADE OF CODE &amp; CURIOSITY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats-wrap hero-enter">
+        <div class="hero-stats" id="heroStats" aria-label="GitHub 数据快照"></div>
+      </div>
+      <div class="container hero-foot">
+        <a class="scroll-cue" href="#profile"><span class="scroll-mouse" aria-hidden="true"></span> SCROLL TO EXPLORE</a>
+        <span class="hero-foot-note">SNEAKER-FREE ZONE · JUST CODE &amp; CURIOSITY</span>
+        <span class="hero-foot-right">P.L / 02</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- 01 · PROFILE -->
+    <section class="section profile" id="profile" data-section="profile" aria-labelledby="profile-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-code"><span>01</span><i></i>PROFILE <em>WHO / BEHIND THE BUILD</em></p>
+          <div class="section-head-row">
+            <h2 class="display serif" id="profile-title">不按标签归档，<br>只按<span class="scribble">好奇心<svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11 C42 2 76 16 118 8 C153 2 184 13 216 6"></path><path d="M12 16 C60 9 146 15 208 11"></path></svg></span>迭代。</h2>
+            <p class="section-side-note">没有固定的角色剧本。<br>问题变了，工具和做法也跟着变。</p>
+          </div>
+        </header>
+
+        <div class="profile-grid">
+          <div class="profile-copy">
+            <p class="profile-intro" data-reveal>你好，我是 <strong>passlife02</strong>。一名喜欢把想法从「如果……」推到「它真的能运行」的独立开发者。</p>
+            <div class="profile-body" data-reveal>
+              <p>我的公开作品从工具、界面与三维生成，一直延伸到工业数据网关、网络自动化和游戏原型。它们看起来不属于同一个抽屉，但出发点很一致：遇到一个值得琢磨的问题，就用合适的语言和图形把它讲清楚、做出来。</p>
+              <p>在 <strong>2026 年</strong>，我把 <strong>19 个</strong>公开项目更新到了可以交付的状态——有能离线带走的单文件工具，有可以拖拽把玩的三维小精灵，也有带完整测试的工业参考实现。这个网站，是它们的索引，也是我继续动手的下一条起跑线。</p>
+            </div>
+            <ol class="principles" id="principles" aria-label="工作原则"></ol>
+            <div class="profile-sign" data-reveal>
+              <span class="sign-mark" aria-hidden="true">P.L</span>
+              <div><strong>不急着成为某种人，先成为能把事情做完的人。</strong><small>— FIELD NOTE / 2026</small></div>
+            </div>
+          </div>
+
+          <aside class="dossier-wrap" aria-label="个人档案卡" data-reveal>
+            <div class="dossier-shadow" aria-hidden="true"></div>
+            <article class="dossier">
+              <div class="dossier-top"><span>PERSONNEL FILE <i>//</i> SELF REPORT</span><span>ID <b>P.L-02</b></span></div>
+              <div class="dossier-cut" aria-hidden="true"></div>
+              <div class="dossier-head">
+                <div class="dossier-avatar">
+                  <img src="assets/img/avatar.png" alt="GitHub @passlife02 的像素头像" width="112" height="112">
+                  <span>GITHUB IDENTICON</span>
+                </div>
+                <div class="dossier-id">
+                  <p>FIELD OPERATOR / 独立开发者</p>
+                  <h3>PASSLIFE<span>02</span></h3>
+                  <small>创意工程师 · 把想法做成能跑的东西</small>
+                </div>
+                <span class="dossier-bigno" aria-hidden="true">02</span>
+              </div>
+              <dl class="dossier-rows">
+                <div><dt>ALIAS</dt><dd>passlife02</dd></div>
+                <div><dt>ROLE</dt><dd>独立开发者 · 创意工程师</dd></div>
+                <div><dt>FOCUS</dt><dd>TOOLS · UI · 3D · PLAY</dd></div>
+                <div><dt>ON GITHUB</dt><dd>2024.09 → PRESENT</dd></div>
+                <div><dt>STATUS</dt><dd><i class="status-dot"></i> BUILDING / OPEN TO CURIOSITY</dd></div>
+              </dl>
+              <div class="dossier-principles">
+                <span>WORK ETHOS</span>
+                <div><b>拆开来看</b><i>→</i><b>做成能用</b><i>→</i><b>保持好玩</b></div>
+              </div>
+              <div class="dossier-bottom">
+                <span class="barcode barcode-dossier" aria-hidden="true"></span>
+                <span class="dossier-note">THIS IS NOT AN OFFICIAL DOCUMENT.<br>JUST A SELF-REPORT FROM THE BUILD LOG.</span>
+                <span class="dossier-seal" aria-hidden="true"><small>BUILD</small><strong>KEEP</strong><small>GOING</small></span>
+              </div>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · WORKS -->
+    <section class="section works" id="works" data-section="works" aria-labelledby="works-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-code"><span>02</span><i></i>WORKS <em>SELECTED BUILDS / 07 OF 20</em></p>
+          <div class="section-head-row">
+            <h2 class="display serif" id="works-title">让每个想法，<br>都有可运行的形态。</h2>
+            <p class="section-side-note">从 20 个公开仓库里挑出 7 个代表作品。<br>点开任意一张卡片，展开它的任务简报。</p>
+          </div>
+        </header>
+        <div class="works-bar" data-reveal>
+          <span><i class="legend-dot legend-featured"></i> 07 SELECTED / 精选档案</span>
+          <span class="works-bar-mid">按问题域陈列 · 不按热度排序</span>
+          <span><i class="legend-dot legend-live"></i> LIVE = 可直接在线体验</span>
+        </div>
+        <div class="works-grid" id="worksGrid"></div>
+
+        <div class="archive" id="archive" data-reveal>
+          <div class="archive-head">
+            <div>
+              <p class="micro-label">ARCHIVE INDEX <span>//</span> ALL PUBLIC REPOSITORIES</p>
+              <h3>实验档案 <span>／ 其余 13 个公开仓库</span></h3>
+            </div>
+            <span class="archive-count"><b>13</b> / 20</span>
+          </div>
+          <div class="archive-cols" aria-hidden="true"><span>A / NO.</span><span>PROJECT / 一句话</span><span>STACK</span><span>OPEN</span></div>
+          <div class="archive-list" id="archiveList"></div>
+          <div class="archive-foot">
+            <span>数据同步自 GitHub <a href="https://github.com/passlife02" target="_blank" rel="noopener">@passlife02</a> · 快照 2026.12.26</span>
+            <span>20 REPOSITORIES · 19 BUILT IN 2026 · 1 EARLY HELLO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · MODULES -->
+    <section class="section modules" id="modules" data-section="modules" aria-labelledby="modules-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-code"><span>03</span><i></i>MODULES <em>WHAT I DO / HOW I THINK</em></p>
+        </header>
+        <div class="modules-grid">
+          <div class="modules-intro" data-reveal>
+            <h2 class="display serif" id="modules-title">把问题拆开，<br>把体验做完整。</h2>
+            <p>我把做过的事情归成五个模块。它们不是互相隔开的抽屉，而是经常互相借工具的同一张工作台：写算法时惦记界面，搭系统时也想着人怎么用。</p>
+            <p>每个模块里都列着真实的公开项目。没有虚构的熟练度百分比，只有已经交出去的代码与作品。</p>
+            <div class="modules-total">
+              <div class="total-num"><span id="moduleTotal">19</span><small>BUILDS</small></div>
+              <p>个作品，分布在五个模块里。<br><span>另有一个 2024 年的起点，收在实验档案里。</span></p>
+            </div>
+            <div class="modules-stamp" aria-hidden="true">
+              <span class="barcode barcode-modules"></span>
+              <span>NO. 03 — CAPABILITY INDEX<br>REV. 2026.12 / PASSLIFE02</span>
+              <svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="none" stroke="currentColor" stroke-opacity=".35"></circle><circle cx="38" cy="38" r="28" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 4"></circle><path d="M38 8 v18 M38 50 v18 M8 38 h18 M50 38 h18" stroke="currentColor" stroke-width="1.5"></path><rect x="30" y="30" width="16" height="16" fill="#f5e94e" transform="rotate(45 38 38)"></rect></svg>
+            </div>
+          </div>
+          <div class="modules-list" id="modulesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · CONTACT (light paper section) -->
+    <section class="section contact" id="contact" data-section="contact" aria-labelledby="contact-title">
+      <div class="contact-stripe" aria-hidden="true"></div>
+      <div class="container contact-inner">
+        <header class="section-head contact-head" data-reveal>
+          <p class="section-code"><span>04</span><i></i>CONTACT <em>SAY HELLO / OR JUST SAY HI</em></p>
+          <span class="contact-file-tag">FILE CLOSED? <b>NEVER.</b></span>
+        </header>
+        <div class="contact-main">
+          <h2 class="display serif contact-title" id="contact-title" data-reveal>有想法，就<span class="highlight">把它做出来。</span></h2>
+          <p class="contact-lead" data-reveal>我喜欢把问题拆开，把体验打磨到最后一像素，也欢迎新的问题来敲门。这个网站没有后台、没有追踪器，最好的联络方式就是 GitHub —— 来逛逛，或者打个招呼。</p>
+          <div class="contact-grid">
+            <a class="contact-card contact-card-main" href="https://github.com/passlife02" target="_blank" rel="noopener" data-reveal>
+              <span class="contact-card-label">FIND ME ON GITHUB <i>↗</i></span>
+              <strong>@passlife02</strong>
+              <span class="contact-card-more">代码 · 提交记录 · 正在长出来的新东西 <b>→</b></span>
+            </a>
+            <div class="contact-card contact-card-copy" data-reveal>
+              <span class="contact-card-label">COPY CALL SIGN</span>
+              <div class="copy-row">
+                <code id="handleText">passlife02</code>
+                <button class="copy-btn" id="copyHandle" type="button" aria-label="复制 GitHub 代号 passlife02"><span>复制代号</span><i aria-hidden="true">⧉</i></button>
+              </div>
+              <p>先复制，再粘贴到 GitHub 搜索框。</p>
+            </div>
+            <div class="contact-meta" data-reveal>
+              <div><span>PUBLIC REPOS</span><strong>20</strong></div>
+              <div><span>FOCUS</span><strong>TOOLS · UI · 3D · PLAY</strong></div>
+              <div><span>CONTACT VIA</span><strong>GITHUB ONLY</strong></div>
+            </div>
+          </div>
+          <p class="contact-sign" data-reveal>没有比一个能跑的作品更好的自我介绍。<span>— PASSLIFE02</span></p>
+        </div>
+        <div class="contact-bottom" aria-hidden="true">
+          <span>THANKS FOR SCROLLING</span>
+          <span class="contact-line"></span>
+          <span>END OF FILE / 2026</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#index" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true"><i></i></span>
+          <span class="brand-name">PASSLIFE<span>//</span>02</span>
+        </a>
+        <p>把想法，做成能跑的东西。<br>独立开发者 · 创意工程师</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#profile">01 档案</a>
+        <a href="#works">02 作品</a>
+        <a href="#modules">03 模块</a>
+        <a href="#contact">04 联系</a>
+        <a href="https://github.com/passlife02" target="_blank" rel="noopener">GITHUB ↗</a>
+      </nav>
+      <div class="footer-side">
+        <p class="footer-build">HANDMADE WITH <span>HTML / CSS / JS</span><br>NO FRAMEWORK · NO TRACKING · NO EXTERNAL REQUESTS</p>
+        <p class="footer-fine">个人作品展示。工业终端与战术档案仅为视觉语言，与任何游戏公司无关；所有项目图形均为原创 SVG。</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 PASSLIFE02. ALL BUILDS BELONG TO THEIR MAKER.</span>
+      <span class="footer-status"><i></i> STATUS: ALWAYS BUILDING</span>
+      <a href="#index" class="back-top" id="backTop">BACK TO TOP <span>↑</span></a>
+    </div>
+  </footer>
+
+  <!-- Work dossier modal -->
+  <div class="modal" id="workModal" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-bar">
+        <span class="modal-bar-title">BUILD DOSSIER <i>//</i> <span id="modalNo">W.00</span></span>
+        <button class="modal-close" id="modalClose" type="button" data-modal-close><span>CLOSE</span><kbd>ESC</kbd></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">
+      <strong>PASSLIFE02</strong> — 把想法，做成能跑的东西。<br>
+      独立开发者 · 创意工程师。作品与代码都在 <a href="https://github.com/passlife02">GitHub @passlife02</a>；启用 JavaScript 可查看完整交互作品档案。
+    </div>
+  </noscript>
+</body>
+</html>
