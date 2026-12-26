@@ -1,6 +1,6 @@
 # NOTICE — credits, sources & fan-project boundary
 
-`PASSLIFE // 02 — FEUERWERK · MAD DOG PROTOCOL` is an independent, **non-commercial, unofficial fan-made personal portfolio** for GitHub user **@passlife02**. It is not affiliated with, sponsored, endorsed by, or officially connected to:
+`PASSLIFE // 02 — FEUERWERK · CINEMA STAGE / MAD DOG PROTOCOL` is an independent, **non-commercial, unofficial fan-made personal portfolio** for GitHub user **@passlife02**. It is not affiliated with, sponsored, endorsed by, or officially connected to:
 
 - Shanghai Hypergryph Network Technology Co., Ltd. (上海鹰角网络科技有限公司), rights holder of *Arknights / 明日方舟*, *Arknights: Endfield / 明日方舟：终末地* and related properties;
 - the rights holders of *Youjo Senki / 幼女戦記 / The Saga of Tanya the Evil* — **© カルロ・ゼン・KADOKAWA刊／幼女戦記製作委員会**;
@@ -11,16 +11,16 @@
 
 ### 1 · Original AI-generated fan visuals (four files)
 
-As of **v7** (2026-12-26), every character and scene illustration in the site is an original image-generation-model work made for this portfolio, then converted to WebP. **No official *Tanya the Evil* character render, screenshot, or footage is included in the v7 tree.** Earlier v5 official files (`tanya-main.webp`, `tanya-full.png`, `tanya-face-*.png`, `tanya-faces.png`, `tanya-main-orig.png`) were removed from the working tree in v6; the v6 operator images (`operator-full.webp`, `expression-sheet.webp`) were removed in v7; they remain only in git history.
+As of **v8** (2026-12-26), every character and scene illustration in the site is an original image-generation-model work made for this portfolio, then converted to WebP. **No official *Tanya the Evil* character render, screenshot, or footage is included in the v8 tree.** Earlier v5 official files (`tanya-main.webp`, `tanya-full.png`, `tanya-face-*.png`, `tanya-faces.png`, `tanya-main-orig.png`) were removed from the working tree in v6; the v6 operator images (`operator-full.webp`, `expression-sheet.webp`) were removed in v7; they remain only in git history. v8 adds no new art files: the four images below are re-composed as the three full-bleed acts of the CINEMA STAGE hero (`keyvisual` / `mad-dog-boot` / `field-desk`) plus the still-used capital and interlude backdrops.
 
 | Shipped file | Generated source (outside repo) | Use |
 | --- | --- | --- |
-| `assets/img/gen/keyvisual.webp` (1536×1152) | `dsh-image-gen/image-d63ad6e1.png` (sha256 `d63ad6e1…`) | Hero key visual: silver-blond officer in dark emerald uniform and peaked cap, burning gothic war cathedral, airships, cyan magic, golden halo |
+| `assets/img/gen/keyvisual.webp` (1536×1152) | `dsh-image-gen/image-d63ad6e1.png` (sha256 `d63ad6e1…`) | CINEMA STAGE act 1 「决战前夜」 + glass HUD portrait: silver-blond officer in dark emerald uniform and peaked cap, burning gothic war cathedral, airships, cyan magic, golden halo |
 | `assets/img/gen/mad-dog-boot.webp` (1536×1152) | `dsh-image-gen/image-1e7d799b.png` (sha256 `1e7d799b…`) | **MAD DOG / 狂犬** full-screen boot gate on desktop and mobile: feral grin, crimson burning sky, shattered halo, cyan lightning, torn gothic towers |
 | `assets/img/gen/imperial-capital.webp` (1536×1152) | `dsh-image-gen/image-209354ae.png` (sha256 `209354ae…`) | Gothic imperial capital backdrop for hero / records / neural / PRTS link gate |
-| `assets/img/gen/field-desk.webp` (1536×1152) | `dsh-image-gen/image-07dd38b8.png` (sha256 `07dd38b8…`) | Hero postcard + `Kriegsspiel` interlude still-life |
+| `assets/img/gen/field-desk.webp` (1536×1152) | `dsh-image-gen/image-07dd38b8.png` (sha256 `07dd38b8…`) | CINEMA STAGE act 3 「兵棋推演」 + `Kriegsspiel` interlude still-life |
 
-The generation briefs were authored for this site, asking for an **original fan reimagining** rather than a copy of any existing official illustration. The images are presented as *原创 AI 生成同人视觉 / ORIGINAL FAN KEY VISUAL*, never as official game art, official collaboration, merchandise or licensed material. The name **Tanya Degurechaff / 谭雅·德古雷查夫** and *Youjo Senki* remain the property of their rights holders. The fan visuals are distributed as part of this non-commercial project under the repository's MIT licence **only to the extent of the project author's own contribution**; no rights in the underlying character or franchise are granted or claimed.
+The generation briefs were authored for this site, asking for an **original fan reimagining** rather than a copy of any existing official illustration. The images are presented as *原创 AI 生成同人视觉 / ORIGINAL AI ART*, never as official game art, official collaboration, merchandise or licensed material. The name **Tanya Degurechaff / 谭雅·德古雷查夫** and *Youjo Senki* remain the property of their rights holders. The fan visuals are distributed as part of this non-commercial project under the repository's MIT licence **only to the extent of the project author's own contribution**; no rights in the underlying character or franchise are granted or claimed.
 
 ### 2 · Original code-drawn visuals
 
@@ -30,7 +30,7 @@ All remaining visual material was hand-authored for this repository under the MI
 - `assets/img/avatar.png` — the public GitHub identicon of account `passlife02` (fetched from `https://avatars.githubusercontent.com/u/180282619?v=4`) used for the owner's own identity card.
 - `assets/img/favicon.svg` — original gold-crest hexagon.
 - `assets/img/og-cover.png`, `assets/img/og-boot.png` — crops of this project's own screenshots.
-- All CSS / SVG / Canvas artwork: cut corners, hazard stripes, calibration crosshairs, scanlines, star-dust cursor, orbit neural canvas, boot scanlines, vinyl dock, sector plates, dust and gradient lighting.
+- All CSS / SVG / Canvas artwork: cut corners, hazard stripes, calibration crosshairs, scanlines, star-dust cursor, orbit neural canvas, boot scanlines, vinyl dock, sector plates, dust and gradient lighting. v8 adds the `stage.css` / `stage.js` CINEMA STAGE: three full-bleed plates, stage director, glass operator HUD, pointer parallax and the two-colour ember canvas.
 
 ### 3 · Open-source fonts (SIL OFL 1.1)
 

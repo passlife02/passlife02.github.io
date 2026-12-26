@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/ark.css">
   <link rel="stylesheet" href="assets/css/requiem.css">
+  <link rel="stylesheet" href="assets/css/stage.css">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body class="is-booting">
@@ -104,57 +105,65 @@
 
     <main id="main">
       <!-- ══════════ 00 / HERO ══════════ -->
-      <section class="hero" id="home" data-section="home" aria-label="首页">
-        <div class="hero-bg" aria-hidden="true">
-          <img class="hero-bgimg" src="assets/img/gen/imperial-capital.webp" width="1536" height="1152" alt="">
-          <span class="hero-bgshade"></span>
-          <span class="hero-grid"></span>
-          <span class="hero-glow g1"></span><span class="hero-glow g2"></span>
-          <span class="hero-arc"></span>
-          <span class="hero-ghost">TANYA</span>
-          <span class="hero-rail rail-l">P.L-02 // TACTICAL PERSONAL TERMINAL // 20 BUILDS // EST.2024 //</span>
-          <span class="hero-rail rail-r">OPERATOR LINK ESTABLISHED // TANYA DEGURECHAFF // FILE 00 //</span>
-        </div>
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <p class="hero-kicker" data-reveal><i></i><span>TACTICAL PERSONAL TERMINAL</span><b>//</b><em>个人作战终端</em></p>
-            <h1 class="hero-h1" aria-label="PASS LIFE 02" data-reveal style="--d:.06s">
-              <span class="h1-pass">PASS</span>
-              <span class="h1-life">LIFE</span>
-              <span class="h1-no"><i>//</i><b>02</b></span>
-            </h1>
-            <p class="hero-cn cn" data-reveal style="--d:.12s">把想法，锻造成<br><span>能运行的兵器。</span></p>
-            <p class="hero-lead" data-reveal style="--d:.18s">独立开发者 <b>passlife02</b> 的作战档案。七件主打作品、二十处技术坐标，以及一位意外接入终端的特别干员。</p>
-            <div class="hero-cta" data-reveal style="--d:.24s">
-              <a class="btn btn-gold" href="#records"><span>进入作战记录</span><b>→</b></a>
-              <a class="btn btn-line" href="#modules"><span>查看能力模块</span><b>↘</b></a>
-            </div>
-            <div class="hero-meta" data-reveal style="--d:.3s"><span>LOC // ONLINE</span><span>ID // PASSLIFE02</span><span>ROLE // 独立开发者 · 创意工程师</span><span class="hm-bgm"><i></i> BGM // JUGGERNAUT — SCOTT BUCKLEY</span></div>
+      <!-- ══════════ HERO / CINEMA STAGE v8 ══════════ -->
+      <section class="hero od-stage" id="home" data-section="home" data-plate="keyvisual" aria-label="首页：TANYA 作战终端主舞台">
+        <div class="od-viewport" id="odViewport">
+          <div class="od-bgwrap" aria-hidden="true">
+            <div class="od-plate is-active" data-plate="keyvisual"><img src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt=""></div>
+            <div class="od-plate" data-plate="maddog"><img src="assets/img/gen/mad-dog-boot.webp" width="1536" height="1152" alt=""></div>
+            <div class="od-plate" data-plate="krieg"><img src="assets/img/gen/field-desk.webp" width="1536" height="1152" alt=""></div>
+            <span class="od-veil"></span><span class="od-grain"></span><span class="od-scan"></span><span class="od-sweep"></span><span class="od-wipe"></span>
+            <canvas class="od-embers" id="odEmbers"></canvas>
+            <span class="od-bigkanji" id="odKanji">决战</span>
+            <span class="od-ghost" id="odGhost">KEY VISUAL</span>
+            <span class="od-rail od-rail-l">P.L-02 // MAD DOG PROTOCOL // 20 BUILDS // EST. 2024 //</span>
+            <span class="od-rail od-rail-r">OPERATOR LINK ESTABLISHED // TANYA DEGURECHAFF // FILE 00 //</span>
+            <span class="od-rune r1"></span><span class="od-rune r2"></span><span class="od-rune r3"></span>
+            <i class="od-slash os1"></i><i class="od-slash os2"></i><i class="od-slash os3"></i>
+            <span class="od-corner oc-tl"></span><span class="od-corner oc-tr"></span><span class="od-corner oc-bl"></span><span class="od-corner oc-br"></span>
           </div>
 
-          <div class="hero-stage" id="heroStage" data-reveal style="--d:.12s">
-            <span class="stage-block sb-a" aria-hidden="true"></span>
-            <span class="stage-block sb-b" aria-hidden="true"></span>
-            <span class="stage-ring" aria-hidden="true">PASSLIFE // 02 // OPERATOR LINK // TANYA // 6★ // </span>
-            <span class="stage-bigword" aria-hidden="true">TANYA</span>
-            <figure class="hero-operator" id="heroOperator">
-              <img class="hero-art" src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt="原创 AI 生成的特别干员同人主视觉：银金短发、冰蓝双眼、墨绿军装的航空魔导军官，背景是燃火的哥特都市、飞艇与金色魔法光环">
-              <span class="hero-scan" aria-hidden="true"></span>
-              <span class="hero-artshade" aria-hidden="true"></span>
-              <div class="hero-tag tag-tl"><span>GUEST OPERATOR</span><b>00</b></div>
-              <div class="hero-tag tag-tr"><b>★★★★★★</b><span>SIX STAR</span></div>
-              <div class="hero-identity"><span>TANYA DEGURECHAFF</span><strong>原创同人主视觉 // ORIGINAL FAN KEY VISUAL</strong></div>
-              <div class="hero-stamp" aria-hidden="true"><b>203</b><small>RD</small><span>AERIAL<br>MAGE</span></div>
-            </figure>
-            <figure class="hero-postcard" aria-hidden="true">
-              <span class="hp-tape"></span>
-          <img src="assets/img/gen/field-desk.webp" width="1536" height="1152" alt="">
-              <figcaption><span>FIELD STUDY // 03</span><b>KRIEGSSPIEL</b></figcaption>
-            </figure>
-            <span class="stage-cross sc-a" aria-hidden="true">+</span><span class="stage-cross sc-b" aria-hidden="true">+</span>
-            <div class="hero-callout hc-a"><i></i><span>CLASS // 航空魔导士<small>SKY CASTER</small></span></div>
-            <div class="hero-callout hc-b"><i></i><span>ART // 原创生成视觉<small>KEY VISUAL 00 / AI</small></span></div>
-            <div class="hero-cursorhint" aria-hidden="true"><i></i> MOVE TO PARALLAX</div>
+          <div class="container od-inner">
+            <div class="od-copy">
+              <p class="od-kicker" data-reveal><i></i><span>TACTICAL PERSONAL TERMINAL</span><b>//</b><em>个人作战终端</em></p>
+              <h1 class="od-title" data-reveal aria-label="PASS LIFE 02">
+                <span class="od-t1">PASS</span>
+                <span class="od-t2">LIFE<sup>//</sup><b>02</b></span>
+              </h1>
+              <div class="od-tagline" data-reveal><span>FEUERWERK</span><b>灰烬作战档案</b><i>FAN ART / 2026</i></div>
+              <p class="od-claim" data-reveal>把想法，锻造成<br><mark>能运行的兵器。</mark></p>
+              <p class="od-lead" data-reveal>独立开发者 <b>passlife02</b> 的作战档案。七件主打作品、二十处技术坐标，以及一场以代码为炮火的长期远征。</p>
+              <div class="od-actions" data-reveal>
+                <a class="btn btn-gold" href="#records"><span>进入作战记录</span><b>→</b></a>
+                <a class="btn btn-line" href="#modules"><span>查看能力模块</span><b>↘</b></a>
+              </div>
+              <div class="od-meta" data-reveal><span>LOC // ONLINE</span><span>ID // PASSLIFE02</span><span>BGM // JUGGERNAUT — SCOTT BUCKLEY</span><span class="od-live"><i></i> SIGNAL // STABLE</span></div>
+            </div>
+          </div>
+
+          <aside class="od-hud" aria-label="特别干员档案摘要">
+            <div class="od-hud-top"><span><i></i> FILE 00 // SPECIAL GUEST</span><b>★★★★★★</b></div>
+            <div class="od-hud-name"><span>TANYA</span><b>DEGURECHAFF</b></div>
+            <div class="od-hud-sub"><span>航空魔导士 / SKY CASTER</span><em>THE DEVIL OF THE RHINE</em></div>
+            <div class="od-hud-bars">
+              <div><span>机动</span><i><b style="width:94%"></b></i><em>S</em></div>
+              <div><span>火力</span><i><b style="width:97%"></b></i><em>S</em></div>
+              <div><span>战术</span><i><b style="width:95%"></b></i><em>S</em></div>
+              <div><span>生存</span><i><b style="width:82%"></b></i><em>A</em></div>
+              <div><span>协同</span><i><b style="width:74%"></b></i><em>B</em></div>
+            </div>
+            <p class="od-hud-quote">“我不是在战斗，我是在计算生存的最优解。”</p>
+            <div class="od-hud-foot"><span>原创生成视觉 / ORIGINAL AI ART</span><span>P.L-02 / 203RD</span></div>
+          </aside>
+
+          <div class="od-controls" aria-label="主舞台场景切换">
+            <div class="od-dir-head"><span>STAGE DIRECTOR // 场景切换</span><b id="odPlateNo">01 / 03</b></div>
+            <div class="od-dir-btns" role="tablist" aria-label="选择主视觉">
+              <button class="od-dir is-active" type="button" role="tab" aria-selected="true" data-plate="keyvisual" data-kanji="决战" data-ghost="KEY VISUAL" data-no="01 / 03" data-title="决战前夜" data-sub="THE DEVIL OF THE RHINE"><span>01</span><b>决战前夜</b><em>KEY VISUAL</em></button>
+              <button class="od-dir" type="button" role="tab" aria-selected="false" data-plate="maddog" data-kanji="狂犬" data-ghost="MAD DOG" data-no="02 / 03" data-title="狂犬检录" data-sub="MAD DOG PROTOCOL"><span>02</span><b>狂犬检录</b><em>MAD DOG</em></button>
+              <button class="od-dir" type="button" role="tab" aria-selected="false" data-plate="krieg" data-kanji="兵棋" data-ghost="KRIEGSSPIEL" data-no="03 / 03" data-title="兵棋推演" data-sub="KRIEGSSPIEL / FIELD NOTES"><span>03</span><b>兵棋推演</b><em>KRIEGSSPIEL</em></button>
+            </div>
+            <div class="od-dir-note"><span id="odCapTitle">决战前夜</span><em id="odCapSub">THE DEVIL OF THE RHINE</em><i>点击切换场景 · 画面将随光标产生视差</i></div>
           </div>
         </div>
 
@@ -381,5 +390,6 @@
   <script src="assets/js/art.js" defer></script>
   <script src="assets/js/ark.js" defer></script>
   <script src="assets/js/requiem.js" defer></script>
+  <script src="assets/js/stage.js" defer></script>
 </body>
 </html>

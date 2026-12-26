@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v8.0 — CINEMA STAGE 电影主舞台（2026-12-26）
+
+- **首屏重做**：从暗色卡片升级为全幅三幕舞台（`assets/css/stage.css` + `assets/js/stage.js`）——`决战前夜` 冷青、`狂犬检录` 朱红、`兵棋推演` 琥珀；三张原创生成主视觉铺满首屏并叠加扫描线、斜切 wipe、符文、幽灵大字、双色 Canvas 余烬。
+- **Stage Director**：右上场景按钮 + 键盘方向 / Home / End 可直接切幕；`--od-accent` 联动描边 `LIFE`、高亮句、玻璃 HUD 数据条和巨型底字。
+- **玻璃 HUD**：Tanya 特别干员摘要（六星、五维条、语录、原创生成视觉披露）移入右下半透明面板，不再单独占用一整章；v7 的干员立绘章节、拍立得、旧 `.hero-art` 全部保持移除。
+- **响应式**：桌面保留满幅舞台 + 全屏 HUD；手机端隐藏 HUD 与侧栏，在原画下保留三按钮 Stage Director 卡片；320–1920 全部无横向溢出。
+- **验收**：`scripts/verify.mjs` 33 项全绿；桌面 1440×7198，手机 390×8462。
+- **文档与 OG**：README 增补 v8、舞台截图 `docs/screenshots/stage-maddog.png` / `stage-krieg.png`，并以新 hero / boot 重生成 `assets/img/og-cover.png` 与 `og-boot.png`。
+
 ## v7.1 — 联系频道绑定（2026-12-26）
 
 - **微信点亮**：新增 `assets/img/wechat-qr.png`（从号主提供的微信二维码裁切、保留白边），频道显示微信号 `YF13282189190`，点击在新标签打开二维码供扫码添加；昵称「基地哦今晚」写入配置说明。

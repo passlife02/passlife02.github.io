@@ -286,8 +286,8 @@ try {
   section('Static delivery & source invariants');
   await check('v7 entry + every local asset respond 200', async () => {
     const needed = [
-      'index.html', 'assets/css/ark.css', 'assets/css/requiem.css',
-      'assets/js/content.js', 'assets/js/art.js', 'assets/js/ark.js', 'assets/js/requiem.js',
+      'index.html', 'assets/css/ark.css', 'assets/css/requiem.css', 'assets/css/stage.css',
+      'assets/js/content.js', 'assets/js/art.js', 'assets/js/ark.js', 'assets/js/requiem.js', 'assets/js/stage.js',
       'assets/fonts/fonts.css', 'assets/fonts/saira-var.woff2',
       'assets/fonts/barlow-condensed-500.woff2', 'assets/fonts/barlow-condensed-600.woff2',
       'assets/fonts/barlow-condensed-700.woff2', 'assets/fonts/barlow-condensed-800.woff2',
@@ -308,8 +308,8 @@ try {
   });
   await check('v7 is a single lean terminal: five sections, no operator annex, no legacy framework', async () => {
     const html = read('index.html');
-    assert(html.includes('assets/css/ark.css') && html.includes('assets/css/requiem.css'), 'v7 css missing');
-    assert(html.includes('assets/js/ark.js') && html.includes('assets/js/requiem.js'), 'v7 js missing');
+    assert(html.includes('assets/css/ark.css') && html.includes('assets/css/requiem.css') && html.includes('assets/css/stage.css'), 'v8 css missing');
+    assert(html.includes('assets/js/ark.js') && html.includes('assets/js/requiem.js') && html.includes('assets/js/stage.js'), 'v8 js missing');
     assert(/<title>[^<]*FEUERWERK[^<]*原创干员终端/.test(html), 'v7 title missing');
     assert(/<html lang="zh-CN"/.test(html) && /<h1[\s>]/.test(html), 'missing zh-CN / h1');
     for (const id of ['home', 'records', 'neural', 'notes', 'modules', 'contact']) assert(html.includes(`id="${id}"`), `section missing: ${id}`);
@@ -331,7 +331,7 @@ try {
     }
     const html = read('index.html');
     assert(!/assets\/img\/tanya-/i.test(html), 'official Tanya render referenced in index');
-    assert(html.includes('ORIGINAL FAN KEY VISUAL') && html.includes('原创 AI 生成同人视觉'), 'generated-art disclosure missing');
+    assert(html.includes('ORIGINAL AI ART') && html.includes('原创 AI 生成同人视觉'), 'generated-art disclosure missing');
     return '4 bespoke images, 0 official renders';
   });
   await check('every local href/src target referenced by index exists', async () => {
@@ -442,36 +442,66 @@ try {
     assert(b.ct > a.ct + 0.4 && !b.paused, `audio clock not advancing: ${a.ct} → ${b.ct}`);
     return `${a.dur.toFixed(1)}s · ${a.ct.toFixed(2)} → ${b.ct.toFixed(2)}s · vol ${b.vol.toFixed(2)} · saved on`;
   });
-  await check('hero features original AI key visual + generated field-desk postcard, original disclosure, no annex', async () => {
+  await check('hero is the v8 CINEMA STAGE: full-bleed key visual, glass HUD, three scene directors, no annex', async () => {
     const s = await browser.evaluate(`(() => {
-      const art = document.querySelector('.hero-art'), post = document.querySelector('.hero-postcard img');
-      return { art: art ? { src: art.getAttribute('src'), w: art.naturalWidth, ok: art.complete } : null,
-        post: post ? { src: post.getAttribute('src'), w: post.naturalWidth, ok: post.complete } : null,
+      const stage = document.querySelector('.od-stage'), art = document.querySelector('.od-plate.is-active img'), hud = document.querySelector('.od-hud');
+      const plates = Array.from(document.querySelectorAll('.od-plate')), dirs = Array.from(document.querySelectorAll('.od-dir'));
+      const hr = hud ? hud.getBoundingClientRect() : null;
+      return {
+        plate: stage ? stage.dataset.plate : '', accent: stage ? getComputedStyle(stage).getPropertyValue('--od-accent').trim() : '',
+        plates: plates.length, dirs: dirs.map((d) => d.dataset.plate), activeDir: document.querySelector('.od-dir.is-active')?.dataset.plate || '',
+        art: art ? { src: art.getAttribute('src'), w: art.naturalWidth, ok: art.complete, vis: getComputedStyle(art).display } : null,
+        hud: hud ? { w: Math.round(hr.width), h: Math.round(hr.height), op: parseFloat(getComputedStyle(hud).opacity) || 0, vis: getComputedStyle(hud).visibility, text: hud.innerText } : null,
+        h1: (document.querySelector('.od-title')?.innerText || '').replace(/\\s+/g, ''),
+        secondary: document.querySelector('.od-actions .btn-line')?.getAttribute('href') || '',
+        secs: document.querySelectorAll('.hero-stats .hstat').length, oldPostcard: !!document.querySelector('.hero-postcard'), oldArt: !!document.querySelector('.hero-art'),
         operator: !!document.getElementById('operator'), imgs: Array.from(document.images).map((i) => i.getAttribute('src') || ''),
-        h1: (document.querySelector('.hero h1')?.innerText || '').replace(/\\s+/g, ''), secondary: document.querySelector('.hero-copy .btn-line')?.getAttribute('href') || '',
-        secs: Array.from(document.querySelectorAll('.hstat')).length, identity: (document.querySelector('.hero-identity')?.innerText || '').replace(/\\s+/g, ' ').trim() };
+        reveal: document.querySelectorAll('.hero [data-reveal]').length
+      };
     })()`);
-    assert(s.art && s.art.ok && s.art.w > 1000 && /assets\/img\/gen\/keyvisual\.webp$/.test(s.art.src), 'generated hero art missing: ' + JSON.stringify(s.art));
-    assert(s.post && s.post.ok && s.post.w > 500 && /assets\/img\/gen\/field-desk\.webp$/.test(s.post.src), 'generated postcard missing: ' + JSON.stringify(s.post));
-    assert(!s.operator && !s.imgs.some((x) => /tanya-|operator-full|expression-sheet/i.test(x)), 'annex / official renders still present');
-    assert(s.h1.includes('PASSLIFE') && s.h1.includes('02'), 'hero h1 wrong: ' + s.h1);
-    assert(s.secs === 4, 'hero stats missing: ' + s.secs);
-    assert(s.secondary === '#modules', 'hero secondary CTA should now point to #modules, got ' + s.secondary);
-    assert(s.identity.includes('TANYA DEGURECHAFF') && s.identity.includes('原创同人主视觉'), 'hero identity caption missing');
-    return 'keyvisual + field-desk · secondary → #modules';
+    assert(s.plate === 'keyvisual' && s.accent === '#63e5ff' && s.activeDir === 'keyvisual', 'default stage wrong: ' + JSON.stringify(s));
+    assert(s.art && s.art.ok && s.art.w > 1000 && /assets\/img\/gen\/keyvisual\.webp$/.test(s.art.src), 'key visual plate missing: ' + JSON.stringify(s.art));
+    assert(s.plates === 3 && s.dirs.length === 3 && s.dirs.join(',') === 'keyvisual,maddog,krieg', 'scene directors wrong: ' + JSON.stringify(s.dirs));
+    const hudText = s.hud ? s.hud.text.replace(/\s+/g, ' ') : '';
+    assert(s.hud && s.hud.vis === 'visible' && s.hud.w > 200 && s.hud.op > 0.8 && /TANYA DEGURECHAFF/.test(hudText) && /ORIGINAL AI ART/.test(hudText), 'glass HUD missing: ' + JSON.stringify(s.hud));
+    assert(s.h1.includes('PASSLIFE') && s.h1.includes('02'), 'stage h1 wrong: ' + s.h1);
+    assert(s.secs === 4 && s.secondary === '#modules' && s.reveal === 8, 'hero stats / secondary CTA / reveals wrong: ' + JSON.stringify({ secs: s.secs, secondary: s.secondary, reveal: s.reveal }));
+    assert(!s.oldPostcard && !s.oldArt && !s.operator && !s.imgs.some((x) => /tanya-|operator-full|expression-sheet/i.test(x)), 'legacy hero layers / official renders still present');
+    return 'keyvisual · 3 plates · glass HUD · 8 hero reveals';
   });
-  await check('all decorative motion is frozen at rest: hero, interlude, LED, disc and sparks stay still', async () => {
+  await check('CINEMA STAGE scene director: click & keyboard switch all three acts, accent and active plate follow', async () => {
+    const read = () => browser.evaluate(`(() => { const s = document.querySelector('.od-stage'), a = document.querySelector('.od-plate.is-active img'); return { plate: s.dataset.plate, accent: getComputedStyle(s).getPropertyValue('--od-accent').trim(), cap: document.getElementById('odCapTitle').textContent.trim(), sub: document.getElementById('odCapSub').textContent.trim(), no: document.getElementById('odPlateNo').textContent.trim(), kanji: document.getElementById('odKanji').textContent.trim(), ghost: document.getElementById('odGhost').textContent.trim(), active: document.querySelector('.od-dir.is-active').dataset.plate, selected: Array.from(document.querySelectorAll('.od-dir')).filter((d) => d.getAttribute('aria-selected') === 'true').length, src: a ? a.getAttribute('src') : '', ok: !!(a && a.complete && a.naturalWidth > 1000) }; })()`);
+    await browser.click('.od-dir[data-plate="maddog"]');
+    await sleep(1100);
+    let s = await read(), act = 'click';
+    assert(s.plate === 'maddog' && s.active === 'maddog' && s.selected === 1 && s.accent === '#ff4d3a' && s.cap === '狂犬检录' && s.kanji === '狂犬' && s.ghost === 'MAD DOG' && s.no === '02 / 03' && /mad-dog-boot\.webp$/.test(s.src) && s.ok, 'MAD DOG act failed: ' + JSON.stringify(s));
+    await browser.evaluate(`document.querySelector('.od-dir.is-active').focus()`);
+    await browser.key('ArrowRight', 'ArrowRight', 39);
+    await sleep(1100);
+    s = await read(); act = 'keyboard';
+    assert(s.plate === 'krieg' && s.active === 'krieg' && s.selected === 1 && s.accent === '#f3b935' && s.cap === '兵棋推演' && s.kanji === '兵棋' && s.ghost === 'KRIEGSSPIEL' && s.no === '03 / 03' && /field-desk\.webp$/.test(s.src) && s.ok, 'KRIEGSSPIEL act via keyboard failed: ' + JSON.stringify(s));
+    await browser.click('.od-dir[data-plate="keyvisual"]');
+    await sleep(1100);
+    s = await read();
+    assert(s.plate === 'keyvisual' && s.active === 'keyvisual' && s.selected === 1 && s.accent === '#63e5ff' && s.cap === '决战前夜' && s.kanji === '决战' && /keyvisual\.webp$/.test(s.src) && s.ok, 'return to KEY VISUAL failed: ' + JSON.stringify(s));
+    return `click → maddog · ArrowRight → krieg · click → keyvisual (${act})`;
+  });
+  await check('stage layers: legacy hero art is gone, od ember canvas is painted and three plates cover the stage', async () => {
     const s = await browser.evaluate(`(() => {
-      const names = (sel) => { const e = document.querySelector(sel); return e ? getComputedStyle(e).animationName : 'missing'; };
-      return { heroArt: names('.hero-art'), heroBg: names('.hero-bgimg'), inter: names('.inter-bg'), disc: names('.bgm-disc i'), led: names('.led'), heroEmbers: !!document.querySelector('.hero-embers'), sparks: !!document.getElementById('sparkCanvas') };
+      const c = document.getElementById('odEmbers'); let painted = false, cw = 0, ch = 0;
+      if (c) { cw = c.width; ch = c.height; try { const d = c.getContext('2d').getImageData(0, 0, Math.min(cw, 500), Math.min(ch, 700)).data; for (let i = 3; i < d.length; i += 4) { if (d[i]) { painted = true; break; } } } catch (e) {} }
+      const plates = Array.from(document.querySelectorAll('.od-plate')).map((p) => { const r = p.getBoundingClientRect(); return { plate: p.dataset.plate, w: Math.round(r.width), h: Math.round(r.height), op: parseFloat(getComputedStyle(p).opacity) || 0 }; });
+      const hero = document.getElementById('home').getBoundingClientRect();
+      return { oldHero: !!document.querySelector('.hero-art'), oldBg: !!document.querySelector('.hero-art, .hero-bgimg'), oldEmbers: !!document.querySelector('.hero-embers'), sparks: !!document.getElementById('sparkCanvas'), canvas: !!c, cw, ch, painted, plates, hero: [Math.round(hero.width), Math.round(hero.height)] };
     })()`);
-    for (const [k, v] of Object.entries({ heroArt: s.heroArt, heroBg: s.heroBg, inter: s.inter, disc: s.disc, led: s.led })) assert(v === 'none', `${k} still animates: ${v}`);
-    assert(!s.heroEmbers && !s.sparks, 'removed embers/sparks returned');
-    return 'animation-name: none across all decorative layers';
+    assert(!s.oldHero && !s.oldBg && !s.oldEmbers && !s.sparks, 'legacy hero layers returned: ' + JSON.stringify(s));
+    assert(s.canvas && s.cw > 300 && s.ch > 200 && s.painted && s.plates.length === 3 && s.plates.every((p) => p.w >= s.hero[0] - 2 && p.h > 400), 'stage layers incomplete: ' + JSON.stringify(s));
+    return `canvas ${s.cw}×${s.ch} painted · ${s.plates.length} full-bleed plates · hero ${s.hero[0]}×${s.hero[1]}`;
   });
   await check('floating score dock appears after hero, pauses/resumes with persisted state', async () => {
     await browser.evaluate(`window.scrollTo({ top: document.getElementById('records').offsetTop + Math.round(innerHeight * .55), left: 0, behavior: 'instant' })`);
-    await sleep(520);
+    await browser.waitFor(`(() => { const d = document.getElementById('bgmDock'); return document.body.classList.contains('hero-in-view') === false && parseFloat(getComputedStyle(d).opacity) > .5; })()`, 2500);
+    await sleep(120);
     let s = await browser.evaluate(`(() => { const d = document.getElementById('bgmDock'), a = document.getElementById('requiemAudio'); return { hero: document.body.classList.contains('hero-in-view'), cls: d.classList.contains('is-playing'), vis: getComputedStyle(d).visibility, op: parseFloat(getComputedStyle(d).opacity) || 0, rect: (() => { const r = d.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })(), paused: a.paused, ct: a.currentTime }; })()`);
     assert(!s.hero && s.cls && s.op > 0.5 && s.rect[2] > 100 && s.rect[3] > 30, 'score dock not shown after hero: ' + JSON.stringify(s));
     await browser.click('#soundBtn');
@@ -663,11 +693,11 @@ try {
     const b = await browser.evaluate(`(() => {
       const sel = ['#home', '#records', '#deck', '#neural', '.neural-stage', '#notes', '#modules', '#contact', '.site-foot'];
       const out = sel.map((x) => { const e = document.querySelector(x), r = e ? e.getBoundingClientRect() : null; return { x, l: r ? Math.round(r.left) : null, r: r ? Math.round(r.right) : null, w: r ? Math.round(r.width) : null, sw: e ? e.scrollWidth : 0, cw: e ? e.clientWidth : 0 }; });
-      const art = document.querySelector('.hero-art');
-      return { out, iw: innerWidth, art: { ok: art.complete, w: art.naturalWidth }, operator: !!document.getElementById('operator'), post: getComputedStyle(document.querySelector('.hero-postcard')).display };
+      const art = document.querySelector('.od-plate.is-active img');
+      return { out, iw: innerWidth, art: { ok: art.complete, w: art.naturalWidth }, operator: !!document.getElementById('operator'), plate: document.querySelector('.od-stage').dataset.plate, dirs: document.querySelectorAll('.od-dir').length, hud: getComputedStyle(document.querySelector('.od-hud')).display };
     })()`);
     for (const r of b.out) assert(r.w > 0 && r.l >= -1 && r.r <= b.iw + 1, `mobile block overflows: ${JSON.stringify(r)}`);
-    assert(b.art.ok && b.art.w > 1000 && !b.operator, 'mobile hero art / operator state wrong: ' + JSON.stringify(b.art));
+    assert(b.art.ok && b.art.w > 1000 && !b.operator && b.plate === 'keyvisual' && b.dirs === 3, 'mobile stage state wrong: ' + JSON.stringify(b));
     return `${s.total} reveals · 9 blocks within ${b.iw}px · hero ${b.art.w}px`;
   });
   await check('mobile menu opens as styled overlay, focuses first link, closes with Esc and restores focus', async () => {
@@ -727,13 +757,13 @@ try {
     await check(`${w} × ${h}: no horizontal overflow, all v7 blocks and generated hero art fit`, async () => {
       await browser.metrics(w, h, w < 700);
       await browser.goto(base + `?skipboot=1&verify=${w}`, { waitBoot: false });
-      await browser.waitFor(`(() => { const a = document.querySelector('.hero-art'); return !!a && a.complete && a.naturalWidth > 1000; })()`, 5000);
+      await browser.waitFor(`(() => { const a = document.querySelector('.od-plate.is-active img'); return !!a && a.complete && a.naturalWidth > 1000; })()`, 5000);
       await sleep(260);
       const s = await browser.forceReveal();
       const r = await browser.evaluate(`(() => {
         const sel = ['#home', '#records', '#deck', '#neural', '.neural-stage', '#notes', '#modules', '#contact', '.site-foot'];
         const boxes = sel.map((x) => { const e = document.querySelector(x), q = e ? e.getBoundingClientRect() : null; return { x, l: q ? q.left : -99, r: q ? q.right : 99999, w: q ? q.width : 0 }; });
-        const art = document.querySelector('.hero-art');
+        const art = document.querySelector('.od-plate.is-active img');
         return { iw: innerWidth, sw: document.documentElement.scrollWidth, boxes, art: { ok: art.complete, w: art.naturalWidth }, operator: !!document.getElementById('operator'), ch: document.querySelectorAll('#channelGrid .channel').length, wraps: document.documentElement.scrollWidth <= innerWidth + 1 };
       })()`);
       assert(r.art.ok && r.art.w > 1000 && !r.operator && r.ch === 6 && r.wraps, `${w}: art/channels/overflow issue: ${JSON.stringify({ art: r.art, op: r.operator, ch: r.ch, sw: r.sw, iw: r.iw })}`);

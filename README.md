@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="docs/screenshots/hero.png" alt="PASSLIFE // 02 — FEUERWERK · MAD DOG PROTOCOL：原创 AI 主视觉、暗色干员终端与黑金流体排版" width="100%">
+<img src="docs/screenshots/hero.png" alt="PASSLIFE // 02 — FEUERWERK · CINEMA STAGE：三幕全幅原创主视觉、玻璃 HUD 与电影舞台" width="100%">
 
 # PASSLIFE // 02 — FEUERWERK · MAD DOG PROTOCOL
 
 **RESPECT THE ARKNIGHTS. BORROW THE DEVIL.**
 `独立开发者 · 创意工程师` 的非商业同人个人终端。
 
-以 **明日方舟式的实验性界面美术** 为主骨架：全屏「狂犬」检录、原创 AI 主视觉、3D 作战记录卡组、20 节点神经拓扑、PRTS 外链部署页；<br>
+以 **明日方舟式的实验性界面美术** 为主骨架：全幅三幕 **CINEMA STAGE** 主视觉、全屏「狂犬」检录、3D 作战记录卡组、20 节点神经拓扑、PRTS 外链部署页；<br>
 以 **《谭雅战记》** 的战场气质作为特别主题，**全部角色与场景图由图像模型原创生成**；<br>
 配乐使用 Scott Buckley 的 **JUGGERNAUT**（CC-BY 4.0），暗黑战鼓与弦乐随检录完成自动接入。
 
@@ -15,10 +15,27 @@
 
 ![HTML](https://img.shields.io/badge/HTML-CSS-JS-080b0f?style=flat-square&labelColor=ffc63d)
 ![Dependencies](https://img.shields.io/badge/runtime_deps-0-ff5226?style=flat-square&labelColor=080b0f)
-![Checks](https://img.shields.io/badge/verify-32_passed-69e6ff?style=flat-square&labelColor=080b0f)
+![Checks](https://img.shields.io/badge/verify-33_passed-69e6ff?style=flat-square&labelColor=080b0f)
 ![License](https://img.shields.io/badge/code-MIT-ffc63d?style=flat-square&labelColor=080b0f)
 
 </div>
+
+## v8：CINEMA STAGE 电影主舞台 · 三幕可切换全幅原画
+
+针对「视觉冲击力还不够、缺少新鲜感」的反馈，v8 把首屏从单张卡片升级为一座可操作的**全幅电影舞台**：
+
+- **三幕主视觉**：`决战前夜 / KEY VISUAL`（青蓝主调，燃烧的都城与回眸的军官）、`狂犬检录 / MAD DOG`（朱红主调，失控笑容与青色电弧）、`兵棋推演 / KRIEGSSPIEL`（琥珀主调，星盘、烛火与作战地图）。三张原创 AI 图都铺满首屏并随滚动缓慢推拉，斜切转场自带 0.9s wipe。
+- **Stage Director 场景导演**：右上三枚场景按钮可切换全片；`← → / ↑ ↓ / Home / End` 键盘同样可用。`--od-accent` 会随幕切换，描边 `LIFE`、高亮句底色、玻璃 HUD 数据条、巨型底字与符文光同步变色。
+- **全幅电影镜头**：巨型实心 `PASS` + 描边 `LIFE` + 金块 `02` 压在画面上；玻璃 HUD 汇总「特别干员档案摘要」（Tanya、六星、五维条、语录）；真实鼠标驱动背景 / 标题 / HUD / 按钮的多层视差，Canvas 余烬随幕变换双色；保留白色主舞台底纹（细网格、扫描线、大号幽灵字）。
+- **移动端**：隐藏 HUD 与侧栏，保留整幅原画铺满顶部 + 巨型标题 + 底部「场景导演」卡片；三按钮在一行内可点，触屏完整可玩。
+- **保留 v7 全部优点**：MAD DOG 满屏启动检录、Scott Buckley《Juggernaut》战鼓配乐、3D 作战记录卡组、神经拓扑、Kriegsspiel 插曲、频道矩阵（5 linked / 1 pending）与原始生成图披露。v7 的独立干员章节、拍立得与官方立绘继续为 0。
+
+```text
+assets/css/stage.css  →  CINEMA STAGE 全幅舞台排版 / 转场 / 响应式
+assets/js/stage.js    →  setPlate / 键盘 / 视差 --mx --my / Canvas 余烬 / 斜切 wipe
+```
+
+初始幕截图：[决战前夜](docs/screenshots/hero.png) · [狂犬检录](docs/screenshots/stage-maddog.png) · [兵棋推演](docs/screenshots/stage-krieg.png)
 
 ## v7：MAD DOG 狂犬检录 · 纯化美术骨架 · 战鼓配乐
 
@@ -31,8 +48,8 @@ v6 用原创 AI 视觉取代了官方立绘，但仍把谭雅做成一整章独�
 - **3D 与 2D 纵深**：指针驱动主视觉 / 拍立得 / 城市背景 / 金色切线的多层视差；3D 封面流带真实侧卡热区、拖拽、方向键、分页点；外链部署页以虚化生成首都为背景；滚动时城市、静物、星图形成暗 → 暖 → 暗 → 纸白的节奏。
 
 ```text
-index.html → assets/css/ark.css → assets/css/requiem.css
-           → assets/js/content.js → art.js → ark.js → requiem.js
+index.html → assets/css/ark.css → requiem.css → stage.css
+           → assets/js/content.js → art.js → ark.js → requiem.js → stage.js
            → assets/fonts/ + assets/img/gen/*.webp + assets/audio/juggernaut-scott-buckley.{mp3,ogg}
 ```
 
@@ -69,7 +86,7 @@ index.html → assets/css/ark.css → assets/css/requiem.css
 
 | 编号 | 锚点 | 内容 |
 | --- | --- | --- |
-| 00 | `#home` | 巨型 `PASS LIFE // 02`、原创主视觉 3D 卡、悬浮战时静物拍立得、四枚统计（20 / 05 / 19 / 2024） |
+| 00 | `#home` | **v8 CINEMA STAGE**：三幕可切换全幅主视觉、巨型 `PASS LIFE // 02`、玻璃 HUD、余烬 Canvas、四枚统计（20 / 05 / 19 / 2024） |
 | 01 | `#records` | 七件主打作品 3D 卡组、当前卷宗、PREV/NEXT/拖拽/方向键；13 条补充档案（A.08–A.20） |
 | 02 | `#neural` | 20 节点 Canvas 神经拓扑与联动仓库报告 |
 | — | `#notes` | **Kriegsspiel** 战时手记：整幅原创书桌静物、德文描边标题、引文「地图上的每一个坐标，都要对得起真实的时间。」 |
@@ -88,6 +105,10 @@ index.html → assets/css/ark.css → assets/css/requiem.css
     <td><img src="docs/screenshots/records.png" alt="3D 作战记录卡组与 13 条补充档案"></td>
   </tr>
   <tr>
+    <td><img src="docs/screenshots/stage-maddog.png" alt="CINEMA STAGE 第二幕：狂犬检录，朱红全幅原画与红色强调"></td>
+    <td><img src="docs/screenshots/stage-krieg.png" alt="CINEMA STAGE 第三幕：兵棋推演，琥珀书桌原画与金色强调"></td>
+  </tr>
+  <tr>
     <td><img src="docs/screenshots/interlude.png" alt="Kriegsspiel 战时手记：原创书桌静物、德文描边标题与引文"></td>
     <td><img src="docs/screenshots/modal.png" alt="作品卷宗：深色数据图版 + 米白纸面档案"></td>
   </tr>
@@ -103,11 +124,11 @@ index.html → assets/css/ark.css → assets/css/requiem.css
 
 | 维度 | 做法 |
 | --- | --- |
-| 色彩 | 检录 / 首屏 / 记录 / 智网：深空黑 `#050607`、铁板 `#0c1218`、信号金 `#ffc63d`、琥珀 `#ff9a1f`、朱橙 `#ff5226`、冷青 `#69e6ff`，狂犬检录加入大面积朱红 `#e33624`；能力 / 联络：米白 `#e9e5d9` 纸面、重黑字、朱红斜块。暗色四章 + 纸白两章形成节奏，而不是一暗到底。 |
+| 色彩 | 检录 / 记录 / 智网：深空黑 `#050607`、铁板 `#0c1218`、信号金 `#ffc63d`、琥珀 `#ff9a1f`、朱橙 `#ff5226`；首屏随幕切换强调色：决战前夜冷青 `#63e5ff` / 狂犬检录朱红 `#ff4d3a` / 兵棋推演琥珀 `#f3b935`；能力 / 联络：米白 `#e9e5d9` 纸面、重黑字、朱红斜块。暗色四章 + 纸白两章形成节奏。 |
 | 字体 | **Barlow Condensed** 500–800（巨型标题 / 序号）；**Saira** 可变（品牌与粗体正文）；**JetBrains Mono** 400–700（HUD / 编号 / 拉丁小字）；**Noto Sans SC 900** 按全站字符生成的子集（中文大标题）。合计 **9 个活动字体面**，全部自托管、约 360 KB、SIL OFL 1.1。 |
 | 版式 | 超大字压住倾斜色块与擦痕；`狂犬 / MAD DOG` 满幅检录；青 / 橙 / 金三色切角编码；巨型幽灵词（ARCHIVE / RECORDS / NEURAL / CAPABILITY / SIGNAL）；每个章节只保留一个视觉中心；中文标题重黑、拉丁说明极细小，形成「作战文件」的信息层级。 |
 | 美术 | 4 张原创 AI 同人视觉作真实主图 + 7 幅手写 `art.js` 数据图 + CSS / SVG / Canvas 生成的切角、斜纹、校准十、扫描线、L 角标、点阵、火花、进度条、神经连线、唱片坞、城市剪影。 |
-| 动效 | MAD DOG 检录推镜与进度分段、首屏多层视差与 3D 倾斜、升腾火星、封面流深透视、神经节点呼吸、外链部署 0→100% 验证、背景唱片旋转、滚动揭示；关闭动态效果偏好时全部瞬时呈现。 |
+| 动效 | 首屏三幕 0.9s 斜切 wipe、指针视差、Canvas 双色余烬、MAD DOG 检录推镜与进度分段、封面流深透视、神经节点呼吸、外链部署 0→100% 验证、滚动揭示；关闭动态效果偏好时全部瞬时呈现。 |
 | 声音 | Scott Buckley《Juggernaut》循环播放；首手势解锁、可暂停 / 恢复、跨刷新记忆、滚出首屏显示唱片坞。 |
 
 ## 资产、许可与同人边界
@@ -153,25 +174,26 @@ python -m http.server 8765
 ## 自动验收
 
 ```bash
-node scripts/verify.mjs                          # 32 项核心断言
+node scripts/verify.mjs                          # 33 项核心断言
 node scripts/verify.mjs --shots docs/screenshots # 同时刷新文档截图
 node scripts/verify.mjs --only "mobile records"  # 只跑名称匹配的检查（调试）
 ```
 
-最近结果：**32 / 32 checks passed — ALL GREEN**。`verify.mjs` 零依赖，自带支持 Range 的静态服务器与独立无头 Chrome，通过 CDP 真实点击 / 拖拽 / 键盘 / 触摸尺寸模拟页面：
+最近结果：**33 / 33 checks passed — ALL GREEN**。`verify.mjs` 零依赖，自带支持 Range 的静态服务器与独立无头 Chrome，通过 CDP 真实点击 / 拖拽 / 键盘 / 触摸尺寸模拟页面：
 
 | 分组 | 覆盖 |
 | --- | --- |
 | 静态与素材 | 入口与本地资源 200；5 个章节，`#operator` = 0、无旧 v4/v5 框架残留；**仅 4 张原创 AI 图**、两张旧干员图与全部官方 Tanya 文件不存在；9 个活动字体面；JS 语法；同人 / AI / CC-BY / Scott Buckley 署名；无占位标记 |
 | MAD DOG 检录与配乐 | 狂犬主视觉加载 1536px、标题 / 警告 / 进度块可见、百分比递增、SKIP 后解除 inert；真实点击后《Juggernaut》时长约 222s、currentTime 前进、音量 0.56、按钮与 `localStorage` 同步；首屏隐藏唱片坞、滚出后出现并可暂停 / 恢复 |
-| 首屏与纵深 | 4 张生成图解码；主视觉 + 静物拍立得 + 都城；无独立干员章节；指针视差变量；所有装饰动画在静止状态为 `animation-name:none`；滚动揭露 30 个元素 |
+| 首屏与纵深 | 4 张生成图解码；默认 `CINEMA STAGE` 的 `keyvisual` 全幅原生图 >1000px、玻璃 HUD 文案与五维条、3 个场景导演按钮、8 个首屏揭示元素；旧 `.hero-art` / 拍立得 / 官方立绘 / 独立干员章节均不存在；`#odEmbers` Canvas 实际有像素；滚动揭露 30 个元素 |
 | 3D 记录卡组 | 真实鼠标点击侧卡热区切到下一件并更新卷宗；再点主卡；PREV/NEXT/拖拽/键盘；点当前主卡打开全屏档案，焦点圈定、Esc 关闭、背景 inert 释放与焦点归还 |
 | PRTS 外链部署页 | 真实点击 → 全屏 `DEPLOYING LINK`、目的地 `AUTOMOTH`、进度递增、虚化都城图已加载、焦点在取消按钮、背景 inert；Esc 取消不打开；第二次点击自动完成并打开 `https://passlife02.github.io/automoth/` |
 | 神经拓扑与插曲 | Canvas 非空像素、20 节点、W.01 → W.02 同步、live 与 archive 仓库均可开卷宗；Kriegsspiel 静物图加载与回链 `#neural` |
 | 模块、频道、复制 | 5 个模块与计数、13 条 archive 链接、6 个频道（5 linked / 1 pending）、说明文本为正常 `block` 流；校验微信二维码 / QQ 会话 / 抖音搜索入口 / B 站昵称展示；真实点击「复制代号」出现 ✓ 与 toast 反馈 |
+| CINEMA STAGE | 默认 `keyvisual` + 冷青 `#63e5ff`；点击 `MAD DOG` 切到朱红 `#ff4d3a` 原画；对活动按钮按 `ArrowRight` 切到 `KRIEGSSPIEL` 琥珀 `#f3b935`；点回 `决战前夜` 恢复；首屏玻璃 HUD、8 个揭示元素、双色余烬 Canvas 与三张等宽全幅原画全部就位 |
 | 移动端与响应式 | 390×844 MAD DOG 检录自动完成且无溢出；全屏菜单焦点 / Esc；真实热区切到 next、分页点回 0、**等卡片滑入停下后点主卡打开可滚动卷宗**、Esc 关闭；神经画布与 6 个频道卡（本站整行）；320 / 360 / 768 / 1024 / 1920 全宽度 9 个块 + 主视觉完整、无横向溢出 |
 | 无障碍与卫生 | `prefers-reduced-motion` 跳过检录、30/30 内容呈现、动画 1e-06s 仍可点卡；0 未捕获异常 / console error / 失败请求 |
-| 截图模式 | `--shots` 生成 boot / hero / link-veil / modal / desktop-full / mobile-boot / mobile-hero / mobile-menu / mobile-full / mobile-modal；`records.png`、`interlude.png` 为 `desktop-full.png` 的整幅切图 |
+| 截图模式 | `--shots` 生成 boot / hero / link-veil / modal / desktop-full / mobile-boot / mobile-hero / mobile-menu / mobile-full / mobile-modal；`records.png`、`interlude.png` 为 `desktop-full.png` 的整幅切图，`stage-maddog.png` / `stage-krieg.png` 为另外两幕的 1440×1000 舞台实拍 |
 
 > `verify.mjs` 使用独立临时 profile，不触碰日常浏览器；`--shots` 会覆盖 `docs/screenshots/` 同名截图。`_scratch/`、`_upstream_*` 与图像生成原图不属于站点仓库。
 
