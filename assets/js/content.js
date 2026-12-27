@@ -301,10 +301,10 @@
         cn: 'TENCENT QQ',
         code: 'QQ',
         handle: '3621375063',
-        url: 'https://wpa.qq.com/msgrd?v=3&uin=3621375063&site=qq&menu=yes',
+        url: 'assets/img/qq-qr.png',
         state: 'linked',
         tone: 'blue',
-        note: 'QQ 号 3621375063；点击后按 QQ 页面提示发起临时会话或添加好友。'
+        note: 'QQ 扫码添加；账号 3621375063。'
       },
       {
         id: 'douyin',

@@ -80,7 +80,7 @@
   function preLoop(now) {
     if (enterGame.entered) return;
     enterGame.t = (now || performance.now()) / 1000;
-    drawPre(enterGame.t);
+    if (preCanvas && preCanvas.clientWidth > 8) drawPre(enterGame.t);
     var elapsed = performance.now() - enterGame.started;
     var timeP = Math.min(1, elapsed / (reduce ? 350 : 2500));
     var target = Math.min(1, 0.14 + timeP * 0.72 + (enterGame.assetsReady ? timeP * 0.15 : 0));
@@ -285,7 +285,17 @@
     var fc = $('#folioClose'); if (fc) fc.addEventListener('click', function () { folio.close(); });
     var qc = $('#qrClose'); if (qc) qc.addEventListener('click', function () { qr.close(); });
   }
-  function openQr() { var d = $('#qrDialog'); if (!d) return; if (!d.open) d.showModal(); }
+  function openQr(kind) {
+    var d = $('#qrDialog'); if (!d) return;
+    var qq = kind === 'qq';
+    var set = function (sel, text) { var el = $(sel); if (el) el.textContent = text; };
+    set('#qrCode', qq ? 'QQ' : 'WX'); set('#qrKind', qq ? 'TENCENT QQ' : 'WECHAT');
+    set('#qrTitle', qq ? 'QQ 扫码添加' : '微信扫码添加');
+    var img = $('#qrImg'); if (img) { img.src = qq ? 'assets/img/qq-qr.png' : 'assets/img/wechat-qr.png'; img.alt = (qq ? 'QQ' : '微信') + '二维码，扫码添加 passlife02'; }
+    var id = $('#qrId'); if (id) id.innerHTML = qq ? 'QQ 号 <b>3621375063</b>' : '微信号 <b>YF13282189190</b>';
+    set('#qrTip', qq ? '打开 QQ 扫一扫，或保存图片后识别二维码。' : '在微信中扫一扫，或长按识别二维码。');
+    if (!d.open) d.showModal();
+  }
   function copyVal(text) {
     function fallback() { try { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.focus(); t.select(); var ok = document.execCommand('copy'); document.body.removeChild(t); return ok; } catch (e) { return false; } }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast('已复制：' + text); }, function () { toast(fallback() ? '已复制：' + text : '复制失败，请手动记下 ' + text); });
@@ -416,15 +426,44 @@
   /* ══════════════ 6. CAPABILITIES / CHANNELS / UI ══════════════ */
   function initCap() {
     var box = $('#capBento'); if (!box) return;
-    box.innerHTML = (DATA.modules || []).map(function (m, i) { return '<article class="cap-card"><span class="cap-art" aria-hidden="true"></span><div class="cap-top"><span class="cap-no">M.0' + (i + 1) + '</span><span class="cap-small">' + String(i + 1).padStart(2, '0') + ' / 05</span></div><div class="cap-count">' + String(m.count).padStart(2, '0') + '</div><p class="cap-small">BUILDS · ' + esc(m.en) + '</p><h3 class="cap-title">' + esc(m.name) + '</h3><p class="cap-line">' + esc(m.line) + '</p><div class="cap-chips">' + (m.items || []).map(function (id) { var it = byId[id]; if (!it) return ''; return '<button type="button" class="cap-chip" data-open="' + esc(id) + '">' + esc(it.title || it.name) + ' ↗</button>'; }).join('') + '</div></article>'; }).join('');
-    box.addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b) openFolio(b.dataset.open); });
+    var mods = DATA.modules || []; if (!mods.length) return;
+    box.innerHTML = '<div class="vcap-nav" role="tablist" aria-label="能力方向">' + mods.map(function (m, i) {
+      return '<button type="button" class="vcap-tab' + (i === 0 ? ' is-active' : '') + '" role="tab" id="vcap-tab-' + i + '" aria-selected="' + (i === 0) + '" data-cap="' + i + '"><span class="vcap-idx">M.0' + (i + 1) + '</span><b>' + esc(m.name) + '</b><small>' + esc(m.en) + '</small><em>' + String(m.count).padStart(2, '0') + '</em></button>';
+    }).join('') + '</div><div class="vcap-stage" id="vcapStage" data-tone="0" role="tabpanel" aria-labelledby="vcap-tab-0" aria-live="polite"><div class="vcap-bg" aria-hidden="true"></div><i class="vcap-scan" aria-hidden="true"></i><span class="vcap-big" id="vcapBig" aria-hidden="true">01</span><div class="vcap-top"><span id="vcapCode">CAPABILITY // M.01</span><span>BUILDS <b id="vcapCount">05</b></span></div><div class="vcap-copy"><p class="vcap-kicker" id="vcapKicker"></p><h3 class="vcap-title" id="vcapTitle"></h3><p class="vcap-line" id="vcapLine"></p><div class="vcap-chips" id="vcapChips"></div></div><div class="vcap-foot"><span>SELECT A CLASS // 点击切换方向</span><span id="vcapPos">01 / 05</span></div></div>';
+    var stage = $('#vcapStage', box), tabs = $$('.vcap-tab', box), active = 0, timer = 0;
+    function select(i, fromUser) {
+      active = (i + mods.length) % mods.length; var m = mods[active];
+      tabs.forEach(function (t, k) { t.classList.toggle('is-active', k === active); t.setAttribute('aria-selected', String(k === active)); t.tabIndex = k === active ? 0 : -1; });
+      stage.dataset.tone = String(active); stage.setAttribute('aria-labelledby', 'vcap-tab-' + active);
+      $('#vcapBig').textContent = String(active + 1).padStart(2, '0');
+      $('#vcapCode').textContent = 'CAPABILITY // M.0' + (active + 1);
+      $('#vcapCount').textContent = String(m.count).padStart(2, '0');
+      $('#vcapKicker').textContent = 'CLASS ' + String(active + 1).padStart(2, '0') + ' · ' + m.en;
+      $('#vcapTitle').textContent = m.name;
+      $('#vcapLine').textContent = m.line;
+      $('#vcapChips').innerHTML = (m.items || []).map(function (id, k) { var it = byId[id]; if (!it) return ''; return '<button type="button" class="vcap-chip" data-open="' + esc(id) + '"><span>' + String(k + 1).padStart(2, '0') + '</span>' + esc(it.title || it.name) + '<b>↗</b></button>'; }).join('');
+      stage.classList.remove('is-swap'); void stage.offsetWidth; stage.classList.add('is-swap');
+      $('#vcapPos').textContent = String(active + 1).padStart(2, '0') + ' / ' + String(mods.length).padStart(2, '0');
+      if (fromUser) clearInterval(timer);
+    }
+    box.addEventListener('click', function (e) {
+      var tab = e.target.closest('.vcap-tab'); if (tab) { select(Number(tab.dataset.cap), true); return; }
+      var op = e.target.closest('[data-open]'); if (op) openFolio(op.dataset.open);
+    });
+    box.addEventListener('keydown', function (e) {
+      if (!e.target.closest('.vcap-tab')) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); select(active + 1, true); tabs[active].focus(); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select(active - 1, true); tabs[active].focus(); }
+    });
+    select(0);
+    if (!reduce) timer = setInterval(function () { if (document.body.classList.contains('entered') && !document.hidden) select(active + 1, false); }, 5600);
   }
   function initChannels() {
     var box = $('#channelTiles'); if (!box) return;
     var toneMap = { wechat: 'green', qq: 'blue', douyin: 'dark', bilibili: 'pink', site: 'paper' };
     var list = (DATA.channels || []).filter(function (c) { return c.id !== 'github'; });
-    box.innerHTML = list.map(function (c) { var tone = toneMap[c.id] || 'paper'; var top = '<span class="chan-top"><span class="chan-code">' + esc(c.code) + '</span><span>' + esc(c.cn) + '</span><span class="chan-arrow">↗</span></span>'; var body = '<strong>' + esc(c.label) + '<small>' + esc(c.handle) + '</small></strong>'; if (c.id === 'wechat') return '<button type="button" class="chan tone-' + tone + '" data-wechat aria-label="打开微信二维码">' + top + body + '</button>'; return '<a class="chan tone-' + tone + '" href="' + esc(c.url) + '"' + (c.id === 'site' ? '' : ' target="_blank" rel="noopener"') + '>' + top + body + '</a>'; }).join('');
-    box.addEventListener('click', function (e) { if (e.target.closest('[data-wechat]')) openQr(); });
+    box.innerHTML = list.map(function (c) { var tone = toneMap[c.id] || 'paper'; var top = '<span class="chan-top"><span class="chan-code">' + esc(c.code) + '</span><span>' + esc(c.cn) + '</span><span class="chan-arrow">↗</span></span>'; var body = '<strong>' + esc(c.label) + '<small>' + esc(c.handle) + '</small></strong>'; if (c.id === 'wechat' || c.id === 'qq') return '<button type="button" class="chan tone-' + tone + '" data-qr="' + c.id + '" aria-label="打开' + c.label + '二维码">' + top + body + '</button>'; return '<a class="chan tone-' + tone + '" href="' + esc(c.url) + '"' + (c.id === 'site' ? '' : ' target="_blank" rel="noopener"') + '>' + top + body + '</a>'; }).join('');
+    box.addEventListener('click', function (e) { var q = e.target.closest('[data-qr]'); if (q) openQr(q.dataset.qr); });
   }
   function initClock() {
     var el = $('#clock'); if (!el) return;
@@ -518,6 +557,6 @@
     if (document.documentElement.classList.contains('skip-pre') || /(?:[?&])skipboot=1(?:&|$)/.test(location.search)) { skipPreload(); return; }
     document.body.classList.add('is-loading'); setupPreload();
   }
-  window.__lab = { get state() { return { ready: enterGame.ready, entered: enterGame.entered, progress: enterGame.progress, filter: currentFilter, atlasSel: atlas.sel, atlasFilter: atlas.filter }; }, openFolio: openFolio, enter: enterSite, setRot: function (v) { if (window.__hero) window.__hero.setRot(v); }, atlasPanel: atlasPanel };
+  window.__lab = { get state() { return { ready: enterGame.ready, entered: enterGame.entered, progress: enterGame.progress, assetsReady: enterGame.assetsReady, preDone: enterGame.done, filter: currentFilter, atlasSel: atlas.sel, atlasFilter: atlas.filter }; }, openFolio: openFolio, enter: enterSite, setRot: function (v) { if (window.__hero) window.__hero.setRot(v); }, atlasPanel: atlasPanel };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
