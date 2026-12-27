@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v11.0 — PRTS PERSONAL TERMINAL · 谭雅角色分级检录（2026-12-27）
+
+针对「开场不够强、角色要融进开场、个人站不要单独做画廊/美术查看器」的反馈，v11 以 PRTS 终端视觉层整套覆盖 v10 的基础运行时，并重新做开场：
+
+- **角色检录开场**：移除 v10 的雷达字标点阵开场，改用 `keyvisual.webp`（平静）与 `mad-dog-boot.webp`（狂笑）两层原画：`--pre-cut` 随进度 100%→0% 自上而下揭示；旋转光学准星、`OPTICAL LINK // T-95`、底部 `100%` 刻度与琥珀 `ENTER`；左侧巨型斜体 **TANYA / DEGURECHAFF**、语录与 `SKY CASTER / 203RD AERIAL MAGE BATTALION / TYPE 95` 标签。100% 后 ENTER 才可点击；真实手势进入后页面显示、开场隐藏并起播 BGM。移动端 390×844 字标完整、ENTER 在视口内。
+- **移除独立美术档案**：删除 `#art`、`#artDialog` 与相关入口及测试；四张原创 AI 图只保留为开场人物层与章节氛围背景。v10 的 `art.png / art-viewer.png / mobile-art.png` 文档截图删除。
+- **PRTS 视觉层**：新增 `assets/css/prts.css` + `assets/js/prts.js`；碳黑蓝 / 深海蓝 + 信号橙 `#ffbf3f` / 青 `#63e5ff` / 危险绯红；硬边斜切按钮、倾斜标签、工业警示条、大号 Saira 斜体与网格纸底。首屏加入底部 PRTS dock、琥珀 PRTS 滚动条、`PRTS LINK STABLE` 状态；作品筛选改为硬边矩形，能力区改为五张斜切职业面板，联系区用 field-desk 作深色背景与硬边频道卡，卷宗保持数据图 + 纸白档案。
+- **保留 v10 交互能力**：七件作品 3D 轨道（自动旋转、拖拽、方向键、Enter、卷宗）、六枚筛选、原生 dialog 卷宗、20 节点 Canvas 图谱与关联项、19 个能力入口、六个实链频道（含 B 站 UID 411035677）、微信二维码、复制 toast、Scott Buckley《Juggernaut》配乐与开关。
+- **验证**：重写 `scripts/verify.mjs` 为 **12 项** PRTS 交互检查（角色两层揭示、ENTER 后页面可见 + 音频起播、PRTS 样式、图谱 / 能力 / 联系、六种宽度、无障碍）。修复了测试抓到的两个真实问题：`.preload{display:block!important}` 盖过 `[hidden]`，以及误加的 `html:not(.skip-pre) .page{display:hidden}` 导致真实进入后页面不可见。最终 **12 / 12 ALL GREEN**；`--shots docs/screenshots` 已刷新。
+- **字体 / 文档**：Noto Sans SC 900 子集重建为 894 字符 / 140,844 B；新增 `docs/V11-PRTS.md`，README / NOTICE / CHANGELOG 更新为 v11；重新生成 `og-cover.png`、`og-boot.png` 与整页截图。
+
 ## v10.0 — LAB / FIELD INDEX 换掉整套运行时（2026-12-27）
 
 针对「不要再用浮层遮住原画，多放美术素材，做 40 轮实验」的反馈，放弃画框舞台，重起一个真正不同的个人作品索引：

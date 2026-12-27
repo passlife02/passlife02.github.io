@@ -73,7 +73,7 @@
     var ticks = $$('#preTicks i'); var on = Math.round(pct / 100 * ticks.length);
     ticks.forEach(function (el, i) { el.className = i < on ? (i < ticks.length * .8 ? 'on' : 'hot') : ''; });
     if (log && !enterGame.ready) {
-      var msg = pct < 24 ? '正在载入版式与项目数据' : pct < 52 ? '读取作品索引 / 20 个节点' : pct < 80 ? '校验字体、配色与交互' : '收束细节 — 即将完成';
+      var msg = pct < 24 ? 'PRTS // 正在建立神经链路' : pct < 52 ? '正在读取 20 个开源坐标' : pct < 80 ? '校验魔力回路 — TYPE 95' : '神经同调完成 — 等待唤醒';
       if (log.textContent !== msg) log.textContent = msg;
     }
   }
@@ -98,7 +98,7 @@
     var state = $('#preState'); if (state) state.innerHTML = '<i></i> READY';
     var btn = $('#preEnter'); if (btn) { btn.disabled = false; try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
     var hint = $('#preHint'); if (hint) hint.textContent = '一切就绪 — 点击按钮或按 Enter 进入';
-    var log = $('#preLog'); if (log) log.textContent = '准备就绪 · 等待进入';
+    var log = $('#preLog'); if (log) log.textContent = 'LINK ESTABLISHED // 等待点击进入终端';
     cancelAnimationFrame(enterGame.raf);
   }
   function setupPreload() {

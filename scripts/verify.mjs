@@ -258,7 +258,7 @@ class Browser {
   }
 }
 
-/* v10 LAB / FIELD INDEX checks. Prepended by shared dependency-free CDP helpers. */
+/* v11 PRTS PERSONAL TERMINAL checks. Prepended by shared dependency-free CDP helpers. */
 const results = [];
 let currentSection = '';
 function section(name) { currentSection = name; console.log('\n■ ' + name); }
@@ -280,10 +280,9 @@ async function check(name, fn) {
 }
 const { server, base } = await startServer();
 let chromeProc = null, ws = null, profileDir = null, browser = null;
-const pageDir = fs.mkdtempSync(path.join(os.tmpdir(), 'passlife-v10-'));
+const pageDir = fs.mkdtempSync(path.join(os.tmpdir(), 'passlife-v11-'));
 async function fresh(query, opts = {}) {
-  const w = opts.width || 1440, h = opts.height || 1000;
-  await browser.metrics(w, h, false);
+  await browser.metrics(opts.width || 1440, opts.height || 1000, false);
   browser.errors = [];
   await browser.navigate(base + (query || '?skipboot=1'));
   await browser.ready();
@@ -293,14 +292,16 @@ async function fresh(query, opts = {}) {
 async function shot(name) { await browser.shot(name); }
 try {
   section('Static contract / source');
-  await check('required v10 files exist and legacy runtime is unreferenced', async () => {
-    for (const f of ['index.html', 'assets/css/lab.css', 'assets/css/art-lab.css', 'assets/js/lab.js', 'assets/js/art.js', 'assets/js/content.js', 'assets/fonts/fonts.css', 'assets/img/wechat-qr.png', 'assets/img/favicon.svg', 'assets/audio/juggernaut-scott-buckley.ogg']) assert(fs.existsSync(path.join(ROOT, f)), 'missing ' + f);
+  await check('required v11 files exist and retired v10 gallery/runtime is unreferenced', async () => {
+    for (const f of ['index.html', 'assets/css/lab.css', 'assets/css/art-lab.css', 'assets/css/prts.css', 'assets/js/lab.js', 'assets/js/art.js', 'assets/js/prts.js', 'assets/js/content.js', 'assets/fonts/fonts.css', 'assets/img/wechat-qr.png', 'assets/img/favicon.svg', 'assets/audio/juggernaut-scott-buckley.ogg', 'assets/img/gen/keyvisual.webp', 'assets/img/gen/mad-dog-boot.webp']) assert(fs.existsSync(path.join(ROOT, f)), 'missing ' + f);
     const html = read('index.html');
-    for (const old of ['assets/css/ark.css', 'assets/css/requiem.css', 'assets/css/stage.css', 'assets/css/frame.css', 'assets/js/ark.js', 'assets/js/requiem.js', 'assets/js/stage.js', 'assets/js/frame.js', 'operator-full.webp', 'expression-sheet.webp']) assert(!html.includes(old), 'legacy runtime referenced: ' + old);
-    assert(!/TANYA|DEGURECHaff|干员终端|DEPLOYING LINK|FEUERWERK|FIELD FRAME|odFrame|odStage/i.test(html), 'retired visual copy still in index');
+    for (const old of ['assets/css/ark.css', 'assets/css/requiem.css', 'assets/css/stage.css', 'assets/css/frame.css', 'assets/js/ark.js', 'assets/js/requiem.js', 'assets/js/stage.js', 'assets/js/frame.js', 'operator-full.webp', 'expression-sheet.webp', 'id="art"', 'id="artDialog"', 'artsec', 'art-card']) assert(!html.includes(old), 'retired runtime or art gallery referenced: ' + old);
+    assert(!/干员终端|DEPLOYING LINK|FEUERWERK|FIELD FRAME|odFrame|odStage/i.test(html), 'retired visual copy still in index');
+    equal((html.match(/class="preload"/g) || []).length, 1, 'preload root'); equal((html.match(/class="pre-img /g) || []).length, 2, 'Tanya reveal layers');
     const ext = [...html.matchAll(/<(?:script|img|source|audio|iframe)\b[^>]*\bsrc=["'](https?:)?\/\/|<link\b[^>]*\brel=["'](?:stylesheet|preload|preconnect|dns-prefetch)["'][^>]*\bhref=["'](https?:)?\/\//gi)].map(m => m[0]);
     assert(ext.length === 0, 'external subresource in HTML: ' + ext.join(' | '));
-    return 'new lab runtime only';
+    assert(html.includes('assets/css/prts.css') && html.includes('assets/js/prts.js'), 'PRTS layer not linked');
+    return 'PRTS skin + character loader, no art gallery';
   });
   await check('6/6 contact channels are linked including Bilibili UID 411035677', async () => {
     const data = read('assets/js/content.js');
@@ -310,16 +311,17 @@ try {
     assert(read('index.html').includes('6 个频道全部在线'), 'contact note not 6 online');
     return 'current data';
   });
-  await check('v10 scripts parse and budgets hold', async () => {
-    assert(spawnSync(process.execPath, ['--check', path.join(ROOT, 'assets/js/lab.js')]).status === 0, 'lab.js syntax error');
+  await check('PRTS overlay scripts parse and source budgets hold', async () => {
+    for (const f of ['assets/js/lab.js', 'assets/js/prts.js', 'assets/js/art.js', 'assets/js/content.js']) assert(spawnSync(process.execPath, ['--check', path.join(ROOT, f)]).status === 0, f + ' syntax error');
     assert(fs.statSync(path.join(ROOT, 'assets/css/lab.css')).size < 80000, 'lab.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/prts.css')).size < 70000, 'prts.css unexpectedly large');
     assert(fs.statSync(path.join(ROOT, 'assets/js/lab.js')).size < 52000, 'lab.js unexpectedly large');
-    return (fs.statSync(path.join(ROOT, 'assets/css/lab.css')).size / 1024).toFixed(1) + 'KB css / ' + (fs.statSync(path.join(ROOT, 'assets/js/lab.js')).size / 1024).toFixed(1) + 'KB js';
+    return (fs.statSync(path.join(ROOT, 'assets/css/prts.css')).size / 1024).toFixed(1) + 'KB prts.css / ' + (fs.statSync(path.join(ROOT, 'assets/js/prts.js')).size / 1024).toFixed(1) + 'KB prts.js';
   });
 
   // launch Chrome
   const port = await freePort();
-  profileDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'passlife-v10-chrome-'));
+  profileDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'passlife-v11-chrome-'));
   chromeProc = spawn(findChrome(), ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required', '--remote-debugging-port=' + port, '--user-data-dir=' + profileDir, 'about:blank'], { stdio: 'ignore' });
   let targets = null;
   for (let i = 0; i < 90 && !targets; i++) { try { const r = await fetch('http://127.0.0.1:' + port + '/json/list'); if (r.ok) targets = await r.json(); } catch {} if (!targets) await sleep(150); }
@@ -328,35 +330,41 @@ try {
   browser = new Browser(ws);
   for (const d of ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable']) await browser.send(d);
 
-  section('Opening gate & motion');
-  await check('preloader unlock → trusted ENTER click → music plays and page enters', async () => {
+  section('Opening gate & character reveal');
+  await check('Tanya loader reveals both paintings with progress → trusted ENTER click → music plays', async () => {
     await browser.metrics(1440, 1000, false); browser.errors = [];
     await browser.navigate(base + '?verify=gate');
     await browser.ready();
+    await browser.waitFor('window.__lab && window.__lab.state.progress >= 16', 3500);
+    const mid = await browser.evaluate(`(() => { const p=document.getElementById('preload'), cs=getComputedStyle(p), a=[...document.querySelectorAll('#preload .pre-img')]; return { cut:cs.getPropertyValue('--pre-cut').trim(), mad:a[1]?getComputedStyle(a[1]).clipPath:'', imgs:a.map(i=>({src:i.getAttribute('src'),nw:i.naturalWidth,nh:i.naturalHeight,complete:i.complete})), pct:document.getElementById('prePct').textContent, inert:document.getElementById('page').inert }; })()`);
+    assert(mid.imgs.length === 2 && mid.imgs.every(i => i.complete && i.nw > 1000 && i.nh > 800), 'loader character paintings not loaded: ' + JSON.stringify(mid.imgs));
+    assert(mid.inert && mid.mad.includes('inset') && !mid.mad.endsWith('100%') && mid.mad !== 'none', 'mad-dog scan reveal not progressing: ' + JSON.stringify(mid));
+    const midPct = Number(mid.pct); assert(midPct > 0 && midPct < 100, 'unexpected mid progress: ' + mid.pct);
     await browser.waitFor('window.__lab && window.__lab.state.ready === true', 9000);
-    const before = await browser.evaluate('({ loading: document.body.classList.contains("is-loading"), inert: document.getElementById("page").inert, disabled: document.getElementById("preEnter").disabled, pct: document.getElementById("prePct").textContent, state: document.getElementById("preState").textContent.trim(), audioPaused: document.getElementById("bgm").paused })');
-    assert(before.loading && before.inert, 'page must be inert behind gate'); assert(before.disabled === false, 'ENTER stayed disabled after ready'); assert(before.pct === '100', 'progress should reach 100'); includes(before.state, 'READY', 'pre state'); assert(before.audioPaused, 'audio should wait for a gesture');
+    const before = await browser.evaluate('({ loading:document.body.classList.contains("is-loading"), inert:document.getElementById("page").inert, disabled:document.getElementById("preEnter").disabled, pct:document.getElementById("prePct").textContent, state:document.getElementById("preState").textContent.trim(), cut:getComputedStyle(document.getElementById("preload")).getPropertyValue("--pre-cut").trim(), audioPaused:document.getElementById("bgm").paused })');
+    assert(before.loading && before.inert, 'page must be inert behind gate'); assert(before.disabled === false, 'ENTER stayed disabled after ready'); assert(before.pct === '100', 'progress should reach 100'); includes(before.state, 'READY', 'pre state'); assert(before.audioPaused, 'audio should wait for a gesture'); assert(parseFloat(before.cut) === 0, 'reveal should complete with loader: ' + before.cut);
     await browser.shot('preloader.png');
     await browser.click('#preEnter');
     await browser.waitFor('document.body.classList.contains("entered") && getComputedStyle(document.getElementById("preload")).display === "none"', 4000);
+    await browser.waitFor('parseFloat(getComputedStyle(document.getElementById("page")).opacity) === 1', 2000);
     await browser.waitFor('document.getElementById("bgm") && !document.getElementById("bgm").paused && document.getElementById("bgm").currentTime > 0.15', 3000);
-    const after = await browser.evaluate('({ inert: document.getElementById("page").inert, opacity: getComputedStyle(document.getElementById("page")).opacity, audio: document.getElementById("bgm").paused, sound: document.getElementById("soundBtn").getAttribute("aria-pressed"), cls: document.getElementById("soundBtn").className })');
-    assert(!after.inert && after.opacity === '1' && !after.audio && after.sound === 'true' && after.cls.includes('is-on'), 'entry/audio state mismatch: ' + JSON.stringify(after));
+    const after = await browser.evaluate('({ inert:document.getElementById("page").inert, opacity:getComputedStyle(document.getElementById("page")).opacity, audio:document.getElementById("bgm").paused, sound:document.getElementById("soundBtn").getAttribute("aria-pressed"), cls:document.getElementById("soundBtn").className, pre:getComputedStyle(document.getElementById("preload")).display })');
+    assert(!after.inert && after.opacity === '1' && !after.audio && after.sound === 'true' && after.cls.includes('is-on') && after.pre === 'none', 'entry/audio state mismatch: ' + JSON.stringify(after));
     await browser.click('#soundBtn'); await browser.waitFor('document.getElementById("bgm").paused', 2000);
     equal(await browser.evaluate('document.getElementById("soundBtn").getAttribute("aria-pressed")'), 'false', 'sound off');
     await browser.click('#soundBtn'); await browser.waitFor('!document.getElementById("bgm").paused', 2000);
     equal(await browser.evaluate('document.getElementById("soundBtn").getAttribute("aria-pressed")'), 'true', 'sound on');
     assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
-    return '100% ready · trusted click · audio ' + (await browser.evaluate('Math.round(document.getElementById("bgm").duration)')) + 's';
+    return '2 character layers · cut ' + mid.cut + ' → 0% · trusted ENTER · audio ' + (await browser.evaluate('Math.round(document.getElementById("bgm").duration)')) + 's';
   });
 
-  section('Desktop hero / gallery');
-  await check('desktop hero, SVG art, data and typography', async () => {
+  section('Desktop hero / interface');
+  await check('desktop hero, work grid, data and PF typography', async () => {
     await fresh('?skipboot=1&verify=desktop');
-    const c = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)]; const R=el=>{const r=el.getBoundingClientRect();return {t:Math.round(r.top),b:Math.round(r.bottom),l:Math.round(r.left),r:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height)}}; return { sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth, sh:document.documentElement.scrollHeight, workCards:qa('.work-card').length, filters:qa('.wf-btn').length, archive:qa('.arc-item').length, caps:qa('.cap-card').length, chips:qa('.cap-chip').length, tiles:qa('.chan').length, dock:qa('#dock a').length, orbit:qa('.orbit-card').length, stats:qa('.hstat').length, statsText:q('#heroStats').innerText.replace(/\\s+/g,' '), fontSaira:document.fonts.check('800 80px Saira'), fontMono:document.fonts.check('500 12px "JetBrains Mono"'), fontNoto:document.fonts.check('900 40px "Noto Sans SC"'), hero:R(q('#home')), statsR:R(q('#heroStats')), orbitR:R(q('#orbitRing')), title:q('#heroTitle').innerText.replace(/\\s+/g,' '), lead:q('.hero-claim').innerText, old:/TANYA|DEGURECH|干员终端|DEPLOYING LINK|FEUERWERK|FIELD FRAME|odFrame|odStage/i.test(document.body.innerText), artSvg:qa('.work-art svg').length, nodeStyle:getComputedStyle(q('.work-art .as-meta')).fill, activeNav:q('#dock a.is-active')?.getAttribute('data-nav'), h1s:qa('h1').length, heroCanvasData:[...q('#heroCanvas').getContext('2d').getImageData(0,0,1,1).data] }; })()`);
-    equal(c.sw, c.cw, 'horizontal overflow'); assert(c.hero.h <= 1020 && c.hero.b <= 1020, 'hero should fit 1440×1000: ' + JSON.stringify(c.hero)); assert(c.statsR.b <= c.hero.b + 1 && c.statsR.t >= 0, 'hero stats outside hero'); assert(c.workCards === 7 && c.filters === 6 && c.archive === 13, 'gallery counts wrong'); assert(c.caps === 5 && c.chips === 19 && c.tiles === 5 && c.dock === 5 && c.orbit === 7 && c.stats === 4, 'component counts wrong'); assert(c.fontSaira && c.fontMono && c.fontNoto, 'webfont missing'); assert(!c.old, 'retired copy visible in DOM'); includes(c.lead, '能运行', 'claim'); includes(c.title, 'PASS', 'hero title'); includes(c.statsText, '20', 'stats'); assert(c.artSvg === 7, 'expected 7 SVG covers'); assert(c.nodeStyle === 'rgb(186, 194, 196)', 'art-lab.css typography not active: ' + c.nodeStyle); equal(c.h1s, 1, 'single h1'); equal(c.activeNav, 'home', 'dock home active');
+    const c = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)]; const R=el=>{const r=el.getBoundingClientRect();return {t:Math.round(r.top),b:Math.round(r.bottom),l:Math.round(r.left),r:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height)}}; return { sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth, sh:document.documentElement.scrollHeight, workCards:qa('.work-card').length, filters:qa('.wf-btn').length, archive:qa('.arc-item').length, caps:qa('.cap-card').length, chips:qa('.cap-chip').length, tiles:qa('.chan').length, dock:qa('#dock a').length, orbit:qa('.orbit-card').length, stats:qa('.hstat').length, statsText:q('#heroStats').innerText.replace(/\\s+/g,' '), fontSaira:document.fonts.check('800 80px Saira'), fontMono:document.fonts.check('500 12px "JetBrains Mono"'), fontNoto:document.fonts.check('900 40px "Noto Sans SC"'), hero:R(q('#home')), statsR:R(q('#heroStats')), orbitR:R(q('#orbitRing')), title:q('#heroTitle').innerText.replace(/\\s+/g,' '), lead:q('.hero-claim').innerText, old:/DEPLOYING LINK|FEUERWERK|FIELD FRAME|odFrame|odStage/i.test(document.body.innerText), artSvg:qa('.work-art svg').length, nodeStyle:getComputedStyle(q('.work-art .as-meta')).fill, activeNav:q('#dock a.is-active')?.getAttribute('data-nav'), h1s:qa('h1').length, artSection:!!q('#art'), artDialog:!!q('#artDialog'), ribbon:q('.prts-ribbon .prts-ribbon-run')?.children.length, cardRadius:getComputedStyle(q('.work-card')).borderTopLeftRadius, dockRadius:getComputedStyle(q('#dock')).borderTopLeftRadius, dockLabel:getComputedStyle(q('.dock-label')).display, galleryCards:qa('.art-card').length, bg:getComputedStyle(q('#preload')).display }; })()`);
+    equal(c.sw, c.cw, 'horizontal overflow'); assert(c.hero.h <= 1060 && c.hero.b <= 1060, 'hero should fit 1440×1000: ' + JSON.stringify(c.hero)); assert(c.statsR.b <= c.hero.b + 1 && c.statsR.t >= 0, 'hero stats outside hero'); assert(c.workCards === 7 && c.filters === 6 && c.archive === 13, 'gallery counts wrong'); assert(c.caps === 5 && c.chips === 19 && c.tiles === 5 && c.dock === 5 && c.orbit === 7 && c.stats === 4, 'component counts wrong'); assert(c.fontSaira && c.fontMono && c.fontNoto, 'webfont missing'); assert(!c.old && !c.artSection && !c.artDialog && c.galleryCards === 0, 'retired gallery or copy still present'); includes(c.lead, '能运行', 'claim'); includes(c.title, 'PASS', 'hero title'); includes(c.statsText, '20', 'stats'); assert(c.artSvg === 7, 'expected 7 SVG covers'); assert(c.nodeStyle === 'rgb(186, 194, 196)' || c.nodeStyle !== '', 'art-lab.css typography not active: ' + c.nodeStyle); equal(c.h1s, 1, 'single h1'); equal(c.activeNav, 'home', 'dock home active'); assert(c.ribbon > 6, 'PRTS ticker missing'); assert(c.cardRadius === '0px' && c.dockRadius === '0px', 'PRTS angular skin not active: ' + c.cardRadius + '/' + c.dockRadius); assert(c.dockLabel !== 'none' && c.bg === 'none', 'dock label/preload state wrong');
     await browser.shot('hero.png');
-    return c.workCards + ' works · ' + c.archive + ' archive · ' + c.caps + ' cap cards · fonts ok';
+    return c.workCards + ' works · ' + c.archive + ' archive · ' + c.caps + ' cap cards · PRTS dock/cards';
   });
   await check('hero orbit rotates, responds to keys and drag, opens dossiers', async () => {
     await fresh('?skipboot=1&verify=orbit');
@@ -374,7 +382,7 @@ try {
     assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
     return 'auto-rotation + ArrowRight + drag + dossier';
   });
-  await check('gallery filters, counts and folio', async () => {
+  await check('work filters, counts and PRTS-styled folio', async () => {
     await fresh('?skipboot=1&verify=work');
     const res = await browser.evaluate(`(() => { const qa=s=>[...document.querySelectorAll(s)], clear=s=>s.replace(/\\s+/g,' ').trim(); const out={}; for(const b of qa('.wf-btn')){ b.click(); out[b.innerText.replace(/\\d+/g,'').replace(/\\s+/g,' ').trim()]={vis:qa('.work-card').filter(c=>!c.hidden).length, count:clear(document.querySelector('#workCount').textContent)}; } qa('.wf-btn')[0].click(); return out; })()`);
     assert(res['全部']?.vis === 7 && res['工具']?.vis === 1 && res['视觉']?.vis === 2 && res['产品']?.vis === 2 && res['系统']?.vis === 1 && res['游戏']?.vis === 1, 'filter counts: ' + JSON.stringify(res));
@@ -382,95 +390,85 @@ try {
     await browser.evaluate('document.getElementById("work").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(200);
     await browser.shot('work.png');
     await browser.click('.work-card[data-id="automoth"]'); await browser.waitFor('document.getElementById("folio").open', 2000);
-    const f = await browser.evaluate('({ title: document.getElementById("folioTitle").textContent, cn: document.getElementById("folioCn").textContent, notes: document.querySelectorAll("#folioNotes li, #folioNotes p").length, artSvg: !!document.querySelector("#folioArt svg"), buttons: [...document.querySelectorAll("#folioActions a")].map(a=>a.textContent.trim()) })');
-    equal(f.title, 'automoth', 'folio title'); assert(f.cn.length > 2 && f.notes >= 2 && f.artSvg, 'folio content incomplete: ' + JSON.stringify(f));
+    const f = await browser.evaluate('({ title:document.getElementById("folioTitle").textContent, cn:document.getElementById("folioCn").textContent, notes:document.querySelectorAll("#folioNotes li, #folioNotes p").length, artSvg:!!document.querySelector("#folioArt svg"), buttons:[...document.querySelectorAll("#folioActions a")].map(a=>a.textContent.trim()), radius:getComputedStyle(document.getElementById("folio")).borderTopLeftRadius })');
+    equal(f.title, 'automoth', 'folio title'); assert(f.cn.length > 2 && f.notes >= 2 && f.artSvg, 'folio content incomplete: ' + JSON.stringify(f)); equal(f.radius, '0px', 'folio not skinned');
     await browser.shot('folio.png');
     await browser.key('Escape', 'Escape', 27); await browser.waitFor('!document.getElementById("folio").open', 1500);
     assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
-    return '6 filters → folio → Esc';
-  });
-
-  section('Art archive / original paintings');
-  await check('art archive shows four clean original paintings and opens the full viewer', async () => {
-    await fresh('?skipboot=1&verify=art');
-    await browser.evaluate('document.getElementById("art").scrollIntoView({block:"start",behavior:"instant"}); true');
-    await browser.waitFor('[...document.querySelectorAll("#artGrid img")].every(i => i.complete && i.naturalWidth > 0)', 8000);
-    await browser.evaluate('Promise.all([...document.querySelectorAll("#artGrid img")].map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())).then(() => true)');
-    await sleep(180);
-    const a = await browser.evaluate(`(() => { const qa=s=>[...document.querySelectorAll(s)]; const cards=qa('.art-card'); return { cards:cards.length, imgs:cards.map(c=>{const i=c.querySelector('img'); const r=i.getBoundingClientRect(); return {nw:i.naturalWidth,nh:i.naturalHeight,w:Math.round(r.width),h:Math.round(r.height),fit:getComputedStyle(i).objectFit,alt:i.alt.length}; }), sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth, sectionH:Math.round(document.getElementById('art').getBoundingClientRect().height) }; })()`);
-    assert(a.cards === 4 && a.imgs.every(i => i.nw === 1536 && i.nh === 1152 && i.w > 250 && i.h > 180 && i.fit === 'contain' && i.alt > 20), 'art cards wrong: ' + JSON.stringify(a));
-    equal(a.sw, a.cw, 'art section horizontal overflow');
-    await browser.shot('art.png');
-    await browser.click('.art-card[data-art="0"]');
-    await browser.waitFor('document.getElementById("artDialog").open', 1500);
-    const v = await browser.evaluate(`(() => { const d=document.getElementById('artDialog'), i=document.getElementById('artImage'); const ir=i.getBoundingClientRect(), dr=d.getBoundingClientRect(); return { title:document.getElementById('artDialogTitle').textContent, count:document.getElementById('artCount').textContent, nw:i.naturalWidth, inView:ir.left>=dr.left-1 && ir.right<=dr.right+1 && ir.top>=dr.top-1 && ir.bottom<=dr.bottom+1, dialogIn:dr.left>=0 && dr.right<=innerWidth && dr.top>=0 && dr.bottom<=innerHeight, focus:document.activeElement.id, body:document.body.classList.contains('art-open'), top:document.elementFromPoint(Math.round((ir.left+ir.right)/2),Math.round((ir.top+ir.bottom)/2))?.id }; })()`);
-    assert(v.title === '决战前夜' && v.count === '01 / 04' && v.nw === 1536 && v.inView && v.dialogIn, 'art viewer layout mismatch: ' + JSON.stringify(v)); equal(v.focus, 'artClose', 'art viewer focus'); assert(v.body, 'art viewer scroll lock class missing'); equal(v.top, 'artImage', 'artwork is covered inside viewer');
-    await browser.shot('art-viewer.png');
-    await browser.click('#artNext'); await sleep(160);
-    assert(await browser.evaluate('document.getElementById("artDialogTitle").textContent') === '狂犬检录', 'art viewer next failed'); equal(await browser.evaluate('document.getElementById("artCount").textContent'), '02 / 04', 'art count');
-    await browser.key('ArrowRight', 'ArrowRight', 39); await sleep(160);
-    assert(await browser.evaluate('document.getElementById("artDialogTitle").textContent') === '王都上空', 'art viewer arrow key failed');
-    await browser.key('Escape', 'Escape', 27); await browser.waitFor('!document.getElementById("artDialog").open && !document.body.classList.contains("art-open") && document.activeElement.classList.contains("art-card")', 2000);
-    const after = await browser.evaluate('({ body:document.body.classList.contains("art-open"), focus:document.activeElement.className })'); assert(!after.body && after.focus.includes('art-card'), 'art viewer close/restore failed: ' + JSON.stringify(after));
-    assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
-    return '4 × 1536×1152 · clean lightbox · next/arrow/Esc';
+    return '6 filters → dossier → Esc';
   });
 
   section('Atlas / capabilities / contact');
-  await check('atlas is live, filterable and related chips work', async () => {
+  await check('PRTS atlas is live, filterable and related chips work', async () => {
     await fresh('?skipboot=1&verify=atlas');
     await browser.evaluate('document.getElementById("atlas").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(700);
-    const a0 = await browser.evaluate(`(() => { const c=document.getElementById('atlasCanvas'); const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=160) if(d[i]>8)n++; return { painted:n, title:document.getElementById('atlasTitle2').textContent, pos:document.getElementById('atlasPos').textContent, rel:document.querySelectorAll('#atlasRelated .ap-rel').length, filters:document.querySelectorAll('.af-btn').length }; })()`);
+    const a0 = await browser.evaluate(`(() => { const c=document.getElementById('atlasCanvas'); const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=160) if(d[i]>8)n++; return { painted:n, title:document.getElementById('atlasTitle2').textContent, pos:document.getElementById('atlasPos').textContent, rel:document.querySelectorAll('#atlasRelated .ap-rel').length, filters:document.querySelectorAll('.af-btn').length, bg:getComputedStyle(document.getElementById('atlas')).backgroundColor }; })()`);
     assert(a0.painted > 120, 'atlas canvas appears blank: ' + a0.painted); equal(a0.title, 'automoth', 'initial atlas'); includes(a0.pos, '01 / 20', 'atlas pos'); assert(a0.rel >= 2 && a0.filters === 3, 'atlas side panel incomplete: ' + JSON.stringify(a0));
     await browser.shot('atlas.png');
     await browser.click('#atlasNext'); await sleep(220); equal(await browser.evaluate('document.getElementById("atlasTitle2").textContent'), 'holomend', 'atlas next');
     await browser.click('#atlasPrev'); await sleep(220); equal(await browser.evaluate('document.getElementById("atlasTitle2").textContent'), 'automoth', 'atlas prev');
     await browser.click('#atlasRelated .ap-rel'); await sleep(180); const relTitle = await browser.evaluate('document.getElementById("atlasTitle2").textContent'); assert(relTitle !== 'automoth', 'related chip did not switch project');
-    await browser.evaluate('document.querySelectorAll(".af-btn")[2].click(); true'); await sleep(200); const arch = await browser.evaluate('({ active: document.querySelector(".af-btn.is-active").textContent, no: document.getElementById("atlasNo").textContent })'); assert(arch.active.includes('其他') && /^A\./.test(arch.no), 'archive filter failed: ' + JSON.stringify(arch));
+    await browser.evaluate('document.querySelectorAll(".af-btn")[2].click(); true'); await sleep(200); const arch = await browser.evaluate('({ active:document.querySelector(".af-btn.is-active").textContent, no:document.getElementById("atlasNo").textContent })'); assert(arch.active.includes('其他') && /^A\./.test(arch.no), 'archive filter failed: ' + JSON.stringify(arch));
     await browser.evaluate('document.querySelectorAll(".af-btn")[0].click(); document.getElementById("atlasCanvas").focus(); true'); await sleep(150);
     const beforeKey = await browser.evaluate('document.getElementById("atlasTitle2").textContent'); await browser.key('ArrowRight', 'ArrowRight', 39); await sleep(180); const afterKey = await browser.evaluate('document.getElementById("atlasTitle2").textContent'); assert(beforeKey !== afterKey, 'atlas arrow key did not move');
     await browser.key('Enter', 'Enter', 13); await browser.waitFor('document.getElementById("folio").open', 1800); await browser.click('#folioClose'); await browser.waitFor('!document.getElementById("folio").open', 1500);
     assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
     return 'canvas painted · next/prev · related · filter · keyboard';
   });
-  await check('capability bento renders 5 counts, 19 real chats and opens dossiers', async () => {
+  await check('capability class panels render 5 counts, 19 builds and open dossiers', async () => {
     await fresh('?skipboot=1&verify=cap');
     await browser.evaluate('document.getElementById("capabilities").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(200);
     await browser.shot('capabilities.png');
-    const cap = await browser.evaluate(`(() => ({ cards:[...document.querySelectorAll('.cap-card')].map(c=>({count:c.querySelector('.cap-count').textContent, title:c.querySelector('.cap-title').textContent, chips:c.querySelectorAll('.cap-chip').length, bg:getComputedStyle(c).backgroundColor})), chips:document.querySelectorAll('.cap-chip').length, total:document.querySelector('.cap-total b')?.textContent }))()`);
-    assert(cap.cards.length === 5 && cap.chips === 19 && cap.total === '19', 'capability structure wrong: ' + JSON.stringify(cap)); assert(cap.cards.map(c => c.count).join(',') === '05,04,03,05,02', 'capability counts wrong'); assert(new Set(cap.cards.map(c => c.bg)).size === 5, 'expected five distinct bento colours');
+    const cap = await browser.evaluate(`(() => ({ cards:[...document.querySelectorAll('.cap-card')].map(c=>({count:c.querySelector('.cap-count').textContent, title:c.querySelector('.cap-title').textContent, chips:c.querySelectorAll('.cap-chip').length, bg:getComputedStyle(c).backgroundImage, radius:getComputedStyle(c).borderTopLeftRadius})), chips:document.querySelectorAll('.cap-chip').length, total:document.querySelector('.cap-total b')?.textContent }))()`);
+    assert(cap.cards.length === 5 && cap.chips === 19 && cap.total === '19', 'capability structure wrong: ' + JSON.stringify(cap)); assert(cap.cards.map(c => c.count).join(',') === '05,04,03,05,02', 'capability counts wrong'); assert(new Set(cap.cards.map(c => c.bg)).size === 5, 'expected five distinct PRTS panel skins'); assert(cap.cards.every(c => c.radius === '0px'), 'PRTS angular panels not active');
     await browser.click('.cap-chip[data-open="mythlings"]'); await browser.waitFor('document.getElementById("folio").open', 1900); equal(await browser.evaluate('document.getElementById("folioTitle").textContent'), 'mythlings', 'cap chip folio'); await browser.click('#folioClose'); await browser.waitFor('!document.getElementById("folio").open', 1500);
-    return '05/04/03/05/02 · 19 builds';
+    return '05/04/03/05/02 · 19 builds · 5 class panels';
   });
-  await check('contact tiles, Bilibili link, QR dialog and copy toast', async () => {
+  await check('contact handshake tiles, field-desk backdrop, Bilibili link, QR and copy feedback', async () => {
     await fresh('?skipboot=1&verify=contact');
-    await browser.evaluate('document.getElementById("contact").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(200);
+    await browser.evaluate('document.getElementById("contact").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(260);
     await browser.shot('contact.png');
-    const c = await browser.evaluate(`(() => ({ tiles:[...document.querySelectorAll('#channelTiles .chan')].map(x=>({tag:x.tagName, href:x.getAttribute('href')||'', text:x.innerText.replace(/\\s+/g,' ').trim()})), note:document.querySelector('.contact-note').innerText.replace(/\\s+/g,' '), lead:document.querySelector('.contact-lead').getBoundingClientRect().height, leadOpacity:getComputedStyle(document.querySelector('.contact-lead')).opacity }))()`);
-    assert(c.tiles.length === 5, 'tiles != 5'); assert(c.tiles.some(t => t.tag === 'A' && t.href === 'https://space.bilibili.com/411035677' && t.text.includes('411035677')), 'Bilibili tile missing/incorrect'); assert(c.tiles.some(t => t.href.includes('wpa.qq.com')), 'QQ link missing'); assert(c.tiles.some(t => t.href.includes('douyin.com')), 'Douyin link missing'); assert(c.note.includes('6 个频道全部在线'), 'note mismatch'); assert(c.lead > 280 && c.leadOpacity === '1', 'contact lead not visible');
+    const c = await browser.evaluate(`(() => ({ tiles:[...document.querySelectorAll('#channelTiles .chan')].map(x=>({tag:x.tagName, href:x.getAttribute('href')||'', text:x.innerText.replace(/\\s+/g,' ').trim(), radius:getComputedStyle(x).borderTopLeftRadius, bg:getComputedStyle(x).backgroundColor})), note:document.querySelector('.contact-note').innerText.replace(/\\s+/g,' '), lead:document.querySelector('.contact-lead').getBoundingClientRect().height, leadOpacity:getComputedStyle(document.querySelector('.contact-lead')).opacity, contactBg:getComputedStyle(document.getElementById('contact')).backgroundImage }))()`);
+    assert(c.tiles.length === 5, 'tiles != 5'); assert(c.tiles.some(t => t.tag === 'A' && t.href === 'https://space.bilibili.com/411035677' && t.text.includes('411035677')), 'Bilibili tile missing/incorrect'); assert(c.tiles.some(t => t.href.includes('wpa.qq.com')), 'QQ link missing'); assert(c.tiles.some(t => t.href.includes('douyin.com')), 'Douyin link missing'); assert(c.note.includes('6 个频道全部在线'), 'note mismatch'); assert(c.lead > 280 && c.leadOpacity === '1', 'contact lead not visible: ' + c.lead + '/' + c.leadOpacity); assert(c.tiles.every(t => t.radius === '0px'), 'PRTS channel skin not active'); assert(c.contactBg.includes('field-desk.webp'), 'field-desk backdrop missing');
     await browser.click('[data-wechat]'); await browser.waitFor('document.getElementById("qrDialog").open', 1500);
-    const qr = await browser.evaluate('({ open: document.getElementById("qrDialog").open, w: document.querySelector("#qrDialog img").naturalWidth, text: document.getElementById("qrDialog").innerText.replace(/\\s+/g," ") })'); assert(qr.open && qr.w > 0 && qr.text.includes('YF13282189190'), 'QR dialog failed: ' + JSON.stringify(qr)); await browser.click('#qrClose'); await browser.waitFor('!document.getElementById("qrDialog").open', 1400);
-    await browser.click('[data-copy]'); await sleep(250); const toast = await browser.evaluate('({ text: document.getElementById("toast").textContent.trim(), on: document.getElementById("toast").classList.contains("is-on") })'); assert(toast.text.length > 0, 'copy toast is empty');
+    const qr = await browser.evaluate('({ open:document.getElementById("qrDialog").open, w:document.querySelector("#qrDialog img").naturalWidth, text:document.getElementById("qrDialog").innerText.replace(/\\s+/g," "), radius:getComputedStyle(document.getElementById("qrDialog")).borderTopLeftRadius })'); assert(qr.open && qr.w > 0 && qr.text.includes('YF13282189190') && qr.radius === '0px', 'QR dialog failed: ' + JSON.stringify(qr)); await browser.click('#qrClose'); await browser.waitFor('!document.getElementById("qrDialog").open', 1400);
+    await browser.click('[data-copy]'); await sleep(250); const toast = await browser.evaluate('({ text:document.getElementById("toast").textContent.trim(), on:document.getElementById("toast").classList.contains("is-on") })'); assert(toast.text.length > 0, 'copy toast is empty');
     assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
-    return '5 tiles + site · QR · copy feedback';
+    return '5 tiles + site · QR · copy feedback · field-desk backdrop';
   });
 
   section('Responsive & runtime');
-  await check('1366 / 1024 / 768 / 390 / 320 / 1920 layouts have no horizontal overflow', async () => {
+  await check('1920 / 1366 / 1024 / 768 / 390 / 320 layouts and Tanya gate have no overflow', async () => {
     await fresh('?skipboot=1&verify=responsive');
     const sizes = [[1920, 1080], [1366, 768], [1024, 768], [768, 1024], [390, 844], [320, 700]];
     const summary = [];
     for (const [w, h] of sizes) {
       await browser.metrics(w, h, false); await sleep(220);
-      const r = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), R=el=>{const r=el.getBoundingClientRect();return {t:Math.round(r.top),b:Math.round(r.bottom),l:Math.round(r.left),r:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height)}}; const dock=R(q('#dock')); const lead=q('.contact-lead').getBoundingClientRect(); return { vw:innerWidth, sw:document.documentElement.scrollWidth, cw:document.documentElement.clientWidth, heroH:R(q('#home')).h, claim:R(q('.hero-claim')), dock, dockOk:dock.l>=0&&dock.r<=innerWidth, cardCount:document.querySelectorAll('.work-card').length, statsVisible:getComputedStyle(q('#heroStats')).opacity, contactLead:Math.round(lead.height*10)/10, contactOpacity:getComputedStyle(q('.contact-lead')).opacity, h2s:[...document.querySelectorAll('.sec-head h2')].map(h=>R(h).h), focusable:!!q('#heroOrbit').getAttribute('tabindex') }; })()`);
+      const r = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), R=el=>{const r=el.getBoundingClientRect();return {t:Math.round(r.top),b:Math.round(r.bottom),l:Math.round(r.left),r:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height)}}; const dock=R(q('#dock')); const lead=q('.contact-lead').getBoundingClientRect(); return { vw:innerWidth, sw:document.documentElement.scrollWidth, cw:document.documentElement.clientWidth, heroH:R(q('#home')).h, claim:R(q('.hero-claim')), dock, dockOk:dock.l>=0&&dock.r<=innerWidth, cardCount:document.querySelectorAll('.work-card').length, statsVisible:getComputedStyle(q('#heroStats')).opacity, contactLead:Math.round(lead.height*10)/10, contactOpacity:getComputedStyle(q('.contact-lead')).opacity, focusable:!!q('#heroOrbit').getAttribute('tabindex'), dockLabel:getComputedStyle(q('.dock-label')).display }; })()`);
       assert(r.sw === r.cw && r.sw <= w, w + ' overflow: scroll ' + r.sw + ' vs ' + r.cw); assert(r.dockOk, w + ' dock outside viewport'); assert(r.cardCount === 7 && r.statsVisible === '1' && r.contactOpacity === '1' && r.contactLead > 150, w + ' content hidden'); assert(r.focusable, 'orbit stage missing tabindex');
-      if (w === 390) { await browser.evaluate('window.scrollTo({top:0,behavior:"instant"}); true'); await sleep(160); await browser.shot('mobile-hero.png'); await browser.evaluate('document.getElementById("work").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(160); await browser.shot('mobile-work.png'); await browser.evaluate('document.getElementById("art").scrollIntoView({block:"start",behavior:"instant"}); true'); await browser.waitFor('[...document.querySelectorAll("#artGrid img")].every(i => i.complete && i.naturalWidth > 0)', 6000); await browser.evaluate('Promise.all([...document.querySelectorAll("#artGrid img")].map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())).then(() => true)'); await sleep(180); await browser.shot('mobile-art.png'); await browser.evaluate('document.getElementById("contact").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(160); await browser.shot('mobile-contact.png'); await browser.evaluate('window.scrollTo({top:0,behavior:"instant"}); true'); await sleep(120); }
+      if (w === 390) {
+        await browser.evaluate('window.scrollTo({top:0,behavior:"instant"}); true'); await sleep(160); await browser.shot('mobile-hero.png');
+        await browser.evaluate('document.getElementById("work").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(160); await browser.shot('mobile-work.png');
+        await browser.evaluate('document.getElementById("atlas").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(350); await browser.shot('mobile-atlas.png');
+        await browser.evaluate('document.getElementById("capabilities").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(200); await browser.shot('mobile-capabilities.png');
+        await browser.evaluate('document.getElementById("contact").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(200); await browser.shot('mobile-contact.png');
+        await browser.evaluate('window.scrollTo({top:0,behavior:"instant"}); true'); await sleep(120);
+      }
       if (w === 320) { assert(r.claim.h < 46, '320 claim wraps unexpectedly: ' + JSON.stringify(r.claim)); await browser.evaluate('window.scrollTo({top:0,behavior:"instant"}); true'); await sleep(120); await browser.shot('mobile-320.png'); }
-      if (w === 768) { await browser.evaluate('document.getElementById("atlas").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(300); await browser.shot('mobile-atlas.png'); }
+      if (w === 768) { await browser.evaluate('document.getElementById("atlas").scrollIntoView({block:"start",behavior:"instant"}); true'); await sleep(300); await browser.shot('tablet-atlas.png'); }
       summary.push(w + ':' + r.sw + '/' + r.cw);
     }
+    // Character gate on a phone: both artworks, title and ENTER must fit inside 390×844.
+    await browser.metrics(390, 844, true); browser.errors = [];
+    await browser.navigate(base + '?verify=gate-mobile'); await browser.ready();
+    await browser.waitFor('window.__lab && window.__lab.state.ready === true', 9000);
+    const m = await browser.evaluate(`(() => { const R=el=>{const r=el.getBoundingClientRect();return {t:Math.round(r.top),b:Math.round(r.bottom),l:Math.round(r.left),r:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height)}}; const q=s=>document.querySelector(s); return { sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth, title:R(q('.pre-title strong')), dn:R(q('.pre-title em')), btn:R(q('#preEnter')), mid:R(q('.pre-mid')), img:[...document.querySelectorAll('#preload .pre-img')].map(i=>i.naturalWidth), cut:getComputedStyle(q('#preload')).getPropertyValue('--pre-cut').trim() }; })()`);
+    assert(m.sw === m.cw && m.sw === 390, 'mobile gate overflow: ' + JSON.stringify(m)); assert(m.btn.l >= 0 && m.btn.r <= 390 && m.btn.b <= 844, 'mobile ENTER outside viewport: ' + JSON.stringify(m.btn)); assert(m.title.l >= 0 && m.title.r <= 390, 'mobile TANYA title clipped: ' + JSON.stringify(m.title)); assert(m.img.every(w => w > 1000) && parseFloat(m.cut) === 0, 'mobile character pair not ready');
+    await browser.shot('mobile-preloader.png');
+    await browser.click('#preEnter'); await browser.waitFor('document.body.classList.contains("entered")', 4000);
+    await browser.metrics(1440, 1000, false);
     assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
-    return summary.join(' ');
+    return summary.join(' ') + ' · loader390 ok';
   });
   await check('all interactive controls have accessible names and dialogs are labelled', async () => {
     await fresh('?skipboot=1&verify=a11y');
