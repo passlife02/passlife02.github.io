@@ -13,6 +13,27 @@ body.v22 .work-card:hover { transform: translateY(-5px) !important; }
   pointer-events: none;
   display: block;
 }
+
+/* Real platform marks, not two-letter stubs. Brand colour lives on the mark
+   only; the surrounding card stays in the amber/ink terminal palette. */
+body.v22 .chan .chan-code {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 0 !important;
+}
+body.v22 .chan .chan-code svg {
+  width: 25px !important;
+  height: 25px !important;
+  display: block !important;
+  fill: currentColor !important;
+}
+body.v22 .chan.tone-green .chan-code { color: #5ee38f !important; border-color: rgba(94,227,143,.52) !important; background: #08160f !important; }
+body.v22 .chan.tone-blue .chan-code { color: #5bc8ff !important; border-color: rgba(91,200,255,.52) !important; background: #07151e !important; }
+body.v22 .chan.tone-dark .chan-code { color: #f2f5f3 !important; border-color: rgba(242,245,243,.42) !important; background: #13161c !important; }
+body.v22 .chan.tone-pink .chan-code { color: #ff84ae !important; border-color: rgba(255,132,174,.52) !important; background: #1a0c14 !important; }
+body.v22 .chan.tone-paper .chan-code { color: #ffc15a !important; border-color: rgba(255,193,90,.55) !important; background: #1c1407 !important; }
+body.v22 .chan:hover .chan-code,
+body.v22 .chan:focus-visible .chan-code { background: #080d10 !important; }
 body.is-loading #cursorEmbers { display: none; }
 @media (prefers-reduced-motion: reduce) {
   #cursorEmbers { display: none !important; }
