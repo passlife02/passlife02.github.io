@@ -86,7 +86,9 @@
     var target = Math.min(1, 0.14 + timeP * 0.72 + (enterGame.assetsReady ? timeP * 0.15 : 0));
     if (enterGame.assetsReady && timeP >= 1) target = 1;
     enterGame.progress += (target * 100 - enterGame.progress) * 0.14;
-    if (target === 1 && enterGame.progress > 99.2) enterGame.progress = 100;
+    // v14: the visual gate is drawn by v14.js; finish the hidden legacy store on time
+    // even when requestAnimationFrame is throttled (background tab / headless capture).
+    if (target === 1) enterGame.progress = 100;
     renderPreProgress();
     if (target === 1 && enterGame.progress >= 100 && !enterGame.ready) becomeReady();
     if (enterGame.entered || enterGame.done) return;
@@ -204,12 +206,14 @@
     var ring = $('#orbitRing'); if (!ring) return;
     ring.innerHTML = WORKS.map(function (w, i) { return '<button class="orbit-card" type="button" data-i="' + i + '" style="--i:' + i + '" aria-label="打开 ' + esc(w.title) + ' 的作品档案"><span class="oc-inner"><span class="oc-art">' + makeArt(w.art) + '</span><span class="oc-meta"><span class="oc-no">' + esc(w.no) + ' — ' + esc(w.category) + '</span><span class="oc-title">' + esc(w.title) + '</span><span class="oc-cn">' + esc(w.cn) + '</span></span></span></button>'; }).join('');
     var cards = $$('.orbit-card', ring), stage = $('#heroOrbit');
-    var rot = 0, vel = .075, hovering = false, dragging = false, startX = 0, startRot = 0, lastX = 0, moved = 0, front = -1, raf = 0;
+    var rot = 0, vel = .075, hovering = false, dragging = false, startX = 0, startRot = 0, lastX = 0, moved = 0, front = -1, raf = 0, ticks = 0, skips = 0, lastTickAt = performance.now();
     var step = 360 / Math.max(1, WORKS.length);
     function setRot(v) { rot = v; ring.style.setProperty('--orbit-rot', rot.toFixed(2) + 'deg'); var f = ((Math.round(-rot / step) % cards.length) + cards.length) % cards.length; if (f !== front) { front = f; var w = WORKS[f]; $('#orbitNo').textContent = String(f + 1).padStart(2, '0'); $('#orbitName').textContent = w.title; cards.forEach(function (c, i) { c.classList.toggle('is-front', i === f); c.setAttribute('aria-current', i === f ? 'true' : 'false'); }); } }
     setRot(0);
-    function tick() { if (!reduce && !hovering && !dragging && heroVisible && document.body.classList.contains('entered')) setRot(rot + vel); raf = requestAnimationFrame(tick); }
+    function tick() { ticks++; lastTickAt = performance.now(); var box = stage.getBoundingClientRect(), inView = box.bottom > 0 && box.top < innerHeight; if (!reduce && !hovering && !dragging && inView && document.body.classList.contains('entered')) setRot(rot + vel); else skips++; raf = requestAnimationFrame(tick); }
     raf = requestAnimationFrame(tick);
+    // rAF can pause after navigation / headless focus changes; keep the console alive with a quiet fallback beat.
+    setInterval(function () { if (performance.now() - lastTickAt < 280) return; var box = stage.getBoundingClientRect(), inView = box.bottom > 0 && box.top < innerHeight; if (!reduce && !hovering && !dragging && inView && document.body.classList.contains('entered')) setRot(rot + vel); }, 100);
     stage.addEventListener('pointerenter', function () { hovering = true; });
     stage.addEventListener('pointerleave', function () { hovering = false; });
     stage.addEventListener('pointerdown', function (e) { if (e.button !== undefined && e.button !== 0) return; dragging = true; startX = lastX = e.clientX; startRot = rot; moved = 0; stage.classList.add('is-dragging'); if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (err) {} } });
@@ -222,7 +226,7 @@
     var latest = $('#openLatest'); if (latest) latest.addEventListener('click', function () { openFolio(WORKS[0].id); });
     // hero canvas
     if (heroCanvas) { resizeHero(); window.addEventListener('resize', function () { resizeHero(); }); if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { es.forEach(function (en) { heroVisible = en.isIntersecting; }); }, { threshold: .02 }).observe($('#home')); } if (reduce) drawHero(1); else requestAnimationFrame(heroLoop); }
-    window.__hero = { getRot: function () { return rot; }, setRot: setRot, getFront: function () { return front; }, cards: cards.length };
+    window.__hero = { getRot: function () { return rot; }, setRot: setRot, getFront: function () { return front; }, cards: cards.length, get hovering() { return hovering; }, get dragging() { return dragging; }, get ticks() { return ticks; }, get skips() { return skips; } };
   }
 
   /* ══════════════ 4. WORK GALLERY + DOSSIERS ══════════════ */

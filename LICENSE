@@ -24,10 +24,10 @@ SOFTWARE.
 
 THIRD-PARTY EXCLUSIONS & FAN-PROJECT NOTICE
 
-As of v6, this repository ships no official "Youjo Senki / The Saga of Tanya
+As of v7, this repository ships no official "Youjo Senki / The Saga of Tanya
 the Evil" character render, nor any official Arknights / Endfield game asset.
-The four files under assets/img/gen/ are original AI-generated fan visuals
-commissioned for this project (provenance in NOTICE.md); all code and
+The nine files under assets/img/gen/ are original AI-generated fan visuals
+produced for this project (provenance in NOTICE.md); all code and
 hand-authored graphics are project work. The MIT License above applies to the
 project author's contribution only. It does not grant any rights in the
 Youjo Senki character, names or franchise, which remain the property of their
@@ -35,12 +35,12 @@ rights holders: (c) Carlo Zen, KADOKAWA / Youjo Senki Production Committee.
 This is an unofficial, non-commercial fan exhibition; do not present the fan
 visuals as official art or merchandise.
 
-The background music files assets/audio/volatile-reaction.{ogg,mp3}
-contain "Volatile Reaction" by Kevin MacLeod (incompetech.com), licensed under
+The background music files assets/audio/ephemera-scott-buckley.{ogg,mp3}
+contain "Ephemera" by Scott Buckley (www.scottbuckley.com.au), licensed under
 Creative Commons Attribution 4.0 International (CC-BY 4.0), NOT under the MIT
 License above. License: https://creativecommons.org/licenses/by/4.0/
-Required credit: "Volatile Reaction" by Kevin MacLeod (incompetech.com),
-licensed under Creative Commons: By Attribution 4.0 License.
+Required credit: "Ephemera" by Scott Buckley — released under CC-BY 4.0 —
+www.scottbuckley.com.au
 
 The self-hosted fonts in assets/fonts/ are licensed under the SIL Open Font
 License 1.1 (see the license texts in that directory) and are not covered by

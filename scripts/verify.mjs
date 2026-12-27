@@ -292,27 +292,26 @@ async function fresh(query, opts = {}) {
 }
 async function go(id) {
   await browser.evaluate(`document.getElementById(${JSON.stringify(id)}).scrollIntoView({block:'start',behavior:'instant'}); true`);
-  await sleep(260);
+  await sleep(460);
 }
 async function shot(name, full = false) { await browser.shot(name, full); }
 
 
 try {
   section('Static contract / source');
-  await check('v13 files, flash montage, original art and new score are wired', async () => {
-    for (const f of ['index.html', 'assets/css/lab.css', 'assets/css/art-lab.css', 'assets/css/prts.css', 'assets/css/v12.css', 'assets/css/v13.css', 'assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v13.js', 'assets/js/content.js', 'assets/js/art.js', 'assets/fonts/fonts.css', 'assets/img/wechat-qr.png', 'assets/img/qq-qr.png', 'assets/img/favicon.svg', 'assets/audio/volatile-reaction.ogg', 'assets/audio/volatile-reaction.mp3']) assert(fs.existsSync(path.join(ROOT, f)), 'missing ' + f);
+  await check('v14 files, MAD DOG core gate, orbit hero and Ephemera score are wired', async () => {
+    for (const f of ['index.html', 'assets/css/lab.css', 'assets/css/art-lab.css', 'assets/css/prts.css', 'assets/css/v12.css', 'assets/css/v13.css', 'assets/css/v14.css', 'assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v14.js', 'assets/js/content.js', 'assets/js/art.js', 'assets/fonts/fonts.css', 'assets/img/wechat-qr.png', 'assets/img/qq-qr.png', 'assets/img/favicon.svg', 'assets/audio/ephemera-scott-buckley.ogg', 'assets/audio/ephemera-scott-buckley.mp3']) assert(fs.existsSync(path.join(ROOT, f)), 'missing ' + f);
     for (const f of ['keyvisual', 'mad-dog-boot', 'field-desk', 'imperial-capital', 'sky-duel', 'foundry', 'blueprint-desk', 'banner-tall', 'armada']) assert(fs.existsSync(path.join(ROOT, 'assets/img/gen/' + f + '.webp')), 'missing generated art ' + f);
     const html = read('index.html');
-    assert(!html.includes('assets/js/v12.js') && html.includes('assets/js/v13.js') && html.includes('assets/css/v13.css'), 'v13 layer is not the active layer');
+    assert(!html.includes('assets/js/v12.js') && !html.includes('assets/js/v13.js') && html.includes('assets/js/v14.js') && html.includes('assets/css/v13.css') && html.includes('assets/css/v14.css'), 'v14 layer is not the active layer');
     assert(!html.includes('class="vhero"') && !html.includes('id="art"') && !html.includes('CINEMA STAGE'), 'retired v12 hero/gallery still present');
-    assert(html.includes('class="hero v13-hero') && html.includes('id="heroOrbit"') && html.includes('class="preload sg-gate"'), 'v13 hero/loader structure missing');
-    equal((html.match(/class="sg-flash/g) || []).length, 1, 'flash montage root');
-    for (const k of ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'sg-cut', 'h13-frag', 'h13-wheel', 'CLICK ANYWHERE TO ENTER', 'Volatile Reaction', 'Kevin MacLeod']) includes(html, k, 'v13 HTML');
-    assert(!/juggernaut/i.test(html), 'old Juggernaut credit still in index');
-    assert(!/v12\.js/.test(html), 'v12.js still loaded');
+    assert(html.includes('class="hero v13-hero') && html.includes('id="heroOrbit"') && html.includes('id="boot14"'), 'v14 hero/loader structure missing');
+    equal((html.match(/class="b14-flash"/g) || []).length, 1, 'flash montage root');
+    for (const k of ['b14-stage', 'b14-readout', 'b14-flash', 'h14-bg', 'h14-ghost', 'CLICK ANYWHERE TO BOOT', 'Ephemera', 'Scott Buckley', 'ephemera-scott-buckley.ogg']) includes(html, k, 'v14 HTML');
+    assert(!/juggernaut/i.test(html) && !/volatile reaction/i.test(html), 'old score credit still in index');
     const ext = [...html.matchAll(/<(?:script|img|source|audio|iframe)\b[^>]*\bsrc=["'](https?:)?\/\/|<link\b[^>]*\brel=["'](?:stylesheet|preload|preconnect|dns-prefetch)["'][^>]*\bhref=["'](https?:)?\/\//gi)].map(m => m[0]);
     assert(ext.length === 0, 'external subresource in HTML: ' + ext.join(' | '));
-    return 'flash frames + MAD DOG gate + v13 hero · 9 original paintings'; 
+    return 'rainbow MAD DOG core + flash frames + v14 orbit hero · 9 original paintings';
   });
   await check('6/6 channels linked; QQ and WeChat both use QR dialogs', async () => {
     const data = read('assets/js/content.js');
@@ -320,19 +319,20 @@ try {
     includes(data, 'UID 411035677', 'Bilibili label');
     assert(!/bilibili[\s\S]{0,200}status:\s*['"]pending['"]/.test(data), 'Bilibili still pending');
     assert(/id:\s*['"]qq['"][\s\S]{0,220}assets\/img\/qq-qr\.png/.test(data), 'QQ QR not wired in content.js');
-    includes(read('index.html'), '微信 / QQ 可扫码添加', 'contact note');
+    includes(read('index.html'), '微信 / QQ 扫码添加', 'contact note');
     const lab = read('assets/js/lab.js');
     assert(lab.includes("c.id === 'wechat' || c.id === 'qq'") && lab.includes("function openQr(kind)"), 'dual QR renderer missing');
     return 'WeChat + QQ QR; Bilibili live';
   });
   await check('scripts parse and source budgets hold', async () => {
-    for (const f of ['assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v13.js', 'assets/js/art.js', 'assets/js/content.js']) assert(spawnSync(process.execPath, ['--check', path.join(ROOT, f)]).status === 0, f + ' syntax error');
+    for (const f of ['assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v14.js', 'assets/js/art.js', 'assets/js/content.js']) assert(spawnSync(process.execPath, ['--check', path.join(ROOT, f)]).status === 0, f + ' syntax error');
     assert(fs.statSync(path.join(ROOT, 'assets/css/lab.css')).size < 85000, 'lab.css unexpectedly large');
     assert(fs.statSync(path.join(ROOT, 'assets/css/v12.css')).size < 90000, 'v12.css unexpectedly large');
     assert(fs.statSync(path.join(ROOT, 'assets/css/v13.css')).size < 70000, 'v13.css unexpectedly large');
     assert(fs.statSync(path.join(ROOT, 'assets/js/lab.js')).size < 65000, 'lab.js unexpectedly large');
-    assert(fs.statSync(path.join(ROOT, 'assets/js/v13.js')).size < 15000, 'v13.js unexpectedly large');
-    return ['v13.css', 'v13.js', 'lab.js'].map(f => f + ' ' + (fs.statSync(path.join(ROOT, f === 'v13.js' || f === 'lab.js' ? 'assets/js/' + f : 'assets/css/' + f)).size / 1024).toFixed(1) + 'KB').join(' · ');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v14.css')).size < 60000, 'v14.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/js/v14.js')).size < 25000, 'v14.js unexpectedly large');
+    return ['v14.css', 'v14.js', 'lab.js'].map(f => f + ' ' + (fs.statSync(path.join(ROOT, f === 'v14.js' || f === 'lab.js' ? 'assets/js/' + f : 'assets/css/' + f)).size / 1024).toFixed(1) + 'KB').join(' · ');
   });
 
   const port = await freePort();
@@ -345,48 +345,44 @@ try {
   browser = new Browser(ws);
   for (const d of ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable']) await browser.send(d);
 
-  section('Opening gate — flash → MAD DOG loader → click anywhere');
-  await check('colour flash, layered loader, no button, click anywhere enters and starts score', async () => {
+  section('Opening gate — black screen → rainbow flashes → MAD DOG core → click anywhere');
+  await check('MAD DOG core loader: rainbow draw, no button, click anywhere enters and starts Ephemera', async () => {
     await browser.metrics(1440, 1000, false); browser.errors = [];
-    await browser.navigate(base + '?verify=v13-gate');
+    await browser.navigate(base + '?verify=v14-gate');
     await browser.ready();
-    await sleep(120);
-    await browser.evaluate('document.getAnimations().forEach(a => a.pause()); true');
-    await sleep(50);
-    const flash = await browser.evaluate(`(() => { const f=document.querySelector('.sg-flash'); const s=getComputedStyle(f); return {frames:document.querySelectorAll('.sg-flash .sg-frame').length, opacity:s.opacity, z:s.zIndex, cx:document.querySelectorAll('.sg-flash .f2,.sg-flash .f3,.sg-flash .f7').length}; })()`);
-    assert(flash.frames >= 7 && flash.cx >= 3, 'flash montage missing: ' + JSON.stringify(flash));
+    await sleep(260);
     await shot('preloader-flash.png');
-    await browser.evaluate('document.getAnimations().forEach(a => a.play()); true');
-    await browser.waitFor('window.__lab && window.__lab.state.ready === true', 9000);
-    await sleep(280);
-    const gate = await browser.evaluate(`(() => { const p=document.getElementById('preload'), b=document.getElementById('preEnter'), s=getComputedStyle(b), enter=document.querySelector('.sg-enter'), er=enter.getBoundingClientRect(); return {state:p.dataset.state, pct:document.getElementById('prePct').textContent, entered:window.__lab.state.entered, loading:document.body.classList.contains('is-loading'), inert:document.getElementById('page').inert, btn:[s.left,s.top,s.width,s.opacity,s.pointerEvents].join('|'), enter:[Math.round(er.left),Math.round(er.top),Math.round(er.width),Math.round(er.height)].join('|'), prompt:enter.textContent.trim(), visibleButtons:[...p.querySelectorAll('button,a')].filter(el=>{const q=el.getBoundingClientRect(), t=getComputedStyle(el);return t.display!=='none'&&t.visibility!=='hidden'&&q.width>2&&q.height>2&&q.right>0&&q.left<innerWidth}).length, audioPaused:document.getElementById('bgm').paused, cuts:document.querySelectorAll('.sg-cut').length}; })()`);
-    assert(gate.state === 'ready' && gate.pct === '100' && !gate.entered && gate.loading && gate.inert, 'gate must wait for a click: ' + JSON.stringify(gate));
-    assert(gate.visibleButtons === 0 && gate.btn.includes('-9999px'), 'no visible ENTER button allowed: ' + JSON.stringify(gate));
-    includes(gate.prompt, '任意处点击进入', 'gate prompt'); includes(gate.prompt, 'CLICK ANYWHERE TO ENTER', 'gate prompt EN');
-    assert(gate.audioPaused, 'audio must not auto-play before touch');
+    await browser.waitFor('window.__v14 && window.__v14.state.state === "ready" && window.__lab && window.__lab.state.ready', 14000);
+    await browser.waitFor('getComputedStyle(document.querySelector(".b14-go")).visibility === "visible"', 2500);
+    await sleep(180);
+    const gate = await browser.evaluate(`(() => { const b=document.getElementById('boot14'), go=document.querySelector('.b14-go'), q=s=>document.querySelector(s), v=window.__v14.state; return {state:v.state, pct:v.pct, labReady:v.labReady, flashDone:v.flashDone, phase:b.dataset.phase, entered:window.__lab.state.entered, loading:document.body.classList.contains('is-loading'), inert:document.getElementById('page').inert, prompt:go.textContent.replace(/\\s+/g,' ').trim(), goVis:getComputedStyle(go).visibility, visibleButtons:[...b.querySelectorAll('button,a')].filter(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&r.width>2&&r.height>2&&r.right>0&&r.left<innerWidth}).length, flashes:document.querySelectorAll('.b14-flash .bfl').length, sigil:!!q('.b14-stage svg'), paths:document.querySelectorAll('.b14-stage .md-draw').length, bars:document.querySelectorAll('.b14-readout p').length, scan:!!q('.b14-scan'), brand:getComputedStyle(q('.b14-brand'),'::after').content, paused:document.getElementById('bgm').paused}; })()`);
+    assert(gate.state === 'ready' && gate.pct === 100 && gate.labReady && gate.flashDone && gate.phase === 'loader' && !gate.entered && gate.loading && gate.inert, 'core gate must hold for a click after readiness: ' + JSON.stringify(gate));
+    assert(gate.visibleButtons === 0 && gate.flashes === 7 && gate.sigil && gate.paths >= 5 && gate.bars === 4 && gate.scan, 'no visible button allowed; drawn sigil/meters required: ' + JSON.stringify(gate));
+    includes(gate.prompt, '点击任意处激活', 'gate prompt'); includes(gate.prompt, 'CLICK ANYWHERE TO BOOT', 'gate prompt EN');
+    assert(gate.paused, 'audio must not auto-play before touch');
     await shot('preloader.png');
-    // Click ordinary quote text inside the full-screen loader — NOT a button.
     const before = Date.now();
-    await browser.click('.sg-quote');
-    await browser.waitFor('window.__lab.state.entered === true', 2500);
+    await browser.click('#boot14');
+    await browser.waitFor('window.__v14.state.state === "done" && window.__lab.state.entered === true', 3200);
     const enterMs = Date.now() - before;
-    await browser.waitFor('document.getElementById("preload").hidden === true', 2500);
-    await browser.waitFor('!document.getElementById("bgm").paused && document.getElementById("bgm").currentTime > 0.08', 4000);
-    const after = await browser.evaluate(`(() => { const q=document.getElementById("bgm"), s=document.getElementById("soundBtn"); return {inert:document.getElementById("page").inert, pre:document.getElementById("preload").hidden, paused:q.paused, t:q.currentTime, dur:q.duration, on:s.getAttribute("aria-pressed"), sound:s.innerText.trim(), orbit:document.querySelectorAll("#heroOrbit .orbit-card").length, dock:getComputedStyle(document.getElementById("dock")).visibility}; })()`);
-    assert(after.inert === false && after.pre && !after.paused && after.dur > 150 && after.on === 'true' && after.orbit === 7 && after.dock === 'hidden', 'post-enter state mismatch: ' + JSON.stringify(after));
+    await browser.waitFor('document.getElementById("boot14").hidden === true', 2600);
+    await browser.waitFor('!document.getElementById("bgm").paused && document.getElementById("bgm").currentTime > 0.08', 4500);
+    const after = await browser.evaluate(`(() => { const b=document.getElementById('bgm'), s=document.getElementById('soundBtn'); return {inert:document.getElementById('page').inert, boot:document.getElementById('boot14').hidden, paused:b.paused, t:b.currentTime, dur:b.duration, src:b.currentSrc.split('/').pop(), on:s.getAttribute('aria-pressed'), sound:s.innerText.trim(), orbit:document.querySelectorAll('#heroOrbit .orbit-card').length, dock:getComputedStyle(document.getElementById('dock')).visibility, body:document.body.className}; })()`);
+    assert(after.inert === false && after.boot && !after.paused && after.dur > 150 && after.on === 'true' && /ephemera-scott-buckley/.test(after.src) && after.orbit === 7 && after.dock === 'hidden', 'post-enter state mismatch: ' + JSON.stringify(after));
     await sleep(620); await shot('hero.png');
-    return '7 flash frames · click text enters in ' + enterMs + 'ms · no button · score ' + after.dur.toFixed(0) + 's playing';
+    return '7 flashes · 5 drawn paths + 4 meters · click empty screen enters in ' + enterMs + 'ms · no button · Ephemera ' + after.dur.toFixed(0) + 's playing';
   });
 
   section('MAD DOG layered hero & work index');
-  await check('layered hero restores the 7-card orbit wheel (auto, keys, drag, dossier) and pointer depth', async () => {
+  await check('spectral MAD DOG hero restores the 7-card orbit wheel (auto, keys, drag, dossier) and pointer depth', async () => {
     await fresh('?skipboot=1&verify=v13-hero');
-    const h = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], cs=s=>getComputedStyle(q(s)); const cards=qa('#heroOrbit .orbit-card').map(c=>{const r=c.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),front:c.classList.contains('is-front')}}); return {title:document.title, frags:qa('.h13-frag').length, word:q('.h13-word')?.textContent||'', cards:cards.length, cardMids:cards.filter(c=>c.w>150).length, rot:window.__hero?.getRot(), front:window.__hero?.getFront(), pass:parseFloat(cs('.h13-pass').fontSize), family:cs('.h13-pass').fontFamily, noVhero:!q('.vhero-art'), dock:cs('#dock').visibility, rails:[cs('.v-rail-l').display,cs('.v-rail-r').display], f:[q('.h13-frag.f1 img').getAttribute('src').includes('mad-dog-boot'),q('.h13-frag.f2 img').getAttribute('src').includes('keyvisual')], h:document.documentElement.scrollHeight, sw:document.documentElement.scrollWidth, iw:innerWidth}; })()`);
-    assert(h.frags === 2 && h.word.includes('狂犬') && h.cards === 7 && h.cardMids >= 3 && h.noVhero && h.dock === 'hidden' && h.rails.every(v => v !== 'none'), 'hero layers/orbit mismatch: ' + JSON.stringify(h));
-    assert(h.pass >= 140 && /Saira/i.test(h.family) && h.f.every(Boolean) && h.sw <= h.iw, 'hero type/art/overflow mismatch: ' + JSON.stringify(h));
+    const h = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], cs=s=>getComputedStyle(q(s)); const cards=qa('#heroOrbit .orbit-card').map(c=>{const r=c.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),front:c.classList.contains('is-front')}}); return {title:document.title, bg:!!q('.h14-bg'), sigil:!!q('.h14-sigil svg'), ghost:(q('.h14-ghost')?.textContent||'').replace(/\\s+/g,''), tags:qa('.h14-tag').length, cards:cards.length, cardMids:cards.filter(c=>c.w>150).length, rot:window.__hero?.getRot(), front:window.__hero?.getFront(), pass:parseFloat(cs('.h13-pass').fontSize), family:cs('.h13-pass').fontFamily, noVhero:!q('.vhero-art'), dock:cs('#dock').visibility, rails:[cs('.v-rail-l').display,cs('.v-rail-r').display], h:document.documentElement.scrollHeight, sw:document.documentElement.scrollWidth, iw:innerWidth}; })()`);
+    assert(h.bg && h.sigil && h.ghost === 'MADDOG' && h.tags >= 2 && h.cards === 7 && h.cardMids >= 3 && h.noVhero && h.dock === 'hidden' && h.rails.every(v => v !== 'none'), 'hero layers/orbit mismatch: ' + JSON.stringify(h));
+    assert(h.pass >= 140 && /Saira/i.test(h.family) && h.sw <= h.iw, 'hero type/art/overflow mismatch: ' + JSON.stringify(h));
     // auto rotation
-    const r1 = await browser.evaluate('window.__hero.getRot()'); await sleep(520); const r2 = await browser.evaluate('window.__hero.getRot()');
-    assert(Math.abs(r2 - r1) > 0.02, 'orbit is not auto-rotating');
+    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 16, y: 300 }); await sleep(140);
+    const motion = await browser.evaluate('(async()=>{const a=window.__hero.getRot();await new Promise(r=>setTimeout(r,520));const b=window.__hero.getRot();const box=document.getElementById("heroOrbit").getBoundingClientRect();return {a,b,hovering:window.__hero.hovering,dragging:window.__hero.dragging,ticks:window.__hero.ticks,skips:window.__hero.skips,body:document.body.className,reduce:matchMedia("(prefers-reduced-motion: reduce)").matches,box:[box.left,box.top,box.right,box.bottom]};})()');
+    assert(Math.abs(motion.b - motion.a) > 0.02, 'orbit is not auto-rotating: ' + JSON.stringify(motion));
     // keyboard on the wheel
     await browser.evaluate('document.getElementById("heroOrbit").focus(); true'); await sleep(120);
     const f1 = await browser.evaluate('window.__hero.getFront()');
@@ -411,7 +407,7 @@ try {
     await browser.evaluate('document.documentElement.style.scrollBehavior="auto"; scrollTo(0,0); true');
     await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 20, y: 500 }); await sleep(520);
     await shot('hero.png');
-    return '2 image fragments + kanji + sticker + 7-card wheel · auto/keys/drag/parallax/dossier';
+    return 'aurora + RGB wolf sigil + MAD DOG ghost + 7-card wheel · auto/keys/drag/parallax/dossier';
   });
   await check('work filters animate, cards hover, dossier opens and closes', async () => {
     await fresh('?skipboot=1&verify=v13-work'); await go('work');
@@ -483,11 +479,11 @@ try {
   await check('poster footer, credit, rails and bottom navigation are present', async () => {
     await fresh('?skipboot=1&verify=v13-foot');
     await browser.evaluate('document.documentElement.style.scrollBehavior="auto"; scrollTo(0,999999); true'); await sleep(420);
-    const f = await browser.evaluate(`(() => { const q=s=>document.querySelector(s); return {art:q('.foot-art img')?.getAttribute('src'), artLoaded:q('.foot-art img')?.complete&&q('.foot-art img')?.naturalWidth>0, dock:getComputedStyle(q('#dock')).visibility, railBg:getComputedStyle(q('.v-rail-l'),'::before').backgroundImage.includes('banner-tall.webp'), dots:document.querySelectorAll('.vrail-dots [data-rail-dot]').length, credit:q('.foot-note')?.innerText||''}; })()`);
-    assert(f.art.endsWith('banner-tall.webp') && f.artLoaded && f.railBg && f.dots === 5, 'footer/rail mismatch: ' + JSON.stringify(f));
-    includes(f.credit, 'Volatile Reaction', 'new score credit'); includes(f.credit, 'Kevin MacLeod', 'composer credit');
+    const f = await browser.evaluate(`(() => { const q=s=>document.querySelector(s); return {poster:!!q('.v14-foot-word'), spec:!!q('.v14-foot-spec'), marquee:!!q('.v14-foot-marquee'), railBg:getComputedStyle(q('.v-rail-l'),'::before').backgroundImage.includes('banner-tall.webp'), dots:document.querySelectorAll('.vrail-dots [data-rail-dot]').length, credit:q('.foot-note')?.innerText||''}; })()`);
+    assert(f.poster && f.spec && f.marquee && f.railBg && f.dots === 5, 'footer/rail mismatch: ' + JSON.stringify(f));
+    includes(f.credit, 'Ephemera', 'new score credit'); includes(f.credit, 'Scott Buckley', 'composer credit');
     await shot('footer.png');
-    return 'poster art · rail poster · 5 dots · Kevin MacLeod credit';
+    return 'MAD DOG footer word · marquee · rail poster · 5 dots · Scott Buckley Ephemera credit';
   });
 
   section('Responsive layouts & accessibility');
@@ -513,15 +509,15 @@ try {
     // mobile loader: ready state, visible text prompt only, nothing clipped
     await browser.metrics(390, 844, true); browser.errors = [];
     await browser.navigate(base + '?verify=v13-gate-mobile'); await browser.ready();
-    await browser.waitFor('window.__lab && window.__lab.state.ready === true', 9000);
-    const m = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), r=s=>{const b=q(s).getBoundingClientRect();return [Math.round(b.left),Math.round(b.right),Math.round(b.top),Math.round(b.bottom)]}; return {sw:document.documentElement.scrollWidth, iw:innerWidth, head:r('.sg-top'), quote:r('.sg-quote'), enter:r('.sg-enter'), logo:r('.sg-logo'), btn:getComputedStyle(q('#preEnter')).left, state:q('#preload').dataset.state, prompt:q('.sg-enter').innerText.trim()}; })()`);
-    assert(m.sw <= 390 && m.head[0] >= 0 && m.head[1] <= 390 && m.quote[1] <= 390 && m.enter[0] >= 0 && m.enter[1] <= 390 && m.enter[3] <= 844 && m.logo[1] <= 390 && m.btn === '-9999px', 'mobile loader layout: ' + JSON.stringify(m));
+    await browser.waitFor('window.__v14 && window.__v14.state.state === "ready" && window.__lab && window.__lab.state.ready', 14000);
+    const m = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), r=s=>{const b=q(s).getBoundingClientRect();return [Math.round(b.left),Math.round(b.right),Math.round(b.top),Math.round(b.bottom)]}; const b=q('#boot14'); return {sw:document.documentElement.scrollWidth, iw:innerWidth, head:r('.b14-top'), stage:r('.b14-stage svg'), word:r('.b14-word'), enter:r('.b14-go'), count:r('.b14-count'), state:window.__v14.state.state, prompt:q('.b14-go').innerText.replace(/\\s+/g,' ').trim(), buttons:[...b.querySelectorAll('button,a')].filter(el=>{const x=el.getBoundingClientRect(),s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&x.width>2&&x.height>2&&x.right>0&&x.left<innerWidth}).length}; })()`);
+    assert(m.sw <= 390 && m.head[0] >= 0 && m.head[1] <= 390 && m.stage[0] >= 0 && m.stage[1] <= 390 && m.word[0] >= 0 && m.word[1] <= 390 && m.enter[0] >= 0 && m.enter[1] <= 390 && m.enter[3] <= 844 && m.count[1] <= 390 && m.state === 'ready' && m.buttons === 0, 'mobile loader layout: ' + JSON.stringify(m));
     await shot('mobile-preloader.png');
-    await browser.click('.sg-quote'); await browser.waitFor('window.__lab.state.entered === true', 2500);
-    await browser.waitFor('document.getElementById("preload").hidden === true', 2500);
+    await browser.click('#boot14'); await browser.waitFor('window.__v14.state.state === "done" && window.__lab.state.entered === true', 3000);
+    await browser.waitFor('document.getElementById("boot14").hidden === true', 2600);
     await browser.metrics(1440, 1000, false);
     assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
-    return out.join(' ') + ' · loader390 click-enter';
+    return out.join(' ') + ' · MAD DOG loader390 click-enter';
   });
   await check('interactive controls have accessible names and dialogs are labelled', async () => {
     await fresh('?skipboot=1&verify=a11y');
