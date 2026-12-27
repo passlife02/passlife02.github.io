@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v13.0 — MAD DOG PROTOCOL · 狂犬式开场、分层轮盘首屏与配乐更换（2026-12-27）
+
+针对「加载完要点击屏幕任意处进入、不是按钮；不要单图 + 胶片带；开场应有黑屏 → 彩色闪烁 → 狂犬 / MAD DOG + GitHub 标签 → 加载；进入后恢复可交互轮盘；不要右边只放人物图，要做分层立体；配乐不好听」的反馈，v13 重构开场与首屏，保留 v12 的作品 / 图谱 / 能力 / 联络章节。
+
+- **开场闪帧。** `#preload` 改为 `.sg-gate`：先黑场，再以 7 帧 `sgFlash` 快切红 / 胶片黄 / 青蓝 / 桃红 / 黑底黄字，把狂犬、`@passlife02` GitHub 标签、`MAD DOG / TANYA DEGURECHAFF` 和满幅原画压进同一段 1.5 秒的蒙太奇。
+- **狂犬程序装载页。** 满幅 `mad-dog-boot.webp` 狂笑主视觉、左列超级「狂犬」+ `MAD DOG` 贴纸 + TANYA / 原句 / GitHub / 203RD 标签 / 信号章、顶部 `TANYA BROADCAST / CHANNEL 13`、侧边竖排、底部信号条与数字实时推进。装载达到 100% 后**没有 ENTER 按钮**：整屏任意位置点击 / 触摸或 Enter / 空格即进入，屏幕只显示文字「● 任意处点击进入 CLICK ANYWHERE TO ENTER」。隐藏 `#preEnter` 仅作键盘 / 测试桥接。
+- **首屏不再是单张图片。** 新 `.hero.v13-hero`：背景两张原画碎片（`mad-dog-boot`、`keyvisual`）以 mask / screen 做成前后景，巨型线稿「狂犬」、贴纸、辉光、网格与霓虹弧作空气层；左侧巨型 `PASS`（白字红青错位）+ 青色描边 `LIFE` + 酸黄 `//02`。右侧重新归来的 7 卡 3D 轮盘，自动旋转、拖拽 / 方向键 / 滚轮 / 点侧卡切换、前卡或「调阅」打开档案；鼠标移动驱动各层错位视差。修复点：v13 初版轮盘在初始角度短暂露出背面空白，已用平面卡片 + `backface-visibility:hidden` / `is-front` 修正。
+- **配乐换成《Volatile Reaction》— Kevin MacLeod。** 新 `assets/audio/volatile-reaction.{ogg,mp3}`（约 165 秒，CC-BY 4.0，incompetech.com），点屏进入这一个真实手势同时起播；若浏览器仍拦截，进入后的第一次普通手势会重试。顶部配乐按钮与页尾、NOTICE、LICENSE 署名同步；删除不再使用的 Juggernaut 音频文件。
+- **交互反馈强化。** 作品筛选有错峰入场；项目卡跟随指针微光 / 悬停硬阴影抬升；导航、左轨、右轨、章节圆点滚动联动，首屏隐藏底部 dock；能力 / 联络 / 图谱 / 页尾沿用 v12 的铸造厂控制台、QQ / 微信同款 QR、20 点星图、海报页尾。
+- **验证与文档。** 重写 12 项 CDP 验收（闪帧颜色数、进度、无按钮、点击正文进入、新 BGM 165s、轮盘自动 / 键盘 / 拖拽 / 视差 / 卷宗、作品、图谱、能力、联络、页尾、六档响应式、无障碍）。最终 **12 / 12 ALL GREEN**；重新生成 v13 截图、OG 封面；新增 [docs/V13-MADDOG.md](docs/V13-MADDOG.md)（40 轮记录）；README / NOTICE / LICENSE / 本 CHANGELOG / Noto 子集同步。
+
 ## v12.0 — EDITORIAL / FIELD ARCHIVE · 重做整套视觉与三个核心板块（2026-12-27）
 
 针对「载入页不要单独 ENTER、旋转雷达很傻、动效不够；作品 / 能力 / 联络太丑太素；为什么还是几张图；页顶侧栏页尾空；QQ 也要像微信一样扫码」的反馈，v12 用全新设计层替换 v11 PRTS 主题，保留可用的基础运行时与内容数据。

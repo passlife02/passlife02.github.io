@@ -25,45 +25,60 @@
   <link rel="stylesheet" href="assets/css/art-lab.css">
   <link rel="stylesheet" href="assets/css/prts.css">
   <link rel="stylesheet" href="assets/css/v12.css">
+  <link rel="stylesheet" href="assets/css/v13.css">
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');if(/[?&]skipboot=1(&|$)/.test(location.search))document.documentElement.classList.add('skip-pre');</script>
   <noscript><style>.page{opacity:1!important}.preload{display:none!important}body{overflow:auto!important}</style></noscript>
 </head>
-<body class="is-loading v12">
-  <!-- LOADING / auto-playing editorial title sequence -->
-  <div class="preload" id="preload" role="dialog" aria-modal="true" aria-label="PASS LIFE 02 档案装载中" data-state="loading">
-    <canvas id="preCanvas" hidden aria-hidden="true"></canvas>
-    <div class="vl-noise" aria-hidden="true"></div>
-    <header class="vl-top">
-      <span class="vl-logo">PL</span><b>PASS LIFE <i>//</i> 02</b>
-      <span class="vl-top-note">PERSONAL ARCHIVE / LOADING SEQUENCE</span>
-      <span class="vl-state" id="preState"><i></i> LOADING</span>
+<body class="is-loading v12 v13">
+  <!-- LOADING GATE v13 / flash montage → mad-dog transmission → click anywhere -->
+  <div class="preload sg-gate" id="preload" role="dialog" aria-modal="true" aria-label="MAD DOG 档案接入" data-state="loading">
+    <canvas id="preCanvas" aria-hidden="true"></canvas>
+    <div class="sg-flash" aria-hidden="true">
+      <div class="sg-frame f1"><span>203RD AERIAL MAGE BATTALION</span><i>ARCHIVE ACCESS // PASSLIFE02</i></div>
+      <div class="sg-frame f2"><b>狂犬</b><em>MAD DOG</em></div>
+      <div class="sg-frame f3"><i class="sg-gh">GH</i><b>@passlife02</b><span>GITHUB // OPEN SOURCE / OPEN ARCHIVE</span></div>
+      <div class="sg-frame f4"><b>MAD<br>DOG</b><em>狂犬</em></div>
+      <div class="sg-frame f5"><img src="assets/img/gen/mad-dog-boot.webp" alt=""></div>
+      <div class="sg-frame f6"><b>TANYA</b><em>DEGURECHAFF</em><i>THE DEVIL OF THE RHINE</i></div>
+      <div class="sg-frame f7"><i class="sg-gh">GH</i><b>@passlife02</b><strong>狂犬</strong><em>WELCOME TO THE MADHOUSE</em></div>
+    </div>
+    <figure class="sg-cut a" aria-hidden="true"><img src="assets/img/gen/mad-dog-boot.webp" width="1536" height="1152" alt=""></figure>
+    <figure class="sg-cut b" aria-hidden="true"><img src="assets/img/gen/keyvisual.webp" width="1536" height="1152" alt=""></figure>
+    <div class="sg-kanji" aria-hidden="true">狂犬</div>
+    <div class="sg-stamp" aria-hidden="true">
+      <svg viewBox="0 0 200 200" role="img">
+        <defs><path id="sgStampPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"></path></defs>
+        <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+        <text><textPath href="#sgStampPath">MAD DOG PROTOCOL • 203RD AERIAL MAGE BATTALION • </textPath></text>
+        <text x="100" y="118" text-anchor="middle" class="sg-stamp-cn">狂犬</text>
+      </svg>
+    </div>
+    <header class="sg-top">
+      <span class="sg-brand"><i>PL</i><b>PASS LIFE <em>//</em> 02</b></span>
+      <span class="sg-chan">TANYA BROADCAST <i>/</i> CHANNEL 13 <i>/</i> ENCRYPTED</span>
+      <span class="sg-state"><i></i><span class="sg-loading">LOADING // MAD DOG PROTOCOL</span><span class="sg-ready">LINK READY // AWAITING TOUCH</span></span>
     </header>
-    <div class="vl-meta" aria-hidden="true"><span>VOL. 02</span><span>2024 — 2026</span><span>CODE / DESIGN / PLAY</span></div>
-    <div class="vl-copy">
-      <p class="vl-kicker">A PERSONAL ARCHIVE OF CODE, DESIGN &amp; PLAY</p>
-      <div class="vl-head" aria-hidden="true"><span>LOADING</span><em>PASS LIFE</em><b>//02</b></div>
-      <div class="vl-lower">
-        <p>把想法，做成<br>能运行的东西。</p>
-        <div><span id="preLog">INITIALIZING // 读取作品索引</span><small>07 SELECTED WORKS &nbsp;/&nbsp; 20 OPEN REPOS &nbsp;/&nbsp; 05 FRONTS</small></div>
+    <div class="sg-copy">
+      <p class="sg-kicker"><i class="sg-gh">GH</i> @passlife02 <i>//</i> GITHUB</p>
+      <div class="sg-logo" aria-label="狂犬 MAD DOG">
+        <span class="sg-logo-cn">狂犬</span>
+        <span class="sg-logo-en">MAD DOG</span>
       </div>
+      <p class="sg-name">TANYA <b>DEGURECHAFF</b> <i>/ THE DEVIL OF THE RHINE</i></p>
+      <p class="sg-quote">“秩序是咬出来的。<br>平和，是疯到最后的奖赏。”</p>
+      <p class="sg-sub">MADNESS IS A METHOD <i>/</i> 07 SELECTED WORKS <i>/</i> 20 OPEN REPOS <i>/</i> 05 FRONTS</p>
     </div>
-    <figure class="vl-art" aria-hidden="true">
-      <img src="assets/img/gen/sky-duel.webp" width="1152" height="1536" alt="">
-      <span class="vl-art-index">FILE 00 <i>/</i> SKY CASTER</span>
-      <span class="vl-art-label">TANYA DEGURECHAFF</span>
-    </figure>
-    <div class="vl-strip" aria-hidden="true">
-      <div class="vl-strip-track">
-        <div class="vl-strip-run"><span style="--im:url('../img/gen/mad-dog-boot.webp')"><b>01</b><em>MAD DOG</em></span><span style="--im:url('../img/gen/foundry.webp')"><b>02</b><em>FOUNDRY</em></span><span style="--im:url('../img/gen/blueprint-desk.webp')"><b>03</b><em>BLUEPRINT</em></span><span style="--im:url('../img/gen/armada.webp')"><b>04</b><em>ARMADA</em></span><span style="--im:url('../img/gen/field-desk.webp')"><b>05</b><em>KRIEGSSPIEL</em></span></div>
-        <div class="vl-strip-run"><span style="--im:url('../img/gen/mad-dog-boot.webp')"><b>01</b><em>MAD DOG</em></span><span style="--im:url('../img/gen/foundry.webp')"><b>02</b><em>FOUNDRY</em></span><span style="--im:url('../img/gen/blueprint-desk.webp')"><b>03</b><em>BLUEPRINT</em></span><span style="--im:url('../img/gen/armada.webp')"><b>04</b><em>ARMADA</em></span><span style="--im:url('../img/gen/field-desk.webp')"><b>05</b><em>KRIEGSSPIEL</em></span></div>
-      </div>
+    <div class="sg-progress">
+      <div class="sg-logrow"><span id="preLog">INITIALIZING // 读取狂犬协议</span><em>DO NOT TRUST THE QUIET ONES</em></div>
+      <div class="sg-bar"><i id="preBar"></i></div>
+      <div class="sg-ticks" id="preTicks" aria-hidden="true"></div>
+      <div class="sg-num"><b id="prePct">00</b><small>%</small></div>
     </div>
-    <footer class="vl-foot">
-      <div class="vl-prog"><div class="vl-line"><i id="preBar"></i></div><div class="vl-ticks" id="preTicks" aria-hidden="true"></div></div>
-      <div class="vl-meter"><span class="vl-pct"><b id="prePct">00</b><small>%</small></span><span class="vl-hint" id="preHint">自动进入 // NO CLICK REQUIRED</span></div>
-    </footer>
-    <div class="vl-curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <button id="preEnter" class="vl-enter" type="button" tabindex="-1" aria-hidden="true">enter archive</button>
+    <div class="sg-enter" aria-hidden="true"><i></i><span>任意处点击进入</span><em>CLICK ANYWHERE TO ENTER</em></div>
+    <span id="preHint" class="sr-only">LINK READY</span>
+    <span id="preState" hidden></span>
+    <button id="preEnter" class="sg-preenter" type="button" tabindex="-1" aria-hidden="true">enter archive</button>
   </div>
 
   <div class="page" id="page">
@@ -84,36 +99,57 @@
 
     <main>
       <!-- 00 / HOME -->
-      <section class="vhero" id="home" data-section="home" aria-labelledby="heroTitle">
-        <div class="vhero-type" aria-hidden="true">PASS LIFE 02 / PORTFOLIO</div>
-        <div class="vhero-rule" aria-hidden="true"><span>00</span><i></i><span>OPEN ARCHIVE 2024—2026</span></div>
-        <div class="container vhero-grid">
-          <div class="vhero-copy">
-            <p class="eyebrow dark"><span>00</span> INDEX <i>/</i> 作品与实验档案</p>
-            <h1 class="hero-title" id="heroTitle" aria-label="PASS LIFE 02">
-              <span class="vh-pass">PASS</span>
-              <span class="vh-life">LIFE<em>//02</em></span>
-            </h1>
-            <p class="vhero-kicker">INDEPENDENT DEVELOPER <i>·</i> CREATIVE ENGINEER <i>·</i> SINCE 2024</p>
-            <p class="hero-claim">把想法，做成<span class="hl-cyan">能运行</span>的东西。</p>
-            <p class="hero-lead">我是 passlife02。这里收录我的开源项目、交互实验与设计现场——从一条正则、一束点云，到一个完整可用的产品。</p>
-            <div class="hero-actions">
-              <a class="pill-btn is-lime" href="#work">浏览作品 <b>↓</b></a>
-              <button class="pill-btn is-ghost" id="openLatest" type="button">打开精选档案 <b>↗</b></button>
-            </div>
-            <p class="hero-meta"><span>BASED IN CHINA</span><span>AVAILABLE FOR GOOD IDEAS</span><span>P.L-02</span></p>
-          </div>
-          <div class="vhero-art-wrap">
-            <span class="vhero-year" aria-hidden="true">20<br>26</span>
-            <figure class="vhero-art">
-              <img src="assets/img/gen/sky-duel.webp" width="1152" height="1536" alt="原创同人主视觉：银发航空魔导军官在燃烧的哥特都城上空施放金青色魔法阵">
-              <span class="vhero-art-mark" aria-hidden="true">FILE 00 <i>/</i> SKY CASTER</span>
-            </figure>
-            <figcaption class="vhero-cap"><span><b>01</b> 决战前夜</span><em>THE EVE OF BATTLE — ORIGINAL AI KEY VISUAL</em><a href="#atlas">全部坐标 ↗</a></figcaption>
-          </div>
+      <section class="hero v13-hero" id="home" data-section="home" aria-labelledby="heroTitle">
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="h13-bg" aria-hidden="true">
+          <i class="h13-glow g1"></i><i class="h13-glow g2"></i><i class="h13-glow g3"></i>
+          <figure class="h13-frag f1"><img src="assets/img/gen/mad-dog-boot.webp" alt=""></figure>
+          <figure class="h13-frag f2"><img src="assets/img/gen/keyvisual.webp" alt=""></figure>
+          <div class="h13-word">狂犬</div>
+          <div class="h13-wordline">MAD DOG PROTOCOL — 203RD AERIAL MAGE BATTALION</div>
+          <div class="h13-stamp"><svg viewBox="0 0 200 200"><defs><path id="h13StampPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"></path></defs><circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="1.5"/><text><textPath href="#h13StampPath">MAD DOG PROTOCOL • 203RD AERIAL MAGE BATTALION • </textPath></text><text x="100" y="118" text-anchor="middle" class="h13-stamp-cn">狂犬</text></svg></div>
         </div>
-        <div class="vhero-stats container" id="heroStats"></div>
-        <div class="v-ticker" aria-hidden="true"><div><span>PASS LIFE // 02</span><b>✦</b><span>独立开发者 · 创意工程师</span><b>✦</b><span>SELECTED WORKS 07 / 07</span><b>✦</b><span>20 OPEN REPOSITORIES</span><b>✦</b><span>无框架 · 无追踪 · 全部自托管</span><b>✦</b><span>STAY CURIOUS — KEEP BUILDING</span><b>✦</b><span>PASS LIFE // 02</span><b>✦</b><span>独立开发者 · 创意工程师</span><b>✦</b><span>SELECTED WORKS 07 / 07</span><b>✦</b><span>20 OPEN REPOSITORIES</span><b>✦</b><span>无框架 · 无追踪 · 全部自托管</span><b>✦</b><span>STAY CURIOUS — KEEP BUILDING</span><b>✦</b></div></div>
+        <div class="container h13-inner">
+          <div class="h13-head">
+            <p class="eyebrow light"><span>00</span> INDEX <i>/</i> 作品与实验档案</p>
+            <p class="h13-signal"><i></i> MAD DOG PROTOCOL <span>// LINK STABLE</span></p>
+          </div>
+          <div class="h13-main">
+            <div class="h13-copy">
+              <p class="h13-kicker"><i class="sg-gh">GH</i> @passlife02 <i>//</i> INDEPENDENT DEVELOPER</p>
+              <h1 class="hero-title h13-title" id="heroTitle" aria-label="PASS LIFE 02">
+                <span class="h13-pass">PASS</span>
+                <span class="h13-life"><span class="t-out">LIFE</span><em>//02</em></span>
+                <span class="h13-howl" aria-hidden="true">狂犬</span>
+              </h1>
+              <p class="h13-claim">把想法，做成<span>能运行</span>的东西。</p>
+              <p class="h13-lead">我是 passlife02，独立开发者与创意工程师。七个项目、二十个仓库和五套工具，全都放在这张立体的桌上。</p>
+              <div class="h13-actions">
+                <a class="h13-btn primary" href="#work">浏览作品 <b>↓</b></a>
+                <button class="h13-btn ghost" id="openLatest" type="button">打开精选档案 <b>↗</b></button>
+              </div>
+              <p class="h13-meta"><span>7 WORKS</span><i></i><span>20 REPOS</span><i></i><span>5 FRONTS</span><i></i><span>SINCE 2024</span></p>
+            </div>
+            <div class="h13-right">
+              <div class="h13-wheel stage-orbit" id="heroOrbit" tabindex="0" role="group" aria-label="精选作品旋转展台：使用左右方向键旋转，拖动旋转，点击卡片打开档案">
+                <div class="orbit-ring" id="orbitRing"></div>
+                <div class="orbit-core" aria-hidden="true"><span>07</span><small>SELECTED<br>WORKS</small></div>
+                <span class="orbit-glow o1" aria-hidden="true"></span><span class="orbit-glow o2" aria-hidden="true"></span>
+                <span class="h13-wheel-tag t1" aria-hidden="true">GITHUB // @passlife02</span>
+                <span class="h13-wheel-tag t2" aria-hidden="true">DRAG TO ROTATE</span>
+                <i class="h13-cross c1" aria-hidden="true"></i><i class="h13-cross c2" aria-hidden="true"></i>
+              </div>
+              <div class="orbit-bar h13-orbitbar">
+                <div class="orbit-now"><span id="orbitNo">01</span><i>/ 07</i><b id="orbitName">automoth</b></div>
+                <span class="orbit-tip">拖动旋转 · 方向键 · 点击卡片调阅</span>
+                <button class="orbit-open" id="orbitOpen" type="button" aria-label="打开当前作品档案">调阅 ↗</button>
+              </div>
+            </div>
+          </div>
+          <div class="h13-stats hero-stats" id="heroStats"></div>
+          <footer class="h13-foot"><span>SCROLL TO EXPLORE</span><span>无框架 · 无追踪 · 全部自托管</span><span>MAD DOG ARCHIVE // 2026</span></footer>
+        </div>
+        <div class="v13-ribbon" aria-hidden="true"><div><span>MAD DOG PROTOCOL</span><b>✦</b><span>PASSLIFE02 // @PASSLIFE02</span><b>✦</b><span>07 SELECTED WORKS</span><b>✦</b><span>20 OPEN REPOSITORIES</span><b>✦</b><span>狂犬 // MADNESS IS A METHOD</span><b>✦</b><span>PASS LIFE 02</span><b>✦</b><span>MAD DOG PROTOCOL</span><b>✦</b><span>PASSLIFE02 // @PASSLIFE02</span><b>✦</b><span>07 SELECTED WORKS</span><b>✦</b><span>20 OPEN REPOSITORIES</span><b>✦</b><span>狂犬 // MADNESS IS A METHOD</span><b>✦</b><span>PASS LIFE 02</span><b>✦</b></div></div>
       </section>
 
       <!-- 01 / WORK -->
@@ -235,7 +271,7 @@
           <div class="foot-big">STAY CURIOUS.<br><em>KEEP BUILDING.</em></div>
         </div>
         <nav class="foot-nav" aria-label="页脚导航"><span class="foot-cap">INDEX</span><a href="#work"><i>01</i> 作品</a><a href="#atlas"><i>02</i> 图谱</a><a href="#capabilities"><i>03</i> 能力</a><a href="#contact"><i>04</i> 联系</a><a href="https://github.com/passlife02" target="_blank" rel="noopener">GitHub ↗</a></nav>
-        <div class="foot-note"><span class="foot-cap">COLOPHON</span><p>无框架 · 无追踪 · 无外部请求。所有界面与图形自绘，原创 AI 同人视觉仅作个人展示，与任何游戏公司无关联。</p><small>Music: “Juggernaut” by Scott Buckley<br>CC BY 4.0 · scottbuckley.com.au</small></div>
+<div class="foot-note"><span class="foot-cap">COLOPHON</span><p>无框架 · 无追踪 · 无外部请求。所有界面与图形自绘，原创 AI 同人视觉仅作个人展示，与任何游戏公司无关联。</p><small>Music: “Volatile Reaction” by Kevin MacLeod<br>CC BY 4.0 · incompetech.com</small></div>
         <figure class="foot-art"><img src="assets/img/gen/banner-tall.webp" width="1152" height="1536" alt="原创同人插图：银发军官与帝都尖塔"><figcaption><b>FIG. 05</b> THE CAPITAL ABOVE</figcaption></figure>
       </div>
       <div class="container foot-bottom"><span>© 2026 PASSLIFE02</span><span>BUILT WITH HTML / CSS / JS</span><a href="#home">回到顶部 ↑</a></div>
@@ -293,9 +329,9 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <audio id="bgm" loop preload="metadata" aria-label="背景音乐：Juggernaut by Scott Buckley">
-    <source src="assets/audio/juggernaut-scott-buckley.ogg" type="audio/ogg">
-    <source src="assets/audio/juggernaut-scott-buckley.mp3" type="audio/mpeg">
+  <audio id="bgm" loop preload="metadata" aria-label="背景音乐：Volatile Reaction by Kevin MacLeod (CC BY 4.0)">
+    <source src="assets/audio/volatile-reaction.ogg" type="audio/ogg">
+    <source src="assets/audio/volatile-reaction.mp3" type="audio/mpeg">
   </audio>
 
   <noscript><div class="noscript">这个作品档案使用 JavaScript 绘制交互图谱与项目列表，请启用后浏览；也可以直接访问 <a href="https://github.com/passlife02">GitHub</a> 查看全部仓库。</div></noscript>
@@ -303,6 +339,6 @@
   <script src="assets/js/art.js" defer></script>
   <script src="assets/js/lab.js" defer></script>
   <script src="assets/js/prts.js" defer></script>
-  <script src="assets/js/v12.js" defer></script>
+  <script src="assets/js/v13.js" defer></script>
 </body>
 </html>

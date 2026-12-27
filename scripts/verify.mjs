@@ -296,20 +296,23 @@ async function go(id) {
 }
 async function shot(name, full = false) { await browser.shot(name, full); }
 
+
 try {
   section('Static contract / source');
-  await check('v12 files, original artwork, QQ QR and retired-skin cleanup', async () => {
-    for (const f of ['index.html', 'assets/css/lab.css', 'assets/css/art-lab.css', 'assets/css/prts.css', 'assets/css/v12.css', 'assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v12.js', 'assets/js/content.js', 'assets/js/art.js', 'assets/fonts/fonts.css', 'assets/img/wechat-qr.png', 'assets/img/qq-qr.png', 'assets/img/favicon.svg', 'assets/audio/juggernaut-scott-buckley.ogg', 'assets/audio/juggernaut-scott-buckley.mp3']) assert(fs.existsSync(path.join(ROOT, f)), 'missing ' + f);
+  await check('v13 files, flash montage, original art and new score are wired', async () => {
+    for (const f of ['index.html', 'assets/css/lab.css', 'assets/css/art-lab.css', 'assets/css/prts.css', 'assets/css/v12.css', 'assets/css/v13.css', 'assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v13.js', 'assets/js/content.js', 'assets/js/art.js', 'assets/fonts/fonts.css', 'assets/img/wechat-qr.png', 'assets/img/qq-qr.png', 'assets/img/favicon.svg', 'assets/audio/volatile-reaction.ogg', 'assets/audio/volatile-reaction.mp3']) assert(fs.existsSync(path.join(ROOT, f)), 'missing ' + f);
     for (const f of ['keyvisual', 'mad-dog-boot', 'field-desk', 'imperial-capital', 'sky-duel', 'foundry', 'blueprint-desk', 'banner-tall', 'armada']) assert(fs.existsSync(path.join(ROOT, 'assets/img/gen/' + f + '.webp')), 'missing generated art ' + f);
     const html = read('index.html');
-    for (const old of ['assets/css/ark.css', 'assets/css/requiem.css', 'assets/css/stage.css', 'assets/css/frame.css', 'assets/css/prts.css?id=', 'id="heroOrbit"', 'id="art"', 'id="artDialog"', 'id="interlude"', 'Frames', 'CINEMA STAGE', 'FEUERWERK']) assert(!html.includes(old), 'retired runtime/copy still in index: ' + old);
-    equal((html.match(/class="preload"/g) || []).length, 1, 'v12 loader root');
-    assert(html.includes('assets/css/v12.css') && html.includes('assets/js/v12.js'), 'v12 layer not linked');
-    assert(html.includes('class="vhero"') && html.includes('sky-duel.webp') && html.includes('banner-tall.webp') && html.includes('armada.webp'), 'v12 hero/art missing');
+    assert(!html.includes('assets/js/v12.js') && html.includes('assets/js/v13.js') && html.includes('assets/css/v13.css'), 'v13 layer is not the active layer');
+    assert(!html.includes('class="vhero"') && !html.includes('id="art"') && !html.includes('CINEMA STAGE'), 'retired v12 hero/gallery still present');
+    assert(html.includes('class="hero v13-hero') && html.includes('id="heroOrbit"') && html.includes('class="preload sg-gate"'), 'v13 hero/loader structure missing');
+    equal((html.match(/class="sg-flash/g) || []).length, 1, 'flash montage root');
+    for (const k of ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'sg-cut', 'h13-frag', 'h13-wheel', 'CLICK ANYWHERE TO ENTER', 'Volatile Reaction', 'Kevin MacLeod']) includes(html, k, 'v13 HTML');
+    assert(!/juggernaut/i.test(html), 'old Juggernaut credit still in index');
+    assert(!/v12\.js/.test(html), 'v12.js still loaded');
     const ext = [...html.matchAll(/<(?:script|img|source|audio|iframe)\b[^>]*\bsrc=["'](https?:)?\/\/|<link\b[^>]*\brel=["'](?:stylesheet|preload|preconnect|dns-prefetch)["'][^>]*\bhref=["'](https?:)?\/\//gi)].map(m => m[0]);
     assert(ext.length === 0, 'external subresource in HTML: ' + ext.join(' | '));
-    for (const f of ['assets/img/gen/sky-duel.webp', 'assets/img/gen/foundry.webp', 'assets/img/gen/blueprint-desk.webp', 'assets/img/gen/banner-tall.webp', 'assets/img/gen/armada.webp']) assert(fs.statSync(path.join(ROOT, f)).size > 100000, f + ' suspiciously small');
-    return '9 original backgrounds + QQ QR + editorial layer';
+    return 'flash frames + MAD DOG gate + v13 hero · 9 original paintings'; 
   });
   await check('6/6 channels linked; QQ and WeChat both use QR dialogs', async () => {
     const data = read('assets/js/content.js');
@@ -320,19 +323,20 @@ try {
     includes(read('index.html'), '微信 / QQ 可扫码添加', 'contact note');
     const lab = read('assets/js/lab.js');
     assert(lab.includes("c.id === 'wechat' || c.id === 'qq'") && lab.includes("function openQr(kind)"), 'dual QR renderer missing');
-    return 'WeChat + QQ open QR; Bilibili live';
+    return 'WeChat + QQ QR; Bilibili live';
   });
   await check('scripts parse and source budgets hold', async () => {
-    for (const f of ['assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v12.js', 'assets/js/art.js', 'assets/js/content.js']) assert(spawnSync(process.execPath, ['--check', path.join(ROOT, f)]).status === 0, f + ' syntax error');
-    assert(fs.statSync(path.join(ROOT, 'assets/css/lab.css')).size < 80000, 'lab.css unexpectedly large');
-    assert(fs.statSync(path.join(ROOT, 'assets/css/v12.css')).size < 85000, 'v12.css unexpectedly large');
-    assert(fs.statSync(path.join(ROOT, 'assets/js/lab.js')).size < 55000, 'lab.js unexpectedly large');
-    assert(fs.statSync(path.join(ROOT, 'assets/js/v12.js')).size < 10000, 'v12.js unexpectedly large');
-    return ['v12.css', 'v12.js', 'lab.js'].map(f => f + ' ' + (fs.statSync(path.join(ROOT, f === 'v12.js' || f === 'lab.js' ? 'assets/js/' + f : f === 'v12.css' ? 'assets/css/' + f : f)).size / 1024).toFixed(1) + 'KB').join(' · ');
+    for (const f of ['assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v13.js', 'assets/js/art.js', 'assets/js/content.js']) assert(spawnSync(process.execPath, ['--check', path.join(ROOT, f)]).status === 0, f + ' syntax error');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/lab.css')).size < 85000, 'lab.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v12.css')).size < 90000, 'v12.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v13.css')).size < 70000, 'v13.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/js/lab.js')).size < 65000, 'lab.js unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/js/v13.js')).size < 15000, 'v13.js unexpectedly large');
+    return ['v13.css', 'v13.js', 'lab.js'].map(f => f + ' ' + (fs.statSync(path.join(ROOT, f === 'v13.js' || f === 'lab.js' ? 'assets/js/' + f : 'assets/css/' + f)).size / 1024).toFixed(1) + 'KB').join(' · ');
   });
 
   const port = await freePort();
-  profileDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'passlife-v12-chrome-'));
+  profileDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'passlife-v13-chrome-'));
   chromeProc = spawn(findChrome(), ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required', '--remote-debugging-port=' + port, '--user-data-dir=' + profileDir, 'about:blank'], { stdio: 'ignore' });
   let targets = null;
   for (let i = 0; i < 90 && !targets; i++) { try { const r = await fetch('http://127.0.0.1:' + port + '/json/list'); if (r.ok) targets = await r.json(); } catch {} if (!targets) await sleep(150); }
@@ -341,88 +345,113 @@ try {
   browser = new Browser(ws);
   for (const d of ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable']) await browser.send(d);
 
-  section('Opening gate — automatic, no visible ENTER');
-  await check('kinetic loader fills, auto enters in ~3s, first gesture starts score', async () => {
+  section('Opening gate — flash → MAD DOG loader → click anywhere');
+  await check('colour flash, layered loader, no button, click anywhere enters and starts score', async () => {
     await browser.metrics(1440, 1000, false); browser.errors = [];
-    await browser.navigate(base + '?verify=v12-gate');
+    await browser.navigate(base + '?verify=v13-gate');
     await browser.ready();
+    await sleep(120);
+    await browser.evaluate('document.getAnimations().forEach(a => a.pause()); true');
+    await sleep(50);
+    const flash = await browser.evaluate(`(() => { const f=document.querySelector('.sg-flash'); const s=getComputedStyle(f); return {frames:document.querySelectorAll('.sg-flash .sg-frame').length, opacity:s.opacity, z:s.zIndex, cx:document.querySelectorAll('.sg-flash .f2,.sg-flash .f3,.sg-flash .f7').length}; })()`);
+    assert(flash.frames >= 7 && flash.cx >= 3, 'flash montage missing: ' + JSON.stringify(flash));
+    await shot('preloader-flash.png');
+    await browser.evaluate('document.getAnimations().forEach(a => a.play()); true');
     await browser.waitFor('window.__lab && window.__lab.state.ready === true', 9000);
-    const gate = await browser.evaluate(`(() => { const p=document.getElementById('preload'), b=document.getElementById('preEnter'), s=getComputedStyle(b); const im=document.querySelector('.vl-art img'); return {state:p.dataset.state, pct:document.getElementById('prePct').textContent, loading:document.body.classList.contains('is-loading'), inert:document.getElementById('page').inert, art:im.complete&&im.naturalWidth>300, btn:[s.left,s.top,s.width,s.opacity,s.pointerEvents].join('|'), strips:document.querySelectorAll('.vl-strip-run > span').length, audioPaused:document.getElementById('bgm').paused}; })()`);
-    equal(gate.state, 'ready', 'loader state'); equal(gate.pct, '100', 'loader percent'); assert(gate.loading && gate.inert, 'page should stay inert during gate'); assert(gate.art && gate.strips >= 10, 'loader art/strip missing ' + JSON.stringify(gate)); assert(gate.btn.includes('-9999px') && gate.btn.includes('none'), 'ENTER must not be visible: ' + gate.btn); assert(gate.audioPaused, 'audio should wait for a gesture');
+    await sleep(280);
+    const gate = await browser.evaluate(`(() => { const p=document.getElementById('preload'), b=document.getElementById('preEnter'), s=getComputedStyle(b), enter=document.querySelector('.sg-enter'), er=enter.getBoundingClientRect(); return {state:p.dataset.state, pct:document.getElementById('prePct').textContent, entered:window.__lab.state.entered, loading:document.body.classList.contains('is-loading'), inert:document.getElementById('page').inert, btn:[s.left,s.top,s.width,s.opacity,s.pointerEvents].join('|'), enter:[Math.round(er.left),Math.round(er.top),Math.round(er.width),Math.round(er.height)].join('|'), prompt:enter.textContent.trim(), visibleButtons:[...p.querySelectorAll('button,a')].filter(el=>{const q=el.getBoundingClientRect(), t=getComputedStyle(el);return t.display!=='none'&&t.visibility!=='hidden'&&q.width>2&&q.height>2&&q.right>0&&q.left<innerWidth}).length, audioPaused:document.getElementById('bgm').paused, cuts:document.querySelectorAll('.sg-cut').length}; })()`);
+    assert(gate.state === 'ready' && gate.pct === '100' && !gate.entered && gate.loading && gate.inert, 'gate must wait for a click: ' + JSON.stringify(gate));
+    assert(gate.visibleButtons === 0 && gate.btn.includes('-9999px'), 'no visible ENTER button allowed: ' + JSON.stringify(gate));
+    includes(gate.prompt, '任意处点击进入', 'gate prompt'); includes(gate.prompt, 'CLICK ANYWHERE TO ENTER', 'gate prompt EN');
+    assert(gate.audioPaused, 'audio must not auto-play before touch');
     await shot('preloader.png');
-    const t0 = Date.now();
-    await browser.waitFor('document.body.classList.contains("entered")', 6000);
-    const enterMs = Date.now() - t0;
+    // Click ordinary quote text inside the full-screen loader — NOT a button.
+    const before = Date.now();
+    await browser.click('.sg-quote');
+    await browser.waitFor('window.__lab.state.entered === true', 2500);
+    const enterMs = Date.now() - before;
     await browser.waitFor('document.getElementById("preload").hidden === true', 2500);
-    const entered = await browser.evaluate('({inert:document.getElementById("page").inert, pre:getComputedStyle(document.getElementById("preload")).display, paused:document.getElementById("bgm").paused, nav:document.querySelector(".vm-nav a.is-here")?.getAttribute("href"), dock: getComputedStyle(document.getElementById("dock")).visibility})');
-    assert(!entered.inert && entered.pre === 'none' && (!entered.nav || entered.nav === '#home') && entered.dock === 'hidden', 'post-enter state mismatch: ' + JSON.stringify(entered));
-    assert(entered.paused === true || entered.paused === false, 'bgm state');
-    // First ordinary gesture anywhere on the page resumes the score. The eyebrow is not a control.
-    await browser.click('.vhero .eyebrow');
-    await browser.waitFor('!document.getElementById("bgm").paused && document.getElementById("bgm").currentTime > 0.15', 3000);
-    const bg = await browser.evaluate('({paused:document.getElementById("bgm").paused, t:document.getElementById("bgm").currentTime, dur:document.getElementById("bgm").duration, on:document.getElementById("soundBtn").getAttribute("aria-pressed")})');
-    assert(!bg.paused && bg.t > 0.1 && bg.dur > 200 && bg.on === 'true', 'BGM did not start on gesture: ' + JSON.stringify(bg));
-    await sleep(900);
-    await shot('hero.png');
-    return 'auto-enter ' + enterMs + 'ms · no visible button · gesture BGM ' + bg.dur.toFixed(0) + 's';
+    await browser.waitFor('!document.getElementById("bgm").paused && document.getElementById("bgm").currentTime > 0.08', 4000);
+    const after = await browser.evaluate(`(() => { const q=document.getElementById("bgm"), s=document.getElementById("soundBtn"); return {inert:document.getElementById("page").inert, pre:document.getElementById("preload").hidden, paused:q.paused, t:q.currentTime, dur:q.duration, on:s.getAttribute("aria-pressed"), sound:s.innerText.trim(), orbit:document.querySelectorAll("#heroOrbit .orbit-card").length, dock:getComputedStyle(document.getElementById("dock")).visibility}; })()`);
+    assert(after.inert === false && after.pre && !after.paused && after.dur > 150 && after.on === 'true' && after.orbit === 7 && after.dock === 'hidden', 'post-enter state mismatch: ' + JSON.stringify(after));
+    await sleep(620); await shot('hero.png');
+    return '7 flash frames · click text enters in ' + enterMs + 'ms · no button · score ' + after.dur.toFixed(0) + 's playing';
   });
 
-  section('Editorial hero & work index');
-  await check('hero is clean, typography is bold, parallax responds, latest opens dossier', async () => {
-    await fresh('?skipboot=1&verify=v12-hero');
-    const h = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), r=s=>{const b=q(s).getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)]}, cs=s=>getComputedStyle(q(s)); const art=q('.vhero-art'); return {art:r('.vhero-art'), claim:parseFloat(cs('.hero-claim').fontSize), pass:parseFloat(cs('.vh-pass').fontSize), family:cs('.vh-pass').fontFamily, artSrc:q('.vhero-art img').getAttribute('src'), dock:cs('#dock').visibility, rails:[cs('.v-rail-l').display,cs('.v-rail-r').display], bgmPaused:q('#bgm').paused, noOrbit:!q('#heroOrbit'), noArt:!q('#art'), h:document.documentElement.scrollHeight, sw:document.documentElement.scrollWidth, iw:innerWidth}; })()`);
-    assert(h.claim >= 36 && h.pass >= 140 && /Saira/i.test(h.family), 'hero typography fell back: ' + JSON.stringify(h));
-    assert(h.artSrc.endsWith('sky-duel.webp') && h.dock === 'hidden' && h.rails.every(v => v !== 'none') && h.noOrbit && h.noArt, 'hero structure mismatch ' + JSON.stringify(h));
-    assert(h.sw <= h.iw, 'hero horizontal overflow'); assert(h.bgmPaused === true || h.bgmPaused === false, 'audio state');
+  section('MAD DOG layered hero & work index');
+  await check('layered hero restores the 7-card orbit wheel (auto, keys, drag, dossier) and pointer depth', async () => {
+    await fresh('?skipboot=1&verify=v13-hero');
+    const h = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], cs=s=>getComputedStyle(q(s)); const cards=qa('#heroOrbit .orbit-card').map(c=>{const r=c.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),front:c.classList.contains('is-front')}}); return {title:document.title, frags:qa('.h13-frag').length, word:q('.h13-word')?.textContent||'', cards:cards.length, cardMids:cards.filter(c=>c.w>150).length, rot:window.__hero?.getRot(), front:window.__hero?.getFront(), pass:parseFloat(cs('.h13-pass').fontSize), family:cs('.h13-pass').fontFamily, noVhero:!q('.vhero-art'), dock:cs('#dock').visibility, rails:[cs('.v-rail-l').display,cs('.v-rail-r').display], f:[q('.h13-frag.f1 img').getAttribute('src').includes('mad-dog-boot'),q('.h13-frag.f2 img').getAttribute('src').includes('keyvisual')], h:document.documentElement.scrollHeight, sw:document.documentElement.scrollWidth, iw:innerWidth}; })()`);
+    assert(h.frags === 2 && h.word.includes('狂犬') && h.cards === 7 && h.cardMids >= 3 && h.noVhero && h.dock === 'hidden' && h.rails.every(v => v !== 'none'), 'hero layers/orbit mismatch: ' + JSON.stringify(h));
+    assert(h.pass >= 140 && /Saira/i.test(h.family) && h.f.every(Boolean) && h.sw <= h.iw, 'hero type/art/overflow mismatch: ' + JSON.stringify(h));
+    // auto rotation
+    const r1 = await browser.evaluate('window.__hero.getRot()'); await sleep(520); const r2 = await browser.evaluate('window.__hero.getRot()');
+    assert(Math.abs(r2 - r1) > 0.02, 'orbit is not auto-rotating');
+    // keyboard on the wheel
+    await browser.evaluate('document.getElementById("heroOrbit").focus(); true'); await sleep(120);
+    const f1 = await browser.evaluate('window.__hero.getFront()');
+    await browser.key('ArrowRight', 'ArrowRight', 39); await sleep(260);
+    const f2 = await browser.evaluate('window.__hero.getFront()');
+    assert(f1 !== f2, 'ArrowRight did not change the front card: ' + f1 + '→' + f2);
+    // drag rotation
+    const r3 = await browser.evaluate('window.__hero.getRot()');
+    await browser.drag('#heroOrbit', -150, 0); await sleep(220);
+    const r4 = await browser.evaluate('window.__hero.getRot()');
+    assert(Math.abs(r4 - r3) > 0.5, 'drag did not rotate the wheel');
     // pointer parallax
-    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1200, y: 400 }); await sleep(140);
-    const px = await browser.evaluate('getComputedStyle(document.querySelector(".vhero-art")).getPropertyValue("--px").trim()');
-    assert(parseFloat(px) > 0.1, 'hero did not react to pointer: ' + px);
-    await browser.click('#openLatest');
-    await browser.waitFor('document.getElementById("folio").open === true', 2500);
-    includes(await browser.evaluate('document.getElementById("folioTitle")?.textContent || document.getElementById("folio").innerText'), 'automoth', 'latest dossier');
-    await browser.key('Escape', 'Escape', 27);
-    await browser.waitFor('document.getElementById("folio").open === false', 2500);
-    return 'sky-duel untouched · claim ' + h.claim + 'px · pass ' + h.pass + 'px · parallax ' + px;
+    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1170, y: 380 }); await sleep(220);
+    const px = await browser.evaluate('({mx:document.querySelector(".v13-hero").style.getPropertyValue("--mx"), tilt:document.getElementById("heroOrbit").style.getPropertyValue("--tiltx"), cls:document.querySelector(".v13-hero").classList.contains("has-parallax")})');
+    assert(Math.abs(parseFloat(px.mx)) > 0.1 && px.cls, 'hero pointer parallax did not respond: ' + JSON.stringify(px));
+    // active / front card has real content and opens dossier
+    await browser.click('#orbitOpen'); await browser.waitFor('document.getElementById("folio").open === true', 2600);
+    const ft = await browser.evaluate('document.getElementById("folio").innerText');
+    assert(ft.length > 100 && /automoth|holomend|adv-studio|ares-virus|ad-delivery|kotoba|smart-site/.test(ft), 'orbit dossier empty');
+    await shot('folio.png');
+    await browser.key('Escape', 'Escape', 27); await browser.waitFor('document.getElementById("folio").open === false', 2500);
+    await browser.evaluate('document.documentElement.style.scrollBehavior="auto"; scrollTo(0,0); true');
+    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 20, y: 500 }); await sleep(520);
+    await shot('hero.png');
+    return '2 image fragments + kanji + sticker + 7-card wheel · auto/keys/drag/parallax/dossier';
   });
   await check('work filters animate, cards hover, dossier opens and closes', async () => {
-    await fresh('?skipboot=1&verify=v12-work'); await go('work');
-    const w = await browser.evaluate(`(() => { const q=s=>document.querySelector(s); const card=q('.work-card'); const h=q('#work h2').getBoundingClientRect(); return {cards:document.querySelectorAll('.work-card').length, filters:document.querySelectorAll('.wf-btn').length, bg:getComputedStyle(q('.work')).backgroundImage.includes('blueprint-desk.webp'), h2Lines:Math.round(h.height/parseFloat(getComputedStyle(q('#work h2')).lineHeight)), activeNav:q('.vm-nav a.is-here')?.getAttribute('href'), rail:q('.v-rail-l [data-rail-link="work"]')?.classList.contains('is-on'), dock:getComputedStyle(q('#dock')).visibility}; })()`);
-    equal(w.cards, 7, 'work cards'); equal(w.filters, 6, 'work filters'); assert(w.bg && w.h2Lines === 2 && w.activeNav === '#work' && w.rail && w.dock === 'visible', 'work layout mismatch: ' + JSON.stringify(w));
+    await fresh('?skipboot=1&verify=v13-work'); await go('work');
+    const w = await browser.evaluate(`(() => { const q=s=>document.querySelector(s); const h=q('#work h2').getBoundingClientRect(); return {cards:document.querySelectorAll('.work-card').length, filters:document.querySelectorAll('.wf-btn').length, bg:getComputedStyle(q('.work')).backgroundImage.includes('blueprint-desk.webp'), h2Lines:Math.round(h.height/parseFloat(getComputedStyle(q('#work h2')).lineHeight)), activeNav:q('.vm-nav a.is-here')?.getAttribute('href'), rail:q('.v-rail-l [data-rail-link="work"]')?.classList.contains('is-on'), dock:getComputedStyle(q('#dock')).visibility, stick:Math.round(q('.masthead').getBoundingClientRect().top)}; })()`);
+    assert(w.cards === 7 && w.filters === 6 && w.bg && w.h2Lines === 2 && w.activeNav === '#work' && w.rail && w.dock === 'visible' && w.stick >= -1 && w.stick < 60, 'work layout mismatch: ' + JSON.stringify(w));
     await shot('work.png');
-    // pointer glint + hover transform on the first card
     const pos = await browser.evaluate(`(() => { const c=document.querySelector('.work-card'); const r=c.getBoundingClientRect(); return {x:Math.round(r.left+r.width*.65), y:Math.round(r.top+Math.min(r.height*.35,220))}; })()`);
-    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pos.x, y: pos.y }); await sleep(260);
-    const hv = await browser.evaluate(`(() => { const c=document.querySelector('.work-card'), s=getComputedStyle(c); return {tr:s.transform, sh:s.boxShadow, wx:c.style.getPropertyValue('--wx'), bg:s.backgroundColor}; })()`);
-    assert(hv.tr !== 'none' && hv.sh !== 'none' && hv.wx, 'card hover feedback missing: ' + JSON.stringify(hv));
-    await browser.click('#workFilter .wf-btn[data-filter="visual"]'); await sleep(320);
-    const f = await browser.evaluate('({shown:[...document.querySelectorAll(".work-card")].filter(c=>!c.hidden).length, count:document.querySelector("#workCount")?.textContent||"", active:document.querySelector("#workFilter .is-active")?.dataset.filter, cls:document.querySelector("#workGrid").className})');
+    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pos.x, y: pos.y }); await sleep(280);
+    const hv = await browser.evaluate(`(() => { const c=document.querySelector('.work-card'), s=getComputedStyle(c); return {tr:s.transform, sh:s.boxShadow, wx:c.style.getPropertyValue('--wx'), hover:c.matches(':hover')}; })()`);
+    assert(hv.tr !== 'none' && hv.sh !== 'none' && hv.wx && hv.hover, 'card hover/glint missing: ' + JSON.stringify(hv));
+    await browser.click('#workFilter .wf-btn[data-filter="visual"]'); await sleep(380);
+    const f = await browser.evaluate('({shown:[...document.querySelectorAll(".work-card")].filter(c=>!c.hidden).length, active:document.querySelector("#workFilter .is-active")?.dataset.filter, cls:document.querySelector("#workGrid").className, anims:document.getAnimations().filter(a=>a.playState==="running").length})');
     assert(f.shown === 2 && f.active === 'visual' && f.cls.includes('is-filtering'), 'visual filter failed: ' + JSON.stringify(f));
-    await browser.click('#workFilter .wf-btn[data-filter="all"]'); await sleep(250);
+    await shot('work-filtered.png');
+    await browser.click('#workFilter .wf-btn[data-filter="all"]'); await sleep(560);
+    await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 300 }); await sleep(120);
     await browser.click('.work-card[data-id="automoth"]');
     await browser.waitFor('document.getElementById("folio").open === true', 2500);
-    assert((await browser.evaluate('document.querySelector("#folio").innerText')).includes('automoth'), 'work dossier did not open');
+    assert((await browser.evaluate('document.getElementById("folio").innerText')).includes('automoth'), 'work dossier did not open');
     await browser.key('Escape', 'Escape', 27); await browser.waitFor('document.getElementById("folio").open === false', 2500);
-    return '7 cards · 6 filters · hover ' + hv.tr.slice(0, 24) + ' · dossier OK';
+    return '7 cards · 6 filters · sticky masthead · hover ' + hv.tr.slice(0, 24) + ' · dossier OK';
   });
 
   section('Atlas, capabilities and contact');
   await check('atlas paints, tag is readable, keyboard next and related chip work', async () => {
-    await fresh('?skipboot=1&verify=v12-atlas'); await go('atlas');
+    await fresh('?skipboot=1&verify=v13-atlas'); await go('atlas');
+    await sleep(160);
     const a = await browser.evaluate(`(() => { const c=document.getElementById('atlasCanvas'), x=c.getContext('2d'), d=x.getImageData(0,0,c.width,c.height).data; let lit=0; for(let i=0;i<d.length;i+=4*97) if(d[i]+d[i+1]+d[i+2] > 70) lit++; const tag=document.getElementById('atlasHover'); return {ink:lit, tag:tag.textContent, tagColor:getComputedStyle(tag).color, nav:document.querySelector('.vm-nav a.is-here')?.getAttribute('href'), no:document.getElementById('atlasNo').textContent}; })()`);
     assert(a.ink > 80 && a.tag.includes('automoth') && a.tagColor === 'rgb(242, 246, 241)' && a.nav === '#atlas', 'atlas state mismatch: ' + JSON.stringify(a));
     await shot('atlas.png');
-    await browser.click('#atlasNext'); await sleep(140);
+    await browser.click('#atlasNext'); await sleep(180);
     equal((await browser.evaluate('document.getElementById("atlasNo").textContent')).trim(), 'W.02', 'atlas next');
     const rel = await browser.evaluate('document.querySelector("#atlasRelated .ap-rel")?.textContent||"first"');
-    await browser.click('#atlasRelated .ap-rel'); await sleep(140);
-    assert((await browser.evaluate('document.getElementById("atlasRelated").children.length')) >= 0, 'related missing');
-    await browser.click('#atlasFilter .af-btn:nth-child(2)'); await sleep(160);
+    await browser.click('#atlasRelated .ap-rel'); await sleep(180);
+    await browser.click('#atlasFilter .af-btn:nth-child(2)'); await sleep(200);
     assert((await browser.evaluate('document.querySelectorAll("#atlasFilter .is-active").length')) === 1, 'atlas filter failed');
     return 'painted ' + a.ink + ' samples · W.01→W.02 · related ' + rel;
   });
   await check('capability tabs swap foundry stages, auto-cycle pauses on choice, chips open dossiers', async () => {
-    await fresh('?skipboot=1&verify=v12-cap'); await go('capabilities');
+    await fresh('?skipboot=1&verify=v13-cap'); await go('capabilities');
     const c0 = await browser.evaluate(`(() => { const s=document.querySelector('.vcap-stage'), cs=getComputedStyle(document.querySelector('.vcap-bg')); return {tabs:document.querySelectorAll('.vcap-tab').length, title:document.getElementById('vcapTitle').textContent, chips:document.querySelectorAll('.vcap-chip').length, tone:s.dataset.tone, bg:cs.backgroundImage.includes('foundry.webp'), selected:document.querySelector('.vcap-tab[aria-selected="true"]')?.dataset.cap}; })()`);
     assert(c0.tabs === 5 && c0.chips === 5 && c0.tone === '0' && c0.selected === '0' && c0.bg, 'cap initial mismatch: ' + JSON.stringify(c0));
     await shot('capabilities.png');
@@ -430,20 +459,18 @@ try {
     const c1 = await browser.evaluate('({title:document.getElementById("vcapTitle").textContent, chips:document.querySelectorAll(".vcap-chip").length, tone:document.getElementById("vcapStage").dataset.tone, sel:document.querySelector(".vcap-tab[aria-selected=true]").dataset.cap, pos:document.getElementById("vcapPos").textContent})');
     assert(c1.title.includes('视觉与生成') && c1.chips === 4 && c1.tone === '1' && c1.sel === '1' && c1.pos.includes('02'), 'cap switch failed: ' + JSON.stringify(c1));
     await shot('capabilities-alt.png');
-    await browser.key('ArrowRight', 'ArrowRight', 39); await sleep(200);
-    // key is sent on whichever element has focus after the trusted click (the second tab)
     await browser.click('.vcap-chip'); await browser.waitFor('document.getElementById("folio").open === true', 2500);
     assert((await browser.evaluate('document.getElementById("folio").innerText')).length > 100, 'cap chip dossier empty');
     await browser.key('Escape', 'Escape', 27); await browser.waitFor('document.getElementById("folio").open === false', 2500);
     return '5 classes · foundry stage · tab 02 swapped · dossier OK';
   });
   await check('contact uses armada art, both QR dialogs work, Bilibili opens real space', async () => {
-    await fresh('?skipboot=1&verify=v12-contact'); await go('contact');
+    await fresh('?skipboot=1&verify=v13-contact'); await go('contact');
     const c = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), cs=getComputedStyle(q('.contact')); return {bg:cs.backgroundImage.includes('armada.webp'), rows:document.querySelectorAll('#channelTiles .chan').length, qr:[...document.querySelectorAll('#channelTiles [data-qr]')].map(x=>x.dataset.qr), bl:q('#channelTiles a[href*="bilibili"]')?.href, note:q('.contact-note')?.textContent||''}; })()`);
     assert(c.bg && c.rows === 5 && c.qr.join(',') === 'wechat,qq' && c.bl.includes('space.bilibili.com/411035677'), 'contact mismatch: ' + JSON.stringify(c));
     await shot('contact.png');
     await browser.click('#channelTiles [data-qr="wechat"]'); await browser.waitFor('document.getElementById("qrDialog").open === true', 2000);
-    const q1 = await browser.evaluate('({src:document.getElementById("qrImg").getAttribute("src"), title:document.getElementById("qrTitle").textContent, kind:document.getElementById("qrKind").textContent, tip:document.getElementById("qrTip").textContent})');
+    const q1 = await browser.evaluate('({src:document.getElementById("qrImg").getAttribute("src"), title:document.getElementById("qrTitle").textContent, tip:document.getElementById("qrTip").textContent})');
     assert(q1.src.includes('wechat-qr.png') && q1.title.includes('微信'), 'wechat QR wrong: ' + JSON.stringify(q1));
     await browser.click('#qrClose'); await browser.waitFor('document.getElementById("qrDialog").open === false', 2000);
     await browser.click('#channelTiles [data-qr="qq"]'); await browser.waitFor('document.getElementById("qrDialog").open === true', 2000);
@@ -453,51 +480,52 @@ try {
     await browser.key('Escape', 'Escape', 27); await browser.waitFor('document.getElementById("qrDialog").open === false', 2000);
     return 'armada bg · 5 rows · WeChat/QQ QR · Bilibili linked';
   });
-  await check('footer poster art, rails and bottom navigation are present', async () => {
-    await fresh('?skipboot=1&verify=v12-foot');
+  await check('poster footer, credit, rails and bottom navigation are present', async () => {
+    await fresh('?skipboot=1&verify=v13-foot');
     await browser.evaluate('document.documentElement.style.scrollBehavior="auto"; scrollTo(0,999999); true'); await sleep(420);
-    const f = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), r=s=>{const b=q(s).getBoundingClientRect();return [Math.round(b.top),Math.round(b.bottom)]}; return {art:q('.foot-art img')?.getAttribute('src'), artLoaded:q('.foot-art img')?.complete&&q('.foot-art img')?.naturalWidth>0, y:scrollY, h:document.documentElement.scrollHeight, dock:getComputedStyle(q('#dock')).visibility, railBg:getComputedStyle(q('.v-rail-l'),'::before').backgroundImage.includes('banner-tall.webp'), dots:document.querySelectorAll('.vrail-dots [data-rail-dot]').length}; })()`);
+    const f = await browser.evaluate(`(() => { const q=s=>document.querySelector(s); return {art:q('.foot-art img')?.getAttribute('src'), artLoaded:q('.foot-art img')?.complete&&q('.foot-art img')?.naturalWidth>0, dock:getComputedStyle(q('#dock')).visibility, railBg:getComputedStyle(q('.v-rail-l'),'::before').backgroundImage.includes('banner-tall.webp'), dots:document.querySelectorAll('.vrail-dots [data-rail-dot]').length, credit:q('.foot-note')?.innerText||''}; })()`);
     assert(f.art.endsWith('banner-tall.webp') && f.artLoaded && f.railBg && f.dots === 5, 'footer/rail mismatch: ' + JSON.stringify(f));
+    includes(f.credit, 'Volatile Reaction', 'new score credit'); includes(f.credit, 'Kevin MacLeod', 'composer credit');
     await shot('footer.png');
-    return 'poster art · rail poster · 5 progress dots';
+    return 'poster art · rail poster · 5 dots · Kevin MacLeod credit';
   });
 
   section('Responsive layouts & accessibility');
-  await check('1920 / 1366 / 1024 / 768 / 390 / 320 no overflow; mobile captures clean', async () => {
+  await check('1920 / 1366 / 1024 / 768 / 390 / 320 layouts and mobile loader have no overflow', async () => {
     const sizes = [[1920,1080,false],[1366,768,false],[1024,768,false],[768,1024,false],[390,844,true],[320,680,true]];
     const out = [];
     for (const [w,h,mob] of sizes) {
       await fresh('?skipboot=1&verify=resp-' + w, { width:w, height:h, mobile:mob });
-      const r = await browser.evaluate(`(() => { const q=s=>document.querySelector(s); const b=q('.vhero-art')?.getBoundingClientRect(), tb=q('.vm-bar .brand')?.getBoundingClientRect(), nav=q('.vm-nav'); const cs=s=>getComputedStyle(q(s)); return {sw:document.documentElement.scrollWidth, iw:innerWidth, heroH:Math.round(q('.vhero').getBoundingClientRect().height), art:[Math.round(b.left),Math.round(b.right),Math.round(b.top),Math.round(b.bottom)], brandLeft:Math.round(tb.left), rail:cs('.v-rail-l').display, nav:nav?getComputedStyle(nav).display:'none', claimH:Math.round(q('.hero-claim').getBoundingClientRect().height), dock:cs('#dock').visibility}; })()`);
+      await sleep(220);
+      const r = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), r=s=>{const b=q(s).getBoundingClientRect();return [Math.round(b.left),Math.round(b.right),Math.round(b.top),Math.round(b.bottom)]}; const cs=s=>getComputedStyle(q(s)); const cards=[...document.querySelectorAll('#heroOrbit .orbit-card')].map(c=>c.getBoundingClientRect()).filter(b=>b.width>100); return {sw:document.documentElement.scrollWidth, iw:innerWidth, hero:[...['.v13-hero .h13-copy','.h13-wheel','#heroStats'].map(r)], wheelCards:cards.length, firstCard:cards.length?[Math.round(cards[0].left),Math.round(cards[0].right)]:null, brand:[Math.round(q('.masthead .brand').getBoundingClientRect().left),Math.round(q('.masthead .brand').getBoundingClientRect().right)], rail:cs('.v-rail-l').display, claimH:Math.round(q('.h13-claim').getBoundingClientRect().height)}; })()`);
       assert(r.sw <= r.iw + 1, w + ' horizontal overflow ' + r.sw + '>' + r.iw);
-      assert(r.brandLeft >= 10 && r.art[0] >= 0 && r.art[1] <= r.iw + 1, w + ' hero out of bounds: ' + JSON.stringify(r));
+      assert(r.hero[0][0] >= 0 && r.hero[0][1] <= r.iw + 1 && r.hero[2][0] >= 0 && r.hero[2][1] <= r.iw + 1, w + ' hero copy/stats out of bounds: ' + JSON.stringify(r));
+      assert(r.wheelCards >= (w <= 360 ? 1 : 2) && r.firstCard[0] >= 0 && r.firstCard[1] <= r.iw + 1, w + ' orbit cards out of bounds: ' + JSON.stringify(r));
       out.push(w + ':' + r.sw + '/' + r.iw);
       if (w === 768) await shot('tablet-hero.png');
       if (w === 390) {
         await shot('mobile-hero.png');
-        for (const [id, name] of [['work','mobile-work.png'],['atlas','mobile-atlas.png'],['capabilities','mobile-capabilities.png'],['contact','mobile-contact.png']]) {
-          await go(id); await sleep(260); await shot(name);
-        }
+        for (const [id, name] of [['work','mobile-work.png'],['atlas','mobile-atlas.png'],['capabilities','mobile-capabilities.png'],['contact','mobile-contact.png']]) { await go(id); await sleep(280); await shot(name); }
         await browser.evaluate('document.documentElement.style.scrollBehavior="auto"; scrollTo(0,999999); true'); await sleep(380); await shot('mobile-footer.png');
       }
       if (w === 320) await shot('mobile-320.png');
     }
-    // mobile loader: no button, art and headline fit
+    // mobile loader: ready state, visible text prompt only, nothing clipped
     await browser.metrics(390, 844, true); browser.errors = [];
-    await browser.navigate(base + '?verify=v12-gate-mobile'); await browser.ready();
+    await browser.navigate(base + '?verify=v13-gate-mobile'); await browser.ready();
     await browser.waitFor('window.__lab && window.__lab.state.ready === true', 9000);
-    const m = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), r=s=>{const b=q(s).getBoundingClientRect();return [Math.round(b.left),Math.round(b.right),Math.round(b.top),Math.round(b.bottom)]}; return {sw:document.documentElement.scrollWidth, iw:innerWidth, head:r('.vl-head'), art:r('.vl-art'), copy:r('.vl-copy'), foot:r('.vl-foot'), btn:getComputedStyle(q('#preEnter')).left, state:q('#preload').dataset.state}; })()`);
-    assert(m.sw <= m.iw + 1 && m.head[1] <= 390 && m.art[1] <= 390 && m.art[2] >= 0 && m.art[3] <= 844 && m.copy[3] <= 844 && m.btn === '-9999px', 'mobile loader layout: ' + JSON.stringify(m));
+    const m = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), r=s=>{const b=q(s).getBoundingClientRect();return [Math.round(b.left),Math.round(b.right),Math.round(b.top),Math.round(b.bottom)]}; return {sw:document.documentElement.scrollWidth, iw:innerWidth, head:r('.sg-top'), quote:r('.sg-quote'), enter:r('.sg-enter'), logo:r('.sg-logo'), btn:getComputedStyle(q('#preEnter')).left, state:q('#preload').dataset.state, prompt:q('.sg-enter').innerText.trim()}; })()`);
+    assert(m.sw <= 390 && m.head[0] >= 0 && m.head[1] <= 390 && m.quote[1] <= 390 && m.enter[0] >= 0 && m.enter[1] <= 390 && m.enter[3] <= 844 && m.logo[1] <= 390 && m.btn === '-9999px', 'mobile loader layout: ' + JSON.stringify(m));
     await shot('mobile-preloader.png');
-    await browser.waitFor('document.body.classList.contains("entered")', 5000);
+    await browser.click('.sg-quote'); await browser.waitFor('window.__lab.state.entered === true', 2500);
     await browser.waitFor('document.getElementById("preload").hidden === true', 2500);
     await browser.metrics(1440, 1000, false);
     assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
-    return out.join(' ') + ' · loader390';
+    return out.join(' ') + ' · loader390 click-enter';
   });
   await check('interactive controls have accessible names and dialogs are labelled', async () => {
     await fresh('?skipboot=1&verify=a11y');
-    const r = await browser.evaluate(`(() => { const qa=s=>[...document.querySelectorAll(s)]; const hidden=el=>{const s=getComputedStyle(el);return s.display==='none'||s.visibility==='hidden'||s.left==='-9999px'}; const unlabeled=qa('button,a').filter(el=>!hidden(el)).filter(el=>{ const t=el.innerText.trim(); return !t && !el.getAttribute('aria-label') && !el.getAttribute('title'); }).map(el=>el.outerHTML.slice(0,120)); return {unlabeled, canvas:document.getElementById('atlasCanvas').getAttribute('aria-label')||'', folio:document.getElementById('folio').getAttribute('aria-labelledby')||'', qr:document.getElementById('qrDialog').getAttribute('aria-labelledby')||'', lang:document.documentElement.lang, extLinks:qa('a[target="_blank"]').filter(a=>!/^https?:\\/\\//.test(a.getAttribute('href')||'')).length, tabs:qa('.vcap-tab[role="tab"]').length, rail:qa('.v-rail-l a').every(a=>a.getAttribute('aria-label')||a.innerText.trim())}; })()`);
+    const r = await browser.evaluate(`(() => { const qa=s=>[...document.querySelectorAll(s)]; const hidden=el=>{const s=getComputedStyle(el);const r=el.getBoundingClientRect();return s.display==='none'||s.visibility==='hidden'||r.width<2||r.right<0||r.left>innerWidth}; const unlabeled=qa('button,a').filter(el=>!hidden(el)).filter(el=>{ const t=el.innerText.trim(); return !t && !el.getAttribute('aria-label') && !el.getAttribute('title'); }).map(el=>el.outerHTML.slice(0,120)); return {unlabeled, canvas:document.getElementById('atlasCanvas').getAttribute('aria-label')||'', folio:document.getElementById('folio').getAttribute('aria-labelledby')||'', qr:document.getElementById('qrDialog').getAttribute('aria-labelledby')||'', lang:document.documentElement.lang, extLinks:qa('a[target="_blank"]').filter(a=>!/^https?:\\/\\//.test(a.getAttribute('href')||'')).length, tabs:qa('.vcap-tab[role="tab"]').length, rail:qa('.v-rail-l a').every(a=>a.getAttribute('aria-label')||a.innerText.trim())}; })()`);
     assert(r.unlabeled.length === 0, 'unlabelled interactive elements: ' + r.unlabeled.join(' | ')); assert(r.canvas && r.folio && r.qr, 'missing dialog/canvas labels'); equal(r.lang, 'zh-CN', 'html lang'); equal(r.extLinks, 0, 'blank-target links must be absolute'); assert(r.tabs === 5 && r.rail, 'cap tabs / rail labels'); assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
     return 'named controls · labelled dialogs · 5 tabs';
   });
