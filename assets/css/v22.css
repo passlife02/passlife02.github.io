@@ -1,0 +1,19 @@
+/* v22 — pointer embers. The pointer leaves a small trail of warm sparks and
+   occasional cyan/red flecks; clicking throws a little burst. Native cursor stays. */
+body.v22 .v19-glow { display: none !important; }
+body.v22 .work-card { transform: none !important; }
+body.v22 .work-card:hover { transform: translateY(-5px) !important; }
+
+#cursorEmbers {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9001;
+  pointer-events: none;
+  display: block;
+}
+body.is-loading #cursorEmbers { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #cursorEmbers { display: none !important; }
+}

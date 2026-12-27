@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/screenshots/preloader.png" alt="PASS LIFE // 02 v14：MAD DOG CORE 彩虹狂犬头加载屏，100% 后屏幕任意处点击进入" width="100%">
+<img src="docs/screenshots/preloader.png" alt="PASS LIFE // 02 v22：满幅 Tanya 狂犬人物加载屏，100% 后屏幕任意处点击接入" width="100%">
 
-# PASS LIFE // 02 — MAD DOG CORE
+# PASS LIFE // 02 — PRTS × MAD DOG
 
-**七个项目、二十个仓库、五套工具。先黑场闪帧，再加载狂犬，最后落回一张可以亲手转动的立体桌面。**
+**黑、白、冰青 PRTS 终端；封缄红只留给谭雅与「狂犬」。七个项目、二十个仓库、五套工具，都长在一张可以转动的立体重心上。**
 
-[**在线访问 ↗**](https://passlife02.github.io/) · [GitHub @passlife02](https://github.com/passlife02)
+[**在线访问 ↗**](https://passlife02.github.io/) · [GitHub @passlife02](https://github.com/passlife02) · **v22 已同步到 main**
 
 ![HTML](https://img.shields.io/badge/HTML-CSS-JS-121819?style=flat-square&labelColor=121819)
 ![Dependencies](https://img.shields.io/badge/runtime_deps-0-f0ff30?style=flat-square&labelColor=121819)
@@ -14,6 +14,29 @@
 ![License](https://img.shields.io/badge/code-MIT-ff2e88?style=flat-square&labelColor=121819)
 
 </div>
+
+## v22：TANYA × MAD DOG —— 冷启动、满幅人物、Tanya 场景背景与鼠标火星
+
+在保留 `mad-dog-boot.webp` 原画与 `mad-dog-cut.webp` 原画抠图的前提下，v22 把开场、进入后的首屏和各章背景统一到《幼女战记》的暗红、炭黑、旧纸与军营暖金，不再依赖“换个渐变”来制造氛围。
+
+- **开场 `keyvisual.webp`、加载页 `mad-dog-cut.webp`、首屏 `mad-dog-boot.webp` 三图分工。** 开场是冷启动档案：充满画面的斜向大号 `02`、竖排「狂犬」、底部 PASS LIFE //02 与单条进度；随后切到满屏 Tanya 狂犬透明人物与巨大标题，100% 后只留「点击任意处进入」并整屏任意点/触摸/Enter 接入。
+- **鼠标特效改为 Canvas 火星。** `assets/css/v22.css` + `assets/js/v22.js`：暖橙、金焰与少量猩红/青蓝粒子跟随指针，划过按钮与卡片更密，点击爆散；使用原生鼠标，保留首屏与轮盘的指针视差，触屏与 reduced-motion 不启用。
+- **首屏仍是可交互的 7 卡 3D 轨道轮盘。** 鼠标拖动、方向键、滚轮、点侧卡切前、点前卡/「调阅」打开案卷；底层为全幅狂犬原画、同心环、极光、网格与点阵。
+- **章节背景按场景重做。** 作品：旧纸色 + `blueprint-desk.webp` 双色透底；图谱：`imperial-capital.webp` 燃烧都城；能力：`foundry.webp` 铸造厂；联系：`field-desk.webp` 烛火作战桌；页脚：三列排版 + 巨型 `MAD DOG CORE` 暗字。所有位图都做了压暗、网点、斜纹与双色叠印，不直接裸露原图。
+- **联系与页脚重排。** 单一 GitHub 横条 + 双列五渠道图标目录（GitHub / 微信 / QQ / 抖音 / 哔哩哔哩 / 本站均有内联 SVG 图标），微信与 QQ 同为 QR dialog；页脚去掉独立插图与重复链接网格，保留导航、版权、音乐 CC-BY 署名。
+- **验证。** `node scripts/verify.mjs --shots docs/screenshots` → **12/12 ALL PASS**；另测 1920 / 1366 / 1024 / 768 / 390 / 320 六档无横向溢出。文件仍为原生 HTML/CSS/JS、零外部运行时依赖。
+
+## v15：PRTS × MAD DOG —— 先查设计规范，再让谭雅成为开场主角（历史记录，已被 v22 取代）
+
+针对「不要几何线条 logo，要谭雅特征；先去 GitHub 学别人怎么做；不要每次小改都提交」的反馈，暂停自动发布，先读了公开的 PRTS / 明日方舟设计技能与反 AI 套路仓库，再把全站从 v12–v14 的「终末地式酸黄 + 切角 + 彩虹」收束回 **PRTS 本家：炭黑底、灰白字、冰青信号色 `#18D1FF`、封缄红只给谭雅**。直角、1px 结构线、硬切扫描、巨字出血替代斜切按钮、荧光描边与多层阴影。
+
+- **Tanya 成为开场主体，而不是抽象符。** `#boot15` 先用 6 帧硬切（黑场蓝图 → 狂犬原画＋TANYA → 红底「狂犬／MAD DOG」→ 蓝底 GitHub `@passlife02` → 狂犬主视觉 → 冰青封缄「狂犬」），再进入 PRTS 档案加载界面：超大字「狂犬 / MAD DOG」、Tanya Degurechaff 姓名条、人物档案标签、红色封缄引语、全幅狂犬原画与扫描线。没有旋转雷达、没有彩虹狼头、没有独立 ENTER 按钮。
+- **纯文字整屏点击。** 进度到 100% 后只有一行 `点击任意处接入 / CLICK ANYWHERE TO ESTABLISH LINK`；点击、触摸、Enter、空格都能进入。进入的真实手势同时启动 Scott Buckley《Ephemera》并淡出加载层。`?skipboot=1` 只用于测试。
+- **首屏是融合的层次，不是单图旁挂。** `sky-duel.webp` 全幅铺在首屏底层并做去饱和、压暗、双渐变遮罩；上叠冰青轨道线、红色「狂犬」封缄、巨型 `PASS / LIFE //02`、`@passlife02` 标签和七张 3D 轮盘卡。轮盘仍会缓转，可拖拽、方向键、滚轮与点卡；前卡带冰青边与红色硬投影，案卷可从侧卡 / 调阅打开。指针移动时背景、轨道环与卡片产生错位。
+- **章节统一到同一套 PRTS 语法。** 头部改纯黑方形 masthead（`PL` 青块 + 白色标 + 青 `02`），桌面双侧轨道、底部 dock 同步为直角黑 / 青。作品区回到白纸与黑蓝排版，卡片仍是粗边硬影；图谱是冷黑底 + 冰青选中与关联项；能力区保留 v12 的交互式「五档 + 铸造厂舞台」，但全改直角、青色选中、冷色列表和更完整舞台高度；联络区保留满幅舰群，六条渠道统一成黑底青线方卡，微信 / QQ 同为 QR dialog；页尾是黑底巨字 + 竖幅版画 + 黑青 marquee。
+- **零新增运行时依赖。** 本轮只新增 `assets/css/v15.css` 与 `assets/js/v15.js`；九张原创生成图继续实际用于载入、首屏、作品、能力、联络、左轨与页尾。
+- **验证。** `scripts/verify.mjs` 已改为 v15：6 帧闪切、加载进度与纯文字提示、零可见按钮、整屏点击进入＋配乐播放、7 卡轮盘、章节交互、QQ / 微信二维码、六档宽度无横向溢出、无障碍标签，全部 **12 / 12 PASS**。
+- **发布状态。** 按作者 2026-12-27 的明确要求，v15 不自动 commit / push；远程线上仍可能是 v14（commit `b9e8959`）。本地预览：`http://127.0.0.1:8765/`。设计与研究记录见 [docs/V15-PRTS.md](docs/V15-PRTS.md)。
 
 ## v14：MAD DOG CORE —— 彩色闪帧、程序狂犬头与分层轮盘
 

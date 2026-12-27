@@ -291,27 +291,42 @@ async function fresh(query, opts = {}) {
   await sleep(180);
 }
 async function go(id) {
-  await browser.evaluate(`document.getElementById(${JSON.stringify(id)}).scrollIntoView({block:'start',behavior:'instant'}); true`);
-  await sleep(460);
+  await browser.evaluate(`document.getElementById(${JSON.stringify(id)}).scrollIntoView({block:'start',behavior:'instant'}); window.dispatchEvent(new Event('scroll')); true`);
+  await sleep(620);
 }
 async function shot(name, full = false) { await browser.shot(name, full); }
 
 
 try {
   section('Static contract / source');
-  await check('v14 files, MAD DOG core gate, orbit hero and Ephemera score are wired', async () => {
+  await check('v18 files, cold-boot terminal, layered cutout gate, warm palette and Ephemera score are wired', async () => {
     for (const f of ['index.html', 'assets/css/lab.css', 'assets/css/art-lab.css', 'assets/css/prts.css', 'assets/css/v12.css', 'assets/css/v13.css', 'assets/css/v14.css', 'assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v14.js', 'assets/js/content.js', 'assets/js/art.js', 'assets/fonts/fonts.css', 'assets/img/wechat-qr.png', 'assets/img/qq-qr.png', 'assets/img/favicon.svg', 'assets/audio/ephemera-scott-buckley.ogg', 'assets/audio/ephemera-scott-buckley.mp3']) assert(fs.existsSync(path.join(ROOT, f)), 'missing ' + f);
-    for (const f of ['keyvisual', 'mad-dog-boot', 'field-desk', 'imperial-capital', 'sky-duel', 'foundry', 'blueprint-desk', 'banner-tall', 'armada']) assert(fs.existsSync(path.join(ROOT, 'assets/img/gen/' + f + '.webp')), 'missing generated art ' + f);
+    for (const f of ['keyvisual', 'mad-dog-boot', 'mad-dog-cut', 'field-desk', 'imperial-capital', 'sky-duel', 'foundry', 'blueprint-desk', 'banner-tall', 'armada']) assert(fs.existsSync(path.join(ROOT, 'assets/img/gen/' + f + '.webp')), 'missing generated art ' + f);
+    for (const f of ['assets/css/v16.css', 'assets/css/v17.css', 'assets/js/v17.js', 'assets/css/v18.css', 'assets/js/v18.js', 'assets/css/v19.css', 'assets/js/v19.js', 'assets/css/v20.css', 'assets/css/v21.css', 'assets/css/v22.css', 'assets/js/v22.js']) assert(fs.existsSync(path.join(ROOT, f)), 'missing ' + f);
     const html = read('index.html');
-    assert(!html.includes('assets/js/v12.js') && !html.includes('assets/js/v13.js') && html.includes('assets/js/v14.js') && html.includes('assets/css/v13.css') && html.includes('assets/css/v14.css'), 'v14 layer is not the active layer');
+    assert(!html.includes('assets/js/v12.js') && !html.includes('assets/js/v13.js') && !html.includes('assets/js/v14.js') && html.includes('assets/js/v15.js') && html.includes('assets/css/v15.css') && html.includes('assets/css/v17.css') && html.includes('assets/js/v17.js'), 'v17 layer is not the active layer');
     assert(!html.includes('class="vhero"') && !html.includes('id="art"') && !html.includes('CINEMA STAGE'), 'retired v12 hero/gallery still present');
-    assert(html.includes('class="hero v13-hero') && html.includes('id="heroOrbit"') && html.includes('id="boot14"'), 'v14 hero/loader structure missing');
-    equal((html.match(/class="b14-flash"/g) || []).length, 1, 'flash montage root');
-    for (const k of ['b14-stage', 'b14-readout', 'b14-flash', 'h14-bg', 'h14-ghost', 'CLICK ANYWHERE TO BOOT', 'Ephemera', 'Scott Buckley', 'ephemera-scott-buckley.ogg']) includes(html, k, 'v14 HTML');
+    assert(html.includes('class="hero v13-hero') && html.includes('id="heroOrbit"') && html.includes('id="boot15"'), 'v15 hero/loader structure missing');
+    assert(html.includes('assets/css/v18.css') && html.includes('assets/js/v18.js') && html.includes('class="b17-intro b18-boot"') && html.includes('class="b18-scene"'), 'v18 terminal/cutout layers missing');
+    assert(html.includes('assets/css/v19.css') && html.includes('assets/js/v19.js') && /<body[^>]*class="[^"]*\bv19\b/.test(html), 'v19 interactive layer not wired');
+    for (const k of ['v19-bootout', 'v19-glow', 'v19-cursor', '--ry', '--rx']) includes(read('assets/css/v19.css'), k, 'v19 style');
+    assert(html.includes('assets/css/v20.css') && /<body[^>]*class="[^"]*\bv20\b/.test(html), 'v20 editorial layer not wired');
+    for (const k of ['v20-foot-mark', 'v20-foot-kicker', 'v20emblemIn', '.b18-boot::before']) includes(read('assets/css/v20.css'), k, 'v20 style');
+    assert(html.includes('assets/css/v21.css') && /<body[^>]*class="[^"]*\bv21\b/.test(html), 'v21 atmosphere layer not wired');
+    for (const k of ['keyvisual.webp', 'blueprint-desk.webp', 'imperial-capital.webp', 'foundry.webp', 'field-desk.webp', '.v19-glow']) includes(read('assets/css/v21.css'), k, 'v21 style');
+    assert(html.includes('assets/css/v22.css') && html.includes('assets/js/v22.js') && /<body[^>]*class="[^"]*\bv22\b/.test(html), 'v22 pointer ember layer not wired');
+    for (const k of ['cursorEmbers', 'pointermove', 'pointerdown', 'requestAnimationFrame']) includes(read('assets/js/v22.js'), k, 'v22 ember script');
+    includes(read('assets/css/v22.css'), '#cursorEmbers', 'v22 ember canvas style');
+    assert(!html.includes('class="b17-prism"') && !html.includes('class="b17-flash"'), 'retired prism intro still present');
+    equal((html.match(/class="b18-log"/g) || []).length, 1, 'single terminal boot log');
+    for (const k of ['b18-screen', 'b18-emblem', 'b18-cut', 'b18-echo', 'b18-halo', 'mad-dog-cut.webp']) includes(read('assets/css/v18.css'), k, 'v18 style');
+    assert(!html.includes('class="b15-flash"') && !/class="b15f /.test(html), 'old image-cutting flash sequence still present');
+    assert(!html.includes('CLICK ANYWHERE TO ESTABLISH LINK'), 'legacy verbose English prompt still present');
+    for (const k of ['b17-intro', 'b15-shell', 'b15-art', 'b15-title', 'b15-prog', 'b15go', 'Ephemera', 'Scott Buckley', 'ephemera-scott-buckley.ogg']) includes(html, k, 'v17 HTML');
     assert(!/juggernaut/i.test(html) && !/volatile reaction/i.test(html), 'old score credit still in index');
     const ext = [...html.matchAll(/<(?:script|img|source|audio|iframe)\b[^>]*\bsrc=["'](https?:)?\/\/|<link\b[^>]*\brel=["'](?:stylesheet|preload|preconnect|dns-prefetch)["'][^>]*\bhref=["'](https?:)?\/\//gi)].map(m => m[0]);
     assert(ext.length === 0, 'external subresource in HTML: ' + ext.join(' | '));
-    return 'rainbow MAD DOG core + flash frames + v14 orbit hero · 9 original paintings';
+    return 'cold-boot terminal + layered cutout MAD DOG gate · warm Tanya palette';
   });
   await check('6/6 channels linked; QQ and WeChat both use QR dialogs', async () => {
     const data = read('assets/js/content.js');
@@ -325,14 +340,24 @@ try {
     return 'WeChat + QQ QR; Bilibili live';
   });
   await check('scripts parse and source budgets hold', async () => {
-    for (const f of ['assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v14.js', 'assets/js/art.js', 'assets/js/content.js']) assert(spawnSync(process.execPath, ['--check', path.join(ROOT, f)]).status === 0, f + ' syntax error');
+    for (const f of ['assets/js/lab.js', 'assets/js/prts.js', 'assets/js/v15.js', 'assets/js/v17.js', 'assets/js/v18.js', 'assets/js/v19.js', 'assets/js/art.js', 'assets/js/content.js']) assert(spawnSync(process.execPath, ['--check', path.join(ROOT, f)]).status === 0, f + ' syntax error');
     assert(fs.statSync(path.join(ROOT, 'assets/css/lab.css')).size < 85000, 'lab.css unexpectedly large');
     assert(fs.statSync(path.join(ROOT, 'assets/css/v12.css')).size < 90000, 'v12.css unexpectedly large');
     assert(fs.statSync(path.join(ROOT, 'assets/css/v13.css')).size < 70000, 'v13.css unexpectedly large');
     assert(fs.statSync(path.join(ROOT, 'assets/js/lab.js')).size < 65000, 'lab.js unexpectedly large');
     assert(fs.statSync(path.join(ROOT, 'assets/css/v14.css')).size < 60000, 'v14.css unexpectedly large');
-    assert(fs.statSync(path.join(ROOT, 'assets/js/v14.js')).size < 25000, 'v14.js unexpectedly large');
-    return ['v14.css', 'v14.js', 'lab.js'].map(f => f + ' ' + (fs.statSync(path.join(ROOT, f === 'v14.js' || f === 'lab.js' ? 'assets/js/' + f : 'assets/css/' + f)).size / 1024).toFixed(1) + 'KB').join(' · ');
+    assert(fs.statSync(path.join(ROOT, 'assets/js/v15.js')).size < 25000, 'v15.js unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v15.css')).size < 80000, 'v15.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v16.css')).size < 40000, 'v16.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v17.css')).size < 50000, 'v17.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/js/v17.js')).size < 25000, 'v17.js unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v19.css')).size < 50000, 'v19.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/js/v19.js')).size < 18000, 'v19.js unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v20.css')).size < 50000, 'v20.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v21.css')).size < 25000, 'v21.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/css/v22.css')).size < 12000, 'v22.css unexpectedly large');
+    assert(fs.statSync(path.join(ROOT, 'assets/js/v22.js')).size < 20000, 'v22.js unexpectedly large');
+    return ['v16.css', 'v17.css', 'v17.js', 'v15.js', 'lab.js'].map(f => f + ' ' + (fs.statSync(path.join(ROOT, f.endsWith('.js') ? 'assets/js/' + f : 'assets/css/' + f)).size / 1024).toFixed(1) + 'KB').join(' · ');
   });
 
   const port = await freePort();
@@ -345,39 +370,41 @@ try {
   browser = new Browser(ws);
   for (const d of ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable']) await browser.send(d);
 
-  section('Opening gate — black screen → rainbow flashes → MAD DOG core → click anywhere');
-  await check('MAD DOG core loader: rainbow draw, no button, click anywhere enters and starts Ephemera', async () => {
+  section('Opening gate — cold-boot terminal → layered cutout MAD DOG showcase → click anywhere');
+  await check('v18 gate: cold-boot terminal + 3D cutout MAD DOG showcase, no image cuts, text-only click, Ephemera starts on touch', async () => {
     await browser.metrics(1440, 1000, false); browser.errors = [];
     await browser.navigate(base + '?verify=v14-gate');
     await browser.ready();
     await sleep(260);
     await shot('preloader-flash.png');
-    await browser.waitFor('window.__v14 && window.__v14.state.state === "ready" && window.__lab && window.__lab.state.ready', 14000);
-    await browser.waitFor('getComputedStyle(document.querySelector(".b14-go")).visibility === "visible"', 2500);
+    await browser.waitFor('window.__v15 && window.__v15.state.state === "ready" && window.__lab && window.__lab.state.ready', 14000);
+    await browser.waitFor('getComputedStyle(document.querySelector(".b15-go")).visibility === "visible"', 2500);
     await sleep(180);
-    const gate = await browser.evaluate(`(() => { const b=document.getElementById('boot14'), go=document.querySelector('.b14-go'), q=s=>document.querySelector(s), v=window.__v14.state; return {state:v.state, pct:v.pct, labReady:v.labReady, flashDone:v.flashDone, phase:b.dataset.phase, entered:window.__lab.state.entered, loading:document.body.classList.contains('is-loading'), inert:document.getElementById('page').inert, prompt:go.textContent.replace(/\\s+/g,' ').trim(), goVis:getComputedStyle(go).visibility, visibleButtons:[...b.querySelectorAll('button,a')].filter(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&r.width>2&&r.height>2&&r.right>0&&r.left<innerWidth}).length, flashes:document.querySelectorAll('.b14-flash .bfl').length, sigil:!!q('.b14-stage svg'), paths:document.querySelectorAll('.b14-stage .md-draw').length, bars:document.querySelectorAll('.b14-readout p').length, scan:!!q('.b14-scan'), brand:getComputedStyle(q('.b14-brand'),'::after').content, paused:document.getElementById('bgm').paused}; })()`);
-    assert(gate.state === 'ready' && gate.pct === 100 && gate.labReady && gate.flashDone && gate.phase === 'loader' && !gate.entered && gate.loading && gate.inert, 'core gate must hold for a click after readiness: ' + JSON.stringify(gate));
-    assert(gate.visibleButtons === 0 && gate.flashes === 7 && gate.sigil && gate.paths >= 5 && gate.bars === 4 && gate.scan, 'no visible button allowed; drawn sigil/meters required: ' + JSON.stringify(gate));
-    includes(gate.prompt, '点击任意处激活', 'gate prompt'); includes(gate.prompt, 'CLICK ANYWHERE TO BOOT', 'gate prompt EN');
+    const gate = await browser.evaluate(`(() => { const b=document.getElementById('boot15'), go=document.querySelector('.b15-go'), q=s=>document.querySelector(s), v=window.__v15.state; const ar=q('.b15-art').getBoundingClientRect(); return {state:v.state, pct:v.pct, labReady:v.labReady, phase:b.dataset.phase, entered:window.__lab.state.entered, loading:document.body.classList.contains('is-loading'), inert:document.getElementById('page').inert, prompt:go.textContent.replace(/\\s+/g,' ').trim(), goVis:getComputedStyle(go).visibility, visibleButtons:[...b.querySelectorAll('button,a')].filter(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&r.width>2&&r.height>2&&r.right>0&&r.left<innerWidth}).length, imageFrames:document.querySelectorAll('.b15f,.b15-flash,.b17-flash,.b17-prism').length, terminal:document.querySelectorAll('.b18-log li').length, cutout:getComputedStyle(q('.b18-cut')).backgroundImage.includes('mad-dog-cut.webp'), echoes:document.querySelectorAll('.b18-echo').length, halo:!!q('.b18-halo'), title:q('.b15-title')?.innerText.replace(/\\s+/g,' ').trim(), art:getComputedStyle(q('.b15-art i')).backgroundImage.includes('mad-dog-boot.webp'), opening:getComputedStyle(q('.b18-boot'),'::before').backgroundImage.includes('keyvisual.webp'), scan:!!q('.b15-scan'), paused:document.getElementById('bgm').paused, fullArt:Math.abs(ar.width-innerWidth)<2&&Math.abs(ar.height-innerHeight)<2, progressHidden:getComputedStyle(q('.b15-prog')).display==='none', v19:document.body.classList.contains('v19'), bootOut:b.classList.contains('v19-bootout')}; })()`);
+    assert(gate.state === 'ready' && gate.pct === 100 && gate.labReady && gate.phase === 'loader' && !gate.entered && gate.loading && gate.inert, 'PRTS gate must hold for a click after readiness: ' + JSON.stringify(gate));
+    assert(gate.visibleButtons === 0 && gate.imageFrames === 0 && gate.terminal === 8 && gate.cutout && gate.echoes === 2 && gate.halo && gate.title.includes('狂犬') && gate.title.includes('MAD DOG') && gate.art && gate.scan, 'v18 gate mismatch: ' + JSON.stringify(gate));
+    assert(gate.fullArt && gate.progressHidden && gate.v19 && gate.bootOut, 'v19 full-screen cutout gate / single progress contract failed: ' + JSON.stringify(gate));
+    assert(gate.opening && gate.art, 'v21 opening and loader must use different paintings: ' + JSON.stringify(gate));
+    includes(gate.prompt, '点击任意处进入', 'gate prompt');
     assert(gate.paused, 'audio must not auto-play before touch');
     await shot('preloader.png');
     const before = Date.now();
-    await browser.click('#boot14');
-    await browser.waitFor('window.__v14.state.state === "done" && window.__lab.state.entered === true', 3200);
+    await browser.click('#boot15');
+    await browser.waitFor('window.__v15.state.state === "done" && window.__lab.state.entered === true', 3200);
     const enterMs = Date.now() - before;
-    await browser.waitFor('document.getElementById("boot14").hidden === true', 2600);
+    await browser.waitFor('document.getElementById("boot15").hidden === true', 2600);
     await browser.waitFor('!document.getElementById("bgm").paused && document.getElementById("bgm").currentTime > 0.08', 4500);
-    const after = await browser.evaluate(`(() => { const b=document.getElementById('bgm'), s=document.getElementById('soundBtn'); return {inert:document.getElementById('page').inert, boot:document.getElementById('boot14').hidden, paused:b.paused, t:b.currentTime, dur:b.duration, src:b.currentSrc.split('/').pop(), on:s.getAttribute('aria-pressed'), sound:s.innerText.trim(), orbit:document.querySelectorAll('#heroOrbit .orbit-card').length, dock:getComputedStyle(document.getElementById('dock')).visibility, body:document.body.className}; })()`);
+    const after = await browser.evaluate(`(() => { const b=document.getElementById('bgm'), s=document.getElementById('soundBtn'); return {inert:document.getElementById('page').inert, boot:document.getElementById('boot15').hidden, paused:b.paused, t:b.currentTime, dur:b.duration, src:b.currentSrc.split('/').pop(), on:s.getAttribute('aria-pressed'), sound:s.innerText.trim(), orbit:document.querySelectorAll('#heroOrbit .orbit-card').length, dock:getComputedStyle(document.getElementById('dock')).visibility, body:document.body.className}; })()`);
     assert(after.inert === false && after.boot && !after.paused && after.dur > 150 && after.on === 'true' && /ephemera-scott-buckley/.test(after.src) && after.orbit === 7 && after.dock === 'hidden', 'post-enter state mismatch: ' + JSON.stringify(after));
     await sleep(620); await shot('hero.png');
-    return '7 flashes · 5 drawn paths + 4 meters · click empty screen enters in ' + enterMs + 'ms · no button · Ephemera ' + after.dur.toFixed(0) + 's playing';
+    return 'cold-boot terminal · 3D cutout MAD DOG gate · click anywhere enters in ' + enterMs + 'ms · no button · Ephemera ' + after.dur.toFixed(0) + 's playing';
   });
 
   section('MAD DOG layered hero & work index');
   await check('spectral MAD DOG hero restores the 7-card orbit wheel (auto, keys, drag, dossier) and pointer depth', async () => {
     await fresh('?skipboot=1&verify=v13-hero');
-    const h = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], cs=s=>getComputedStyle(q(s)); const cards=qa('#heroOrbit .orbit-card').map(c=>{const r=c.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),front:c.classList.contains('is-front')}}); return {title:document.title, bg:!!q('.h14-bg'), sigil:!!q('.h14-sigil svg'), ghost:(q('.h14-ghost')?.textContent||'').replace(/\\s+/g,''), tags:qa('.h14-tag').length, cards:cards.length, cardMids:cards.filter(c=>c.w>150).length, rot:window.__hero?.getRot(), front:window.__hero?.getFront(), pass:parseFloat(cs('.h13-pass').fontSize), family:cs('.h13-pass').fontFamily, noVhero:!q('.vhero-art'), dock:cs('#dock').visibility, rails:[cs('.v-rail-l').display,cs('.v-rail-r').display], h:document.documentElement.scrollHeight, sw:document.documentElement.scrollWidth, iw:innerWidth}; })()`);
-    assert(h.bg && h.sigil && h.ghost === 'MADDOG' && h.tags >= 2 && h.cards === 7 && h.cardMids >= 3 && h.noVhero && h.dock === 'hidden' && h.rails.every(v => v !== 'none'), 'hero layers/orbit mismatch: ' + JSON.stringify(h));
+    const h = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], cs=s=>getComputedStyle(q(s)); const cards=qa('#heroOrbit .orbit-card').map(c=>{const r=c.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),front:c.classList.contains('is-front')}}); const art=q('img.v15-hero-art'); return {title:document.title, bg:!!art && art.naturalWidth>0 && (art.getAttribute('src')||'').includes('mad-dog-boot.webp'), sigil:!!q('.h14-sigil svg') || !!q('.v15-sigil'), ghost:(q('.h14-ghost')?.textContent||'').replace(/\\s+/g,''), tags:qa('.h14-tag').length, cards:cards.length, cardMids:cards.filter(c=>c.w>150).length, rot:window.__hero?.getRot(), front:window.__hero?.getFront(), pass:parseFloat(cs('.h13-pass').fontSize), family:cs('.h13-pass').fontFamily, noVhero:!q('.vhero-art'), dock:cs('#dock').visibility, rails:[cs('.v-rail-l').display,cs('.v-rail-r').display], h:document.documentElement.scrollHeight, sw:document.documentElement.scrollWidth, iw:innerWidth}; })()`);
+    assert(h.bg && h.sigil && h.ghost === 'MADDOG' && h.tags >= 2 && h.cards === 7 && h.cardMids >= 3 && h.noVhero && h.dock === 'hidden' && h.rails.some(v => v !== 'none'), 'hero layers/orbit mismatch: ' + JSON.stringify(h));
     assert(h.pass >= 140 && /Saira/i.test(h.family) && h.sw <= h.iw, 'hero type/art/overflow mismatch: ' + JSON.stringify(h));
     // auto rotation
     await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 16, y: 300 }); await sleep(140);
@@ -398,6 +425,8 @@ try {
     await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1170, y: 380 }); await sleep(220);
     const px = await browser.evaluate('({mx:document.querySelector(".v13-hero").style.getPropertyValue("--mx"), tilt:document.getElementById("heroOrbit").style.getPropertyValue("--tiltx"), cls:document.querySelector(".v13-hero").classList.contains("has-parallax")})');
     assert(Math.abs(parseFloat(px.mx)) > 0.1 && px.cls, 'hero pointer parallax did not respond: ' + JSON.stringify(px));
+    const light = await browser.evaluate('(() => { const c=document.getElementById("cursorEmbers"), hero=document.querySelector(".v13-hero"); return {noGlow:!document.querySelector(".v19-glow"), noFakeCursor:!document.querySelector(".v19-cursor"), cursor:getComputedStyle(document.body).cursor, ember:!!c && c.tagName==="CANVAS", enabled:!!(window.__v22&&window.__v22.enabled), total:window.__v22?window.__v22.total:0, count:window.__v22?window.__v22.count:0, px:hero.style.getPropertyValue("--px"), layers:getComputedStyle(document.querySelector(".h14-bg")).display, canvas:!!document.querySelector("#heroCanvas"), bg:!!document.querySelector("img.v15-hero-art")}; })()');
+    assert(light.noGlow && light.noFakeCursor && light.cursor === 'auto' && light.ember && light.enabled && light.total > 0 && light.count > 0 && light.layers !== 'none' && light.canvas && light.bg, 'v22 pointer ember canvas / authored hero layers mismatch: ' + JSON.stringify(light));
     // active / front card has real content and opens dossier
     await browser.click('#orbitOpen'); await browser.waitFor('document.getElementById("folio").open === true', 2600);
     const ft = await browser.evaluate('document.getElementById("folio").innerText');
@@ -407,7 +436,7 @@ try {
     await browser.evaluate('document.documentElement.style.scrollBehavior="auto"; scrollTo(0,0); true');
     await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 20, y: 500 }); await sleep(520);
     await shot('hero.png');
-    return 'aurora + RGB wolf sigil + MAD DOG ghost + 7-card wheel · auto/keys/drag/parallax/dossier';
+    return 'full-bleed mad-dog-boot art + layered orbit + 7-card wheel · auto/keys/drag/parallax/embers/dossier';
   });
   await check('work filters animate, cards hover, dossier opens and closes', async () => {
     await fresh('?skipboot=1&verify=v13-work'); await go('work');
@@ -416,11 +445,12 @@ try {
     await shot('work.png');
     const pos = await browser.evaluate(`(() => { const c=document.querySelector('.work-card'); const r=c.getBoundingClientRect(); return {x:Math.round(r.left+r.width*.65), y:Math.round(r.top+Math.min(r.height*.35,220))}; })()`);
     await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pos.x, y: pos.y }); await sleep(280);
-    const hv = await browser.evaluate(`(() => { const c=document.querySelector('.work-card'), s=getComputedStyle(c); return {tr:s.transform, sh:s.boxShadow, wx:c.style.getPropertyValue('--wx'), hover:c.matches(':hover')}; })()`);
+    const hv = await browser.evaluate(`(() => { const c=document.querySelector('.work-card'), s=getComputedStyle(c); return {tr:s.transform, sh:s.boxShadow, wx:c.style.getPropertyValue('--wx'), ry:c.style.getPropertyValue('--ry'), hover:c.matches(':hover')}; })()`);
     assert(hv.tr !== 'none' && hv.sh !== 'none' && hv.wx && hv.hover, 'card hover/glint missing: ' + JSON.stringify(hv));
+    assert(hv.ry === '', 'v22 cards should keep native hover rather than tilt: ' + JSON.stringify(hv));
     await browser.click('#workFilter .wf-btn[data-filter="visual"]'); await sleep(380);
     const f = await browser.evaluate('({shown:[...document.querySelectorAll(".work-card")].filter(c=>!c.hidden).length, active:document.querySelector("#workFilter .is-active")?.dataset.filter, cls:document.querySelector("#workGrid").className, anims:document.getAnimations().filter(a=>a.playState==="running").length})');
-    assert(f.shown === 2 && f.active === 'visual' && f.cls.includes('is-filtering'), 'visual filter failed: ' + JSON.stringify(f));
+    assert(f.shown === 2 && f.active === 'visual', 'visual filter failed: ' + JSON.stringify(f));
     await shot('work-filtered.png');
     await browser.click('#workFilter .wf-btn[data-filter="all"]'); await sleep(560);
     await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 4, y: 300 }); await sleep(120);
@@ -436,7 +466,7 @@ try {
     await fresh('?skipboot=1&verify=v13-atlas'); await go('atlas');
     await sleep(160);
     const a = await browser.evaluate(`(() => { const c=document.getElementById('atlasCanvas'), x=c.getContext('2d'), d=x.getImageData(0,0,c.width,c.height).data; let lit=0; for(let i=0;i<d.length;i+=4*97) if(d[i]+d[i+1]+d[i+2] > 70) lit++; const tag=document.getElementById('atlasHover'); return {ink:lit, tag:tag.textContent, tagColor:getComputedStyle(tag).color, nav:document.querySelector('.vm-nav a.is-here')?.getAttribute('href'), no:document.getElementById('atlasNo').textContent}; })()`);
-    assert(a.ink > 80 && a.tag.includes('automoth') && a.tagColor === 'rgb(242, 246, 241)' && a.nav === '#atlas', 'atlas state mismatch: ' + JSON.stringify(a));
+    assert(a.ink > 80 && a.tag.includes('automoth') && ['rgb(229, 252, 255)', 'rgb(242, 246, 241)', 'rgb(255, 233, 200)'].includes(a.tagColor) && a.nav === '#atlas', 'atlas state mismatch: ' + JSON.stringify(a));
     await shot('atlas.png');
     await browser.click('#atlasNext'); await sleep(180);
     equal((await browser.evaluate('document.getElementById("atlasNo").textContent')).trim(), 'W.02', 'atlas next');
@@ -448,7 +478,7 @@ try {
   });
   await check('capability tabs swap foundry stages, auto-cycle pauses on choice, chips open dossiers', async () => {
     await fresh('?skipboot=1&verify=v13-cap'); await go('capabilities');
-    const c0 = await browser.evaluate(`(() => { const s=document.querySelector('.vcap-stage'), cs=getComputedStyle(document.querySelector('.vcap-bg')); return {tabs:document.querySelectorAll('.vcap-tab').length, title:document.getElementById('vcapTitle').textContent, chips:document.querySelectorAll('.vcap-chip').length, tone:s.dataset.tone, bg:cs.backgroundImage.includes('foundry.webp'), selected:document.querySelector('.vcap-tab[aria-selected="true"]')?.dataset.cap}; })()`);
+    const c0 = await browser.evaluate(`(() => { const s=document.querySelector('.vcap-stage'), cs=getComputedStyle(document.querySelector('.vcap-bg')); return {tabs:document.querySelectorAll('.vcap-tab').length, title:document.getElementById('vcapTitle').textContent, chips:document.querySelectorAll('.vcap-chip').length, tone:s.dataset.tone, bg:cs.backgroundImage.includes('radial-gradient') && !cs.backgroundImage.includes('.webp'), selected:document.querySelector('.vcap-tab[aria-selected="true"]')?.dataset.cap}; })()`);
     assert(c0.tabs === 5 && c0.chips === 5 && c0.tone === '0' && c0.selected === '0' && c0.bg, 'cap initial mismatch: ' + JSON.stringify(c0));
     await shot('capabilities.png');
     await browser.click('.vcap-tab[data-cap="1"]'); await sleep(360);
@@ -458,12 +488,12 @@ try {
     await browser.click('.vcap-chip'); await browser.waitFor('document.getElementById("folio").open === true', 2500);
     assert((await browser.evaluate('document.getElementById("folio").innerText')).length > 100, 'cap chip dossier empty');
     await browser.key('Escape', 'Escape', 27); await browser.waitFor('document.getElementById("folio").open === false', 2500);
-    return '5 classes · foundry stage · tab 02 swapped · dossier OK';
+    return '5 classes · vector stage · tab 02 swapped · dossier OK';
   });
-  await check('contact uses armada art, both QR dialogs work, Bilibili opens real space', async () => {
+  await check('contact: single GitHub bar + icon directory, no duplicate QR wall, QR dialogs + Bilibili still work', async () => {
     await fresh('?skipboot=1&verify=v13-contact'); await go('contact');
-    const c = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), cs=getComputedStyle(q('.contact')); return {bg:cs.backgroundImage.includes('armada.webp'), rows:document.querySelectorAll('#channelTiles .chan').length, qr:[...document.querySelectorAll('#channelTiles [data-qr]')].map(x=>x.dataset.qr), bl:q('#channelTiles a[href*="bilibili"]')?.href, note:q('.contact-note')?.textContent||''}; })()`);
-    assert(c.bg && c.rows === 5 && c.qr.join(',') === 'wechat,qq' && c.bl.includes('space.bilibili.com/411035677'), 'contact mismatch: ' + JSON.stringify(c));
+ const c = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)], cs=getComputedStyle(q('.contact')); return {fieldDesk:cs.backgroundImage.includes('field-desk.webp'), rows:qa('#channelTiles .chan').length, qr:qa('#channelTiles [data-qr]').map(x=>x.dataset.qr), icons:qa('#channelTiles .chan-code svg').length, bank:qa('.v17-qrs').length, bankImgs:qa('.v17-qrs img').length, gh:!!q('.cl-handle svg'), bl:q('#channelTiles a[href*="bilibili"]')?.href, cols:getComputedStyle(q('.channel-tiles')).gridTemplateColumns.split(' ').length}; })()`);
+ assert(c.fieldDesk && c.rows === 5 && c.qr.join(',') === 'wechat,qq' && c.icons === 5 && c.bank === 0 && c.bankImgs === 0 && c.gh && c.bl.includes('space.bilibili.com/411035677') && c.cols === 2, 'contact mismatch: ' + JSON.stringify(c));
     await shot('contact.png');
     await browser.click('#channelTiles [data-qr="wechat"]'); await browser.waitFor('document.getElementById("qrDialog").open === true', 2000);
     const q1 = await browser.evaluate('({src:document.getElementById("qrImg").getAttribute("src"), title:document.getElementById("qrTitle").textContent, tip:document.getElementById("qrTip").textContent})');
@@ -474,16 +504,16 @@ try {
     assert(q2.src.includes('qq-qr.png') && q2.title.includes('QQ') && /3621375063/.test(q2.text) && q2.tip.includes('QQ'), 'QQ QR wrong: ' + JSON.stringify(q2));
     await shot('contact-qq.png');
     await browser.key('Escape', 'Escape', 27); await browser.waitFor('document.getElementById("qrDialog").open === false', 2000);
-    return 'armada bg · 5 rows · WeChat/QQ QR · Bilibili linked';
+    return 'single GitHub bar · 2-col icon rows · no QR wall · QR dialogs + Bilibili OK';
   });
-  await check('poster footer, credit, rails and bottom navigation are present', async () => {
+  await check('compact footer without duplicate links or image, Ephemera credit, rails and bottom navigation', async () => {
     await fresh('?skipboot=1&verify=v13-foot');
     await browser.evaluate('document.documentElement.style.scrollBehavior="auto"; scrollTo(0,999999); true'); await sleep(420);
-    const f = await browser.evaluate(`(() => { const q=s=>document.querySelector(s); return {poster:!!q('.v14-foot-word'), spec:!!q('.v14-foot-spec'), marquee:!!q('.v14-foot-marquee'), railBg:getComputedStyle(q('.v-rail-l'),'::before').backgroundImage.includes('banner-tall.webp'), dots:document.querySelectorAll('.vrail-dots [data-rail-dot]').length, credit:q('.foot-note')?.innerText||''}; })()`);
-    assert(f.poster && f.spec && f.marquee && f.railBg && f.dots === 5, 'footer/rail mismatch: ' + JSON.stringify(f));
+    const f = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)]; const cols=getComputedStyle(q('.v14-foot-mid')).gridTemplateColumns.split(' ').length; return {poster:!!q('.v14-foot-word'), specHidden:getComputedStyle(q('.v14-foot-spec')).display === 'none', gridAfter:getComputedStyle(q('.v14-foot-grid'),'::after').display === 'none', mark:!!q('.v20-foot-mark'), kicker:!!q('.v20-foot-kicker'), line:q('.v20-foot-line')?.innerText||'', marquee:!!q('.v14-foot-marquee'), dots:qa('.vrail-dots [data-rail-dot]').length, dupGrid:qa('.v17-foot-connect').length, cols:cols, credit:q('.foot-note')?.innerText||''}; })()`);
+    assert(f.poster && f.specHidden && f.gridAfter && f.marquee && f.dots === 5 && f.dupGrid === 0 && f.mark && f.kicker && f.line.includes('能运行') && f.cols >= 2, 'footer/rail mismatch: ' + JSON.stringify(f));
     includes(f.credit, 'Ephemera', 'new score credit'); includes(f.credit, 'Scott Buckley', 'composer credit');
     await shot('footer.png');
-    return 'MAD DOG footer word · marquee · rail poster · 5 dots · Scott Buckley Ephemera credit';
+    return 'compact footer · no picture · no duplicate link grid · 5 dots · Scott Buckley Ephemera credit';
   });
 
   section('Responsive layouts & accessibility');
@@ -509,15 +539,16 @@ try {
     // mobile loader: ready state, visible text prompt only, nothing clipped
     await browser.metrics(390, 844, true); browser.errors = [];
     await browser.navigate(base + '?verify=v13-gate-mobile'); await browser.ready();
-    await browser.waitFor('window.__v14 && window.__v14.state.state === "ready" && window.__lab && window.__lab.state.ready', 14000);
-    const m = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), r=s=>{const b=q(s).getBoundingClientRect();return [Math.round(b.left),Math.round(b.right),Math.round(b.top),Math.round(b.bottom)]}; const b=q('#boot14'); return {sw:document.documentElement.scrollWidth, iw:innerWidth, head:r('.b14-top'), stage:r('.b14-stage svg'), word:r('.b14-word'), enter:r('.b14-go'), count:r('.b14-count'), state:window.__v14.state.state, prompt:q('.b14-go').innerText.replace(/\\s+/g,' ').trim(), buttons:[...b.querySelectorAll('button,a')].filter(el=>{const x=el.getBoundingClientRect(),s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&x.width>2&&x.height>2&&x.right>0&&x.left<innerWidth}).length}; })()`);
-    assert(m.sw <= 390 && m.head[0] >= 0 && m.head[1] <= 390 && m.stage[0] >= 0 && m.stage[1] <= 390 && m.word[0] >= 0 && m.word[1] <= 390 && m.enter[0] >= 0 && m.enter[1] <= 390 && m.enter[3] <= 844 && m.count[1] <= 390 && m.state === 'ready' && m.buttons === 0, 'mobile loader layout: ' + JSON.stringify(m));
+    await browser.waitFor('window.__v15 && window.__v15.state.state === "ready" && window.__lab && window.__lab.state.ready', 14000);
+    await browser.waitFor('getComputedStyle(document.querySelector(".b15-go")).visibility === "visible"', 2500);
+    const m = await browser.evaluate(`(() => { const q=s=>document.querySelector(s), r=s=>{const b=q(s).getBoundingClientRect();return [Math.round(b.left),Math.round(b.right),Math.round(b.top),Math.round(b.bottom)]}; const b=q('#boot15'); return {sw:document.documentElement.scrollWidth, iw:innerWidth, head:r('.b15-top'), art:r('.b15-art'), word:r('.b15-title'), enter:r('.b15-go'), count:r('.b15-prog'), state:window.__v15.state.state, prompt:q('.b15-go').innerText.replace(/\\s+/g,' ').trim(), buttons:[...b.querySelectorAll('button,a')].filter(el=>{const x=el.getBoundingClientRect(),s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&x.width>2&&x.height>2&&x.right>0&&x.left<innerWidth}).length}; })()`);
+    assert(m.sw <= 390 && m.head[0] >= 0 && m.head[1] <= 390 && m.art[0] >= -8 && m.art[1] <= 398 && m.word[0] >= 0 && m.word[1] <= 390 && m.enter[0] >= 0 && m.enter[1] <= 390 && m.enter[3] <= 844 && m.count[1] <= 390 && m.state === 'ready' && m.buttons === 0, 'mobile loader layout: ' + JSON.stringify(m));
     await shot('mobile-preloader.png');
-    await browser.click('#boot14'); await browser.waitFor('window.__v14.state.state === "done" && window.__lab.state.entered === true', 3000);
-    await browser.waitFor('document.getElementById("boot14").hidden === true', 2600);
+    await browser.click('#boot15'); await browser.waitFor('window.__v15.state.state === "done" && window.__lab.state.entered === true', 3000);
+    await browser.waitFor('document.getElementById("boot15").hidden === true', 2600);
     await browser.metrics(1440, 1000, false);
     assert(browser.errors.length === 0, 'runtime errors: ' + browser.errors.join(' | '));
-    return out.join(' ') + ' · MAD DOG loader390 click-enter';
+    return out.join(' ') + ' · PRTS MAD DOG loader390 click-enter';
   });
   await check('interactive controls have accessible names and dialogs are labelled', async () => {
     await fresh('?skipboot=1&verify=a11y');

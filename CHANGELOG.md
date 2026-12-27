@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## v22.0 — TANYA × MAD DOG：冷启动、人物满幅加载、Tanya 场景背景与鼠标火星（2026-12-27）
+
+本轮将 v15 → v21 的本地实验收束为正式发布版；所有改动随本次同步进入 `main`。
+
+- **开场去终端化**：`keyvisual.webp` 满幅 Tanya 冷启动，巨大倾斜 `02`、竖排「狂犬」、PASS LIFE //02 与底部单条进度；随后进入满幅 `mad-dog-cut.webp` 人物加载页，100% 只留「点击任意处进入」，无按钮、无图片切换。
+- **首屏与背景**：首屏恢复全幅 `mad-dog-boot.webp` + 7 张 3D 轨道卡 + 同心环 / 极光 / 网格 / 点阵；作品区旧纸蓝图桌、图谱区燃烧都城、能力区铸造厂、联系区烛火作战桌（深色渐变 + 斜纹 + 网点叠印），页脚三栏重排并去掉独立插图。
+- **交互与联系**：`assets/js/v22.js` + `assets/css/v22.css` 增加鼠标火星 Canvas（暖橙金焰为主、少量猩红 / 青蓝，悬停按钮更密、点击爆散，保留原生鼠标；触屏与 reduced-motion 关闭）；联系区改为单条 GitHub 横条 + 双列图标渠道（GitHub / 微信 / QQ / 抖音 / 哔哩哔哩 / 本站），微信与 QQ QR dialog 保留；B 站 UID 411035677 已链。
+- **验证**：`scripts/verify.mjs` 更新为 v22，`--shots docs/screenshots` 全量 **12/12 PASS**；六档宽度无横向溢出；`docs/screenshots/hero-embers.png` 留存火星轨迹截图；Noto 900 子集与 OG 封面重建。
+
+## v15.0 — PRTS × MAD DOG · 调研后回归本家语言（2026-12-27，本地迭代，未提交）
+
+针对「开屏别只放抽象线条，要有谭雅特征；别每次小改都提交；先上 GitHub 学别人的设计技能；画面仍不像明日方舟 × 谭雅」的反馈，停止自动发布，先研读公开的 PRTS / 明日方舟设计规范与反 AI 套路仓库，再做一轮设计与实现。
+
+- **设计调研**：`ArknightsDesignSkill` 的 PRTS 规范（黑白灰 + 冰青 `#18D1FF` / 游戏蓝 `#0098DC`，黄只用于计数与危险条，直角、无切角、无霓虹光晕、1px 结构线、巨字出血、硬切 180–340ms、黑顶栏黑页尾）；`visual-style-skills/arknights-design`（单页一主色、封缄红、无圆角、≥35% 留白、三类动效：显影 / 打字 / 绘制，反紫渐变 / 玻璃拟态 / 彩虹）；`endfield-ui-skill` 明确是终末地而非 PRTS，解释了 v12–v14 的酸黄切角为何走偏；`cinematic-ui` 的导演先行规则与 `ghostless` 的反 AI 套路。来源与许可记入 [docs/V15-PRTS.md](docs/V15-PRTS.md) 与 NOTICE。
+- **开场重做 `#boot15`**：6 帧硬切海报（黑场蓝图 → Tanya × 狂犬 → 红底狂犬／MAD DOG → 蓝底 `@passlife02` → 满幅狂犬 → 青底封缄「狂犬」），紧接 PRTS 档案加载页：全幅 `mad-dog-boot.webp` 在右、左侧超大「狂犬」+ 冰青 `MAD DOG` 框 + TANYA DEGURECHAFF + 封缄红引语 + SKY CASTER/203RD/TYPE 95 标签、细扫描线、竖向坐标读数、底部百分比与青色进度线。
+- **无 ENTER 按钮**：100% 后仅文字 `点击任意处接入 / CLICK ANYWHERE TO ESTABLISH LINK`；任意处点击/触屏/Enter/空格进入，并同一手势播放 Scott Buckley《Ephemera》；`?skipboot=1` 调试直达。
+- **首屏不再单图旁挂**：删除 `.h14-sigil/.h14-ghost` 彩虹狼头视觉，`sky-duel.webp` 全幅铺底（去饱和压暗 + 双渐变遮罩），上方叠 7 卡 3D 轨道 + 冰青轨道环 + 红色狂犬封缄 + 巨字 `PASS/LIFE//02` + 指针分层视差；`#heroOrbit` 保留自动旋转、拖拽、方向键、滚轮、点卡与案卷；首屏隐藏底部 dock。
+- **统一 PRTS 语言**：新增 `assets/css/v15.css`、`assets/js/v15.js`（共约 22KB 级）；masthead 改黑底方形、左/右轨黑底青线、dock 黑底青激活；作品区保留纸白粗边硬影但用冰青索引和黑蓝标题；图谱用冷黑 + 冰青选中；能力保留「五档 + 铸造厂舞台」交互并修成实际 `.cap-bento/.vcap-nav` 布局、方角列表、青底编号、全高 544px；联系区保留满幅舰群 + 6 条渠道，`.chan` 统一黑底/青边/青色代码块、hover 整块冰青，微信和 QQ 均为站内 QR。
+- **修复**：v14 的 `#boot15` ready 过快问题改为等 `window.__lab.state.ready` 后进入；加载中每帧回写真实数据；`v15.js` 16ms 轮询保证 `boot15` 菜单结束后解锁页面；移动端加载器无按钮且无溢出；`.vcap` 旧酸黄残留（--vc、条纹、索引）覆盖为冰青。
+- **验证与文档**：`scripts/verify.mjs` 更新为 v15（6 帧、纯文字提示、无按钮、点击任意处进入并起播 Ephemera、7 卡轮盘、能力/联系交互、六宽度无横向溢出、无障碍）；最终 **12 / 12 ALL PASS**。重建 Noto 900 子集（872 字 / 137,632 B）、v15 截图、OG、README / NOTICE / 本文件；按用户要求 **未 commit、未 push**，远程仍为 v14。
+
 ## v14.0 — MAD DOG CORE · 闪帧开场、程序狂犬头、整屏点击与分层轮盘（2026-12-27）
 
 针对「加载完要点击屏幕任意处，不是按钮；开场应是黑屏 → 多色闪烁 → 狂犬 logo + GitHub 标签 → 加载；不要右图 + 胶片带；不要右侧单图，要做分层立体；恢复轮盘；换掉配乐」的反馈，v14 重写开场与首屏体验，保留 v12 的编辑式作品 / 图谱 / 能力 / 联络 / 页尾章节。

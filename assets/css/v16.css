@@ -1,0 +1,100 @@
+/* v16 — post-entry art direction locked to the original mad-dog-boot illustration.
+   The accepted hand-painted anime key art now drives the hero, capability stage,
+   communications background and footer inset instead of the old AI-looking scenes.
+   Art is a full-bleed layer beneath the typography / 3D orbit, never a side card. */
+
+/* Hero: the original mad-dog art, full-bleed behind PRTS typography + orbit. */
+body.v16 .v15-hero-art{
+  object-fit:cover!important;
+  object-position:54% 38%!important;
+  filter:saturate(1.06) contrast(1.04) brightness(.9)!important;
+  opacity:1!important;
+  transform:translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-8px),0) scale(1.035)!important;
+}
+body.v16 .v13-hero:before{
+  background:linear-gradient(180deg,#07090c 0%,#07090c 100%),url('../img/gen/mad-dog-boot.webp') 54% 38%/cover no-repeat!important;
+  filter:saturate(1.05) contrast(1.03) brightness(.9)!important;
+  background-size:auto!important;
+}
+body.v16 .v13-hero:after{
+  z-index:2!important;
+  background:
+    linear-gradient(90deg,rgba(5,8,11,.985) 0%,rgba(5,8,11,.965) 28%,rgba(5,8,11,.8) 45%,rgba(5,8,11,.22) 63%,rgba(5,8,11,.1) 84%,rgba(5,8,11,.28) 100%),
+    linear-gradient(0deg,rgba(5,8,11,.99) 0%,rgba(5,8,11,.94) 11%,rgba(5,8,11,.55) 25%,transparent 40%),
+    linear-gradient(180deg,rgba(5,8,11,.95) 0%,rgba(5,8,11,.5) 12%,transparent 23%)!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  opacity:1!important;
+}
+body.v16 .v13-hero .h13-inner{z-index:3!important}
+body.v16 .v13-hero .h13-head .eyebrow.light{color:#ecf3f4!important}
+body.v16 .v13-hero .h13-head .h13-signal{color:#c4d4d6!important}
+body.v16 .v13-hero .h13-stats .hstat span{color:#d5e0e2!important}
+
+/* Work: remove the ghosted desk photo; use an authored paper grid + ink rules only. */
+body.v16 .work{
+  background-color:#eef1f0!important;
+  background-image:
+    linear-gradient(rgba(18,28,33,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(18,28,33,.055) 1px,transparent 1px),
+    radial-gradient(circle at 80% 10%,rgba(0,152,220,.1),transparent 31%),
+    radial-gradient(circle at 10% 92%,rgba(214,32,48,.075),transparent 34%)!important;
+  background-size:32px 32px,32px 32px,auto,auto!important;
+  background-position:0 0,0 0,0 0,0 0!important;
+  background-repeat:repeat,repeat,no-repeat,no-repeat!important;
+}
+
+/* Capability hall: the burning cathedral and lightning from the accepted art. */
+body.v16 .cap{background:#070a0d!important}
+body.v16 .cap:before{
+  background:
+    linear-gradient(90deg,#05090c 0%,rgba(5,9,12,.95) 27%,rgba(5,9,12,.62) 56%,rgba(5,9,12,.24) 86%,rgba(5,9,12,.56) 100%),
+    url('../img/gen/mad-dog-boot.webp') 72% 43%/cover no-repeat!important;
+  filter:saturate(1.08) contrast(1.04) brightness(.82)!important;
+  opacity:1!important;
+}
+body.v16 .cap-bento{background:#070b0e!important;border-color:#3a4e58!important}
+body.v16 .vcap-bg{
+  background:url('../img/gen/mad-dog-boot.webp') 72% 45%/cover no-repeat!important;
+  transform:scale(1.06)!important;
+  filter:saturate(1.08) contrast(1.04) brightness(.72)!important;
+}
+body.v16 .vcap-stage[data-tone] .vcap-bg{
+  background:url('../img/gen/mad-dog-boot.webp') 72% 45%/cover no-repeat!important;
+  transform:scale(1.06)!important;
+  filter:saturate(1.08) contrast(1.04) brightness(.72)!important;
+}
+body.v16 .vcap-bg:after{
+  background:linear-gradient(90deg,rgba(6,11,15,.97) 0%,rgba(6,11,15,.93) 42%,rgba(6,11,15,.56) 76%,rgba(6,11,15,.36) 100%)!important;
+}
+
+/* Contact: same accepted painting as the atmospheric layer behind the radio directory. */
+body.v16 .contact{
+  background:
+    linear-gradient(90deg,rgba(5,8,11,.985) 0%,rgba(5,8,11,.95) 43%,rgba(5,8,11,.72) 70%,rgba(5,8,11,.45) 100%),
+    linear-gradient(0deg,#05080b 0%,rgba(5,8,11,.8) 12%,transparent 32%),
+    url('../img/gen/mad-dog-boot.webp') 62% 38%/cover no-repeat!important;
+  background-color:#06090c!important;
+}
+body.v16 .contact-lead{background:rgba(6,11,15,.92)!important;border-color:#38515e!important}
+
+/* Footer inset: replace the old banner-tall poster with the accepted artwork. */
+body.v16 .v14-foot-grid:after{
+  background:
+    linear-gradient(0deg,rgba(5,8,11,.9) 0%,rgba(5,8,11,.18) 42%,transparent 66%),
+    url('../img/gen/mad-dog-boot.webp') 58% 36%/cover no-repeat!important;
+  border:1px solid #3a4e58!important;
+  border-left:3px solid var(--v15-cy)!important;
+}
+
+@media (max-width:760px){
+  body.v16 .v15-hero-art{object-position:52% 32%!important;filter:saturate(1.04) contrast(1.03) brightness(.82)!important}
+  body.v16 .v13-hero:before{
+    background:linear-gradient(180deg,#07090c 0%,#07090c 100%),url('../img/gen/mad-dog-boot.webp') 52% 30%/cover no-repeat!important;
+  }
+  body.v16 .v13-hero:after{
+    background:
+      linear-gradient(180deg,rgba(5,8,11,.94) 0%,rgba(5,8,11,.86) 26%,rgba(5,8,11,.75) 48%,rgba(5,8,11,.93) 100%)!important;
+  }
+  body.v16 .v14-foot-grid:after{height:220px!important;background-position:center 34%!important}
+}
