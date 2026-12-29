@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v23.0 — CacheLoom 入库：GitHub 研究、逐拍缓存实验台与作品图谱融合（2026-12-29）
+
+- **新增公开仓库**：从 GitHub 公开项目中交叉研究缓存可视化、逐拍回放与策略对照的方向，独立实现并发布 [passlife02/cacheloom](https://github.com/passlife02/cacheloom)：Python trace 引擎、零依赖 HTTP 服务与逐拍工作台；22 项 Python `unittest`、34 项真实浏览器检查及 GitHub Actions / Pages 部署通过。
+- **融合进个人站**：`assets/js/content.js` 增加 `A.21 cacheloom / 缓存织室`，档案 13→14、图谱节点 20→21、作品仓库 20→21、2026 年内构建 19→20；M.01「工具与算法」加入 `cacheloom`，由 5 项增至 6 项（全站 20 件公开作品）。
+- **数据驱动**：`assets/js/lab.js` 的 boot 提示与图谱筛选计数改为读取 `ALL.length / WORKS.length / ARCHIVE.length`；`.atlas` 标题放开固定最大宽度以容纳「二十一个坐标，一张活地图。」
+- **验证**：`scripts/verify.mjs` 新增 CacheLoom 数据 / 链接 / 计数契约，`--shots docs/screenshots` 全量 **13/13 PASS**；六档宽度无横向溢出；截图与 OG 重生成。
+
 ## v22.0 — TANYA × MAD DOG：冷启动、人物满幅加载、Tanya 场景背景与鼠标火星（2026-12-27）
 
 本轮将 v15 → v21 的本地实验收束为正式发布版；所有改动随本次同步进入 `main`。

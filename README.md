@@ -4,16 +4,24 @@
 
 # PASS LIFE // 02 — PRTS × MAD DOG
 
-**黑、白、冰青 PRTS 终端；封缄红只留给谭雅与「狂犬」。七个项目、二十个仓库、五套工具，都长在一张可以转动的立体重心上。**
+**黑、白、冰青 PRTS 终端；封缄红只留给谭雅与「狂犬」。七个精选项目、二十一个仓库、五套工具，都长在一张可以转动的立体重心上。**
 
 [**在线访问 ↗**](https://passlife02.github.io/) · [GitHub @passlife02](https://github.com/passlife02) · **v22 已同步到 main**
 
 ![HTML](https://img.shields.io/badge/HTML-CSS-JS-121819?style=flat-square&labelColor=121819)
 ![Dependencies](https://img.shields.io/badge/runtime_deps-0-f0ff30?style=flat-square&labelColor=121819)
-![Checks](https://img.shields.io/badge/verify-12_passed-f0ff30?style=flat-square&labelColor=121819)
+![Checks](https://img.shields.io/badge/verify-13_passed-f0ff30?style=flat-square&labelColor=121819)
 ![License](https://img.shields.io/badge/code-MIT-ff2e88?style=flat-square&labelColor=121819)
 
 </div>
+
+## v23：CacheLoom 入库 —— 从 GitHub 研究到作品图谱融合
+
+新增公开仓库 [`passlife02/cacheloom`](https://github.com/passlife02/cacheloom)：Python `unittest` 的 22 项模型测试和真实浏览器 34 项检查通过，工作台把同一条访存 trace 逐拍回放，并在同一轨迹上对照 LRU、FIFO、CLOCK、LFU、OPT 五种淘汰策略，带有写入脏位、写回流量、标记位和压缩 trace 导入导出。
+
+- **作品图谱 × 能力矩阵。** `assets/js/content.js` 新增 `A.21 cacheloom / 缓存织室`，档案从 13 增至 14、图谱节点从 20 增至 21；M.01「工具与算法」由 5 项增至 6 项，全站公开作品计数更新为 20。
+- **数据驱动计数。** 首屏统计动态读取内容数据（21 个作品仓库、20 次年内构建），图谱筛选与启动提示改为读取 `ALL.length / WORKS.length / ARCHIVE.length`；页脚版本与快照同步为 `2026.12.29`。
+- **验证。** `node scripts/verify.mjs` 增至 **13/13 PASS**，新增 CacheLoom 在档案、M.01 与 GitHub 链接的静态契约检查。
 
 ## v22：TANYA × MAD DOG —— 冷启动、满幅人物、Tanya 场景背景与鼠标火星
 

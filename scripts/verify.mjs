@@ -359,6 +359,19 @@ try {
     assert(fs.statSync(path.join(ROOT, 'assets/js/v22.js')).size < 20000, 'v22.js unexpectedly large');
     return ['v16.css', 'v17.css', 'v17.js', 'v15.js', 'lab.js'].map(f => f + ' ' + (fs.statSync(path.join(ROOT, f.endsWith('.js') ? 'assets/js/' + f : 'assets/css/' + f)).size / 1024).toFixed(1) + 'KB').join(' · ');
   });
+  await check('CacheLoom is fused into the atlas, capability matrix and live GitHub link', async () => {
+    const data = read('assets/js/content.js');
+    const html = read('index.html');
+    includes(data, "id: 'cacheloom'", 'CacheLoom archive entry');
+    includes(data, "repo: 'https://github.com/passlife02/cacheloom'", 'CacheLoom GitHub link');
+    includes(data, '缓存织室', 'CacheLoom Chinese name');
+    assert((data.match(/no:\s*'A\.\d+'/g) || []).length === 14, 'archive entries should be 14');
+    assert((data.match(/no:\s*'W\.\d+'/g) || []).length === 7, 'featured entries should be 7');
+    assert(/M\.01[\s\S]{0,520}cacheloom/.test(data) || /items:\s*\[[^\]]*cacheloom[^\]]*\][\s\S]{0,80}count:\s*6/.test(data), 'Cacheloom missing from M.01');
+    for (const k of ['21 NODES / 5 DOMAINS', '>01 / 21<', '五套工具，二十件公开作品', '<b>20</b>', '<span>21</span><b>REPOS</b>', 'ARCHIVE 07 / 21 MOUNTED']) includes(html, k, 'v23 count');
+    includes(read('assets/js/lab.js'), "'正在读取 ' + ALL.length + ' 个开源坐标'", 'dynamic boot count');
+    return '21 projects · CacheLoom in atlas, M.01 and GitHub';
+  });
 
   const port = await freePort();
   profileDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'passlife-v13-chrome-'));
@@ -479,7 +492,7 @@ try {
   await check('capability tabs swap foundry stages, auto-cycle pauses on choice, chips open dossiers', async () => {
     await fresh('?skipboot=1&verify=v13-cap'); await go('capabilities');
     const c0 = await browser.evaluate(`(() => { const s=document.querySelector('.vcap-stage'), cs=getComputedStyle(document.querySelector('.vcap-bg')); return {tabs:document.querySelectorAll('.vcap-tab').length, title:document.getElementById('vcapTitle').textContent, chips:document.querySelectorAll('.vcap-chip').length, tone:s.dataset.tone, bg:cs.backgroundImage.includes('radial-gradient') && !cs.backgroundImage.includes('.webp'), selected:document.querySelector('.vcap-tab[aria-selected="true"]')?.dataset.cap}; })()`);
-    assert(c0.tabs === 5 && c0.chips === 5 && c0.tone === '0' && c0.selected === '0' && c0.bg, 'cap initial mismatch: ' + JSON.stringify(c0));
+    assert(c0.tabs === 5 && c0.chips === 6 && c0.tone === '0' && c0.selected === '0' && c0.bg, 'cap initial mismatch: ' + JSON.stringify(c0));
     await shot('capabilities.png');
     await browser.click('.vcap-tab[data-cap="1"]'); await sleep(360);
     const c1 = await browser.evaluate('({title:document.getElementById("vcapTitle").textContent, chips:document.querySelectorAll(".vcap-chip").length, tone:document.getElementById("vcapStage").dataset.tone, sel:document.querySelector(".vcap-tab[aria-selected=true]").dataset.cap, pos:document.getElementById("vcapPos").textContent})');

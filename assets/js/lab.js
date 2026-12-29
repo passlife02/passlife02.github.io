@@ -73,7 +73,7 @@
     var ticks = $$('#preTicks i'); var on = Math.round(pct / 100 * ticks.length);
     ticks.forEach(function (el, i) { el.className = i < on ? (i < ticks.length * .8 ? 'on' : 'hot') : ''; });
     if (log && !enterGame.ready) {
-      var msg = pct < 24 ? 'PRTS // 正在建立神经链路' : pct < 52 ? '正在读取 20 个开源坐标' : pct < 80 ? '校验魔力回路 — TYPE 95' : '神经同调完成 — 等待唤醒';
+      var msg = pct < 24 ? 'PRTS // 正在建立神经链路' : pct < 52 ? '正在读取 ' + ALL.length + ' 个开源坐标' : pct < 80 ? '校验魔力回路 — TYPE 95' : '神经同调完成 — 等待唤醒';
       if (log.textContent !== msg) log.textContent = msg;
     }
   }
@@ -308,7 +308,7 @@
 
   /* ══════════════ 5. ATLAS — orbital constellation ══════════════ */
   var atlas = { canvas: null, ctx: null, w: 0, h: 0, dpr: 1, sel: 0, hover: -1, filter: 'all', raf: 0, visible: true, links: [], pos: [], t: 0 };
-  var ATLAS_FILTERS = [{ id: 'all', label: '全部 20' }, { id: 'featured', label: '精选 07' }, { id: 'archive', label: '其他 13' }];
+  var ATLAS_FILTERS = [{ id: 'all', label: '全部 ' + ALL.length }, { id: 'featured', label: '精选 ' + String(WORKS.length).padStart(2, '0') }, { id: 'archive', label: '其他 ' + ARCHIVE.length }];
   function atlasVisible() {
     if (atlas.filter === 'featured') return ALL.map(function (w, i) { return w._kind === 'featured' ? i : -1; }).filter(function (i) { return i >= 0; });
     if (atlas.filter === 'archive') return ALL.map(function (w, i) { return w._kind === 'archive' ? i : -1; }).filter(function (i) { return i >= 0; });

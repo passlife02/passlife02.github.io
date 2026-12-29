@@ -1,7 +1,7 @@
 /*
  * PASSLIFE//02 — 可编辑内容层
  * 修改这里即可更新首屏文案、作品、档案与能力模块；页面渲染和交互在 app.js。
- * 数据快照：GitHub @passlife02，2026-12-26（20 个作品仓库，不含本站仓库）。
+ * 数据快照：GitHub @passlife02，2026-12-29（21 个作品仓库，不含本站仓库）。
  */
 (function () {
   'use strict';
@@ -198,7 +198,12 @@
     { id: 'campus-network-ensp', no: 'A.19', name: 'campus-network-ensp', cn: '园区网络即代码', lang: 'Python', langKey: 'python',
       line: '从一份 topology.json 推导 21 份华为 VRP 配置，并在配置前执行 12 组一致性检查。' },
     { id: 'skbjy', no: 'A.20', name: 'skbjy', cn: '最早的那次提交', lang: '—', langKey: 'none',
-      line: '2024 年留下的第一个公开仓库，一个简单的开始。' }
+      line: '2024 年留下的第一个公开仓库，一个简单的开始。' },
+    { id: 'cacheloom', no: 'A.21', name: 'cacheloom', cn: '缓存织室', lang: 'Python · JavaScript', langKey: 'python',
+      repo: 'https://github.com/passlife02/cacheloom',
+      line: '把访存轨迹织进缓存：逐拍回看的 set/way/tag 实验台，五种淘汰策略同场对照。',
+      brief: 'CacheLoom 把 trace 驱动的缓存模拟与可逆逐拍工作台合成一件工具：观察每一条缓存行的住留、替换与写回，再让 LRU、FIFO、CLOCK、LFU、OPT 在同一轨迹上对账。',
+      stack: ['Python', 'Vanilla JS', 'Cache', 'Visual Lab', '零依赖'] }
   ].map(function (item) {
     item.repo = 'https://github.com/passlife02/' + item.id;
     return item;
@@ -210,8 +215,8 @@
       name: '工具与算法',
       en: 'TOOLS & ALGORITHMS',
       line: '把抽象逻辑拆成可操作、可验证、能交付的小工具。',
-      items: ['automoth', 'fmtport', 'clipchef', 'yuketang-reader', 'miniport'],
-      count: 5
+      items: ['automoth', 'fmtport', 'clipchef', 'yuketang-reader', 'miniport', 'cacheloom'],
+      count: 6
     },
     {
       no: 'M.02',
@@ -250,11 +255,11 @@
   window.SITE_DATA = {
     handle: 'passlife02',
     github: 'https://github.com/passlife02',
-    snapshot: '2026.12.26',
+    snapshot: '2026.12.29',
     stats: [
-      { value: '20', label: 'PROJECT REPOS', cn: '作品仓库' },
+      { value: '21', label: 'PROJECT REPOS', cn: '作品仓库' },
       { value: '05', label: 'LANGUAGES', cn: '编程语言' },
-      { value: '19', label: 'BUILDS IN 2026', cn: '年内提交' },
+      { value: '20', label: 'BUILDS IN 2026', cn: '年内提交' },
       { value: '2024', label: 'ON GITHUB', cn: '开始构建' }
     ],
     profile: {
